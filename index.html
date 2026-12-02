@@ -438,3 +438,22 @@
       cursor: pointer;
       border-radius: 6px 6px 0 0;
       transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .panel-tab:hover {
+      opacity: 0.8;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .panel-tab.active {
+      opacity: 1;
+      background: var(--ui-bg);
+      border-color: var(--ui-border);
+      border-bottom-color: var(--ui-bg);
+      color: var(--ui-accent);
+    }
+
+    .panel-tab-panel {
+      display: none;
+    }
