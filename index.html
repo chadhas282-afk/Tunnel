@@ -58,3 +58,23 @@
     }
 
     section {
+        min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 12vw;
+      opacity: 0;
+      transform: translateY(70px);
+      transition: opacity 1s ease, transform 1s cubic-bezier(.2, .8, .25, 1);
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body:not(.reduce-motion):not(.text-reveal-off) section.visible .tag {
+      animation: textRise 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+    }
+
+    body:not(.reduce-motion):not(.text-reveal-off) section.visible h2 {
