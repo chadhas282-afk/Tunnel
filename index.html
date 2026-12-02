@@ -138,3 +138,23 @@
       font-size: 15px;
       line-height: 1.8;
       opacity: 0.75;
+      letter-spacing: 0.04em;
+    }
+
+    section .tag {
+      display: inline-block;
+      margin-bottom: 14px;
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--ui-accent);
+      border: 1px solid rgba(110, 231, 255, 0.35);
+      border-radius: 20px;
+      padding: 5px 14px;
+      width: fit-content;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
