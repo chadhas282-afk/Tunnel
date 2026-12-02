@@ -338,3 +338,23 @@
       border: none;
       justify-content: center;
     }
+
+    body.focus-mode #panel h2,
+    body.focus-mode #panel .panel-search,
+    body.focus-mode #panel-tabs-bar,
+    body.focus-mode .panel-tab-panel,
+    body.focus-mode #sheet-handle {
+      display: none;
+    }
+
+    body.focus-mode #panel .header-actions {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    body.focus-mode #panel .header-btn {
+      width: 34px;
+      height: 34px;
+    }
+
+    body.density-minimal .panel-section:not(.essential) {
