@@ -317,3 +317,24 @@
       display: flex;
       flex-direction: column;
     }
+
+       body.hide-ui #panel {
+      transform: translateX(320px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.focus-mode #panel {
+      width: calc(52px * var(--ui-scale));
+      max-height: 60vh;
+      overflow: hidden;
+      padding: 12px 8px;
+      opacity: 0.92;
+    }
+
+    body.focus-mode #panel header {
+      margin: 0;
+      padding: 0;
+      border: none;
+      justify-content: center;
+    }
