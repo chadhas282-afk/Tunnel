@@ -478,3 +478,23 @@
     .panel-section {
       margin-bottom: 16px;
     }
+
+    .panel-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      padding: 8px 0;
+      border-top: 1px solid var(--ui-border);
+      margin-top: 8px;
+      user-select: none;
+    }
+
+    .panel-section-header:first-child {
+      border-top: none;
+      margin-top: 0;
+    }
+
+    .panel-section-header h3 {
+      font-size: 10px;
+      letter-spacing: 0.2em;
