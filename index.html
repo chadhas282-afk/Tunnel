@@ -558,3 +558,23 @@
       min-width: 36px;
       text-align: right;
       opacity: 0.8;
+      }
+
+    .row .value-display.editable {
+      cursor: text;
+      transition: opacity 0.15s ease;
+    }
+
+    .row .value-display.editable:hover {
+      opacity: 1;
+      text-decoration: underline dotted;
+    }
+
+    .value-edit {
+      width: 58px;
+      padding: 1px 3px;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-align: right;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
