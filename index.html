@@ -198,3 +198,23 @@
       animation: bob 1.6s ease-in-out infinite;
       pointer-events: none;
       transition: opacity 0.5s ease;
+      }
+
+    @keyframes bob {
+      50% {
+        transform: translate(-50%, 8px);
+      }
+    }
+
+    section.last {
+      min-height: 70vh;
+    }
+
+    section.last .cta {
+      margin-top: 30px;
+      display: inline-block;
+      width: fit-content;
+      padding: 12px 34px;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
