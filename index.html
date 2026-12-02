@@ -398,3 +398,23 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--ui-border);
       color: var(--ui-text);
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    #panel .header-btn:hover {
+      background: rgba(110, 231, 255, 0.2);
+      border-color: var(--ui-accent);
+    }
+
+    #panel .header-btn.active {
+      background: rgba(110, 231, 255, 0.25);
+      border-color: var(--ui-accent);
+    }
+
+    .panel-tabs {
+      display: flex;
