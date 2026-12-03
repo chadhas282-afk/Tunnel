@@ -718,3 +718,22 @@
       border: none;
       background: rgba(255, 255, 255, 0.1);
       color: var(--ui-text);
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 11px;
+      line-height: 1;
+      display: none;
+    }
+
+    .panel-search.has-value .clear-search {
+      display: block;
+    }
+
+    .row.filtered-out {
+      display: none !important;
+    }
+
+    .row.filtered-match label {
+      color: var(--ui-accent);
+      text-shadow: 0 0 8px var(--ui-accent);
+    }
