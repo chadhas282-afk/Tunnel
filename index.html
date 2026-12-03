@@ -778,3 +778,23 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ui-text-dim);
+      opacity: 0.8;
+    }
+
+    .preset-group:first-child h4 {
+      margin-top: 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .gallery-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      border: 1px solid var(--ui-border);
+      border-radius: 10px;
