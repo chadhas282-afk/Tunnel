@@ -918,3 +918,23 @@
       right: calc(100% + 10px);
       top: 50%;
       transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.94);
+      border: 1px solid var(--ui-accent);
+      color: var(--ui-text);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      padding: 5px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 200;
+      opacity: 1;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    body.panel-left [data-tip]:hover::after {
+      right: auto;
+      left: calc(100% + 10px);
+    }
+
+    :focus-visible {
