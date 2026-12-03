@@ -678,3 +678,23 @@
     .panel-search {
       position: relative;
       margin-bottom: 10px;
+      }
+
+    .panel-search input {
+      width: 100%;
+      padding: 7px 10px 7px 28px;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--ui-border);
+      border-radius: 8px;
+      color: var(--ui-text);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .panel-search input:focus {
+      border-color: var(--ui-accent);
+      background: rgba(110, 231, 255, 0.08);
+    }
+
+    .panel-search::before {
