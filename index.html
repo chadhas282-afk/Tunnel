@@ -638,3 +638,23 @@
       -webkit-appearance: none;
       appearance: none;
       width: 124px;
+      height: 4px;
+      background: linear-gradient(to right, var(--ui-accent) 0 var(--fill, 50%), rgba(255, 255, 255, 0.18) var(--fill, 50%) 100%);
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    input[type="range"]:hover {
+      filter: brightness(1.2);
+    }
+
+    input[type="range"]:focus-visible {
+      box-shadow: 0 0 0 2px rgba(110, 231, 255, 0.55);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
