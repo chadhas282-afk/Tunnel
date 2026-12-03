@@ -758,3 +758,23 @@
       border: 1px solid var(--ui-border);
       border-radius: 8px;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-item:hover {
+      background: rgba(110, 231, 255, 0.12);
+      border-color: var(--ui-accent);
+    }
+
+    .preset-item.builtin {
+      cursor: default;
+      border-style: dashed;
+    }
+
+    .preset-group h4 {
+      margin: 8px 0 2px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ui-text-dim);
