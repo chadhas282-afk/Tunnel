@@ -958,3 +958,23 @@
 
       100% {
         transform: scale(1);
+        }
+    }
+
+    .btn.pop {
+      animation: btnPop 0.28s ease;
+    }
+
+    .saved-badge {
+      position: absolute;
+      right: 20px;
+      bottom: 4px;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      color: var(--ui-success);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .saved-badge.show {
