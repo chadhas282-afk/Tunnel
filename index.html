@@ -1138,3 +1138,23 @@
     }
 
     #perf-graph {
+    position: fixed;
+      right: 20px;
+      top: 162px;
+      z-index: 9;
+      width: 130px;
+      height: 42px;
+      background: rgba(2, 3, 10, 0.6);
+      border: 1px solid var(--ui-border);
+      border-radius: 8px;
+      padding: 4px;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    body.hide-ui #perf-graph {
+      opacity: 0;
+    }
+
+    #perf-graph.hidden-widget {
+      display: none;
