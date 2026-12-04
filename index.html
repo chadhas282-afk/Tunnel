@@ -1058,3 +1058,23 @@
     body.hide-ui #speedo {
       opacity: 0;
       transform: scale(0.8);
+      }
+
+    #speedo.hidden-widget {
+      display: none;
+    }
+
+    #speedo circle {
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    #speedo .track {
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 6;
+    }
+
+    #speedo .val {
+      stroke: var(--ui-accent);
+      stroke-width: 6;
+      transition: stroke-dashoffset 0.15s ease;
