@@ -1178,3 +1178,23 @@
     #sheet-handle {
       display: none;
       flex: 0 0 auto;
+      align-self: center;
+      width: 42px;
+      height: 4px;
+      min-height: 4px;
+      padding: 0;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      margin: 0 auto 12px;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #sheet-handle:active {
+      cursor: grabbing;
+    }
+
+    @media (max-width: 720px),
+    (pointer: coarse) {
+      #panel {
+        right: 0;
