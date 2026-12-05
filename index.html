@@ -1438,3 +1438,23 @@
 
     #cheatsheet h3 {
       font-size: 13px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ui-accent);
+      margin: 0 0 18px;
+    }
+
+    #cheatsheet .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px 20px;
+    }
+
+    #cheatsheet .key-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
