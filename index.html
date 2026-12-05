@@ -1338,3 +1338,23 @@
       border: 2px solid var(--ui-accent);
       border-radius: 10px;
       box-shadow: 0 0 0 9999px rgba(2, 3, 10, 0.72), 0 0 30px var(--ui-accent);
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(.2, .9, .25, 1);
+      display: none;
+    }
+
+    #tutorial-spot.active {
+      display: block;
+    }
+
+    #tutorial-card {
+      position: fixed;
+      z-index: 122;
+      width: 290px;
+      padding: 18px;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-accent);
+      border-radius: 14px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7);
+      transition: all 0.35s cubic-bezier(.2, .9, .25, 1);
