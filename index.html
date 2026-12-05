@@ -1498,3 +1498,23 @@
       border-radius: 20px;
       font-size: 11px;
       letter-spacing: 0.08em;
+      color: var(--ui-text);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      max-width: 240px;
+    }
+
+    #context-tip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #context-tip b {
+      color: var(--ui-accent);
+    }
+
+    .color-field {
+      display: flex;
+      align-items: center;
