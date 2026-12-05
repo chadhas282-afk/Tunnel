@@ -1638,3 +1638,23 @@
       padding: 5px 4px;
       font-size: 9px;
       letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--ui-border);
+      border-radius: 5px;
+      color: var(--ui-text);
+      cursor: pointer;
+    }
+
+    .segmented button:hover {
+      border-color: var(--ui-accent);
+    }
+
+    .segmented button.on {
+      background: rgba(110, 231, 255, 0.22);
+      border-color: var(--ui-accent);
+      color: #fff;
+    }
+
+    .perf-readout {
+      display: flex;
