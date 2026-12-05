@@ -1578,3 +1578,23 @@
     .ui-scale-row label {
       font-size: 11px;
       opacity: 0.8;
+      }
+
+    #bg-opacity {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    #bg-opacity::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ui-accent);
