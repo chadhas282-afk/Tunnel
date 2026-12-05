@@ -1298,3 +1298,23 @@
     }
 
     #gyro-indicator {
+    position: fixed;
+      left: 50%;
+      bottom: 74px;
+      transform: translateX(-50%);
+      z-index: 10;
+      padding: 6px 14px;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-accent);
+      border-radius: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    #gyro-indicator.on {
+      opacity: 0.9;
+    }
