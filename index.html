@@ -1718,3 +1718,23 @@
     }
 
     .qb:hover {
+    background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .qb.on {
+      background: rgba(110, 231, 255, 0.22);
+      border-color: rgba(110, 231, 255, 0.5);
+    }
+
+    .panel-section-header h3[data-count]::after {
+      content: attr(data-count);
+      font-size: 9px;
+      letter-spacing: 0.05em;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      opacity: 0.7;
+    }
+
+    .ptab {
