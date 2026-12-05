@@ -1837,3 +1837,24 @@
       font-size: 12px;
       opacity: 0.5;
     }
+
+    #notif-center {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 11;
+      width: 260px;
+      max-height: 60vh;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #notif-center.active {
+      display: flex;
+    }
+
+    .notif-item {
+      padding: 9px 12px;
+      background: var(--ui-bg);
