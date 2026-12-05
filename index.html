@@ -1858,3 +1858,23 @@
     .notif-item {
       padding: 9px 12px;
       background: var(--ui-bg);
+      border: 1px solid var(--ui-border);
+      border-left: 3px solid var(--ui-accent);
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1.5;
+      backdrop-filter: blur(10px);
+      animation: notifIn 0.3s ease;
+      cursor: pointer;
+    }
+
+    .notif-item.warn {
+      border-left-color: var(--ui-warn);
+    }
+
+    .notif-item.success {
+      border-left-color: var(--ui-success);
+    }
+
+    .notif-item.danger {
+      border-left-color: var(--ui-danger);
