@@ -1778,3 +1778,23 @@
       background: rgba(2, 3, 10, 0.75);
       backdrop-filter: blur(8px);
     }
+
+    #command-palette.active {
+      display: flex;
+    }
+
+    #command-palette .cp-box {
+      width: min(520px, 92vw);
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-accent);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.8);
+    }
+
+    #command-palette input {
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 14px;
+      background: transparent;
+      border: none;
