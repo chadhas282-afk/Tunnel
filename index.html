@@ -2178,3 +2178,23 @@
       -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 7%, #000 52%, transparent 86%);
       mask-image: radial-gradient(circle at 50% 50%, transparent 7%, #000 52%, transparent 86%);
       mix-blend-mode: screen;
+      filter: blur(0.4px);
+      will-change: transform, opacity;
+    }
+
+    #hyper-lines.active {
+      animation: hyperLines 0.78s cubic-bezier(0.16, 0.72, 0.2, 1) forwards;
+    }
+
+    @keyframes hyperLines {
+      0% {
+        opacity: 0;
+        transform: scale(0.4) rotate(0deg);
+      }
+
+      12% {
+        opacity: 0.95;
+      }
+
+      100% {
+        opacity: 0;
