@@ -1997,3 +1997,24 @@
     body.split-mode #notif-bell {
       display: none;
     }
+
+   #welcome-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 145;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 3, 10, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 24px;
+    }
+
+    #welcome-modal.active {
+      display: flex;
+    }
+
+    #welcome-modal .wm-box {
+      width: min(440px, 92vw);
+      padding: 30px;
+      background: var(--ui-bg);
