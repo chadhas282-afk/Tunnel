@@ -2238,3 +2238,23 @@
     }
 
     #hyper-meter.ready .hm-fill {
+    animation: hmPulse 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes hmPulse {
+      from {
+        filter: brightness(1);
+      }
+
+      to {
+        filter: brightness(1.8);
+      }
+    }
+
+    #hyper-meter .hm-label {
+      margin-top: 5px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
