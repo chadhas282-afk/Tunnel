@@ -1938,3 +1938,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
+       }
+
+    body.hide-ui #notif-bell {
+      transform: translateX(-60px);
+      opacity: 0;
+    }
+
+    body.notif-open #notif-bell {
+      left: 292px;
+    }
+
+    #split-view {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      pointer-events: none;
+    }
+
+    #split-view.active {
