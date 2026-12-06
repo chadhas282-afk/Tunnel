@@ -2338,3 +2338,23 @@
     }
 
     #hyper-ring {
+    position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 6;
+      width: 132px;
+      height: 132px;
+      margin: -66px 0 0 -66px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.82);
+      background: conic-gradient(from -90deg, var(--hyper-accent) calc(var(--p, 0) * 360deg), rgba(255, 255, 255, 0.14) 0);
+      -webkit-mask: radial-gradient(closest-side, transparent 68%, #000 70%, #000 88%, transparent 90%);
+      mask: radial-gradient(closest-side, transparent 68%, #000 70%, #000 88%, transparent 90%);
+      filter: drop-shadow(0 0 12px var(--hyper-accent));
+      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    #hyper-ring.show {
+      opacity: 1;
