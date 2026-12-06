@@ -2057,3 +2057,24 @@
       flex-direction: column;
       gap: 9px;
     }
+
+ #welcome-modal button {
+      padding: 12px 22px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: rgba(110, 231, 255, 0.15);
+      border: 1px solid var(--ui-accent);
+      color: var(--ui-accent);
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #welcome-modal button:hover {
+      background: var(--ui-accent);
+      color: #000;
+    }
+
+    #welcome-modal button.ghost {
+      background: transparent;
