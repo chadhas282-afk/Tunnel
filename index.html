@@ -2459,3 +2459,22 @@
     @keyframes stWordBurst {
       0% {
         opacity: 0;
+        transform: scale(1.9) skewX(-18deg);
+        filter: blur(26px);
+        letter-spacing: 0.32em;
+      }
+
+      30% {
+        opacity: 1;
+        filter: blur(0);
+      }
+
+      55% {
+        transform: scale(1) skewX(0);
+        letter-spacing: 0.04em;
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.04) skewX(0);
+        letter-spacing: 0.04em;
