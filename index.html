@@ -2438,3 +2438,24 @@
     }
 
     #st-sub {
+    font-family: var(--mono);
+      font-size: clamp(10px, 1.4vw, 16px);
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: #fff;
+      opacity: 0.85;
+      text-shadow: 0 0 20px var(--hyper-accent);
+      text-align: center;
+    }
+
+    #scroll-text.burst #st-word {
+      animation: stWordBurst 1.05s cubic-bezier(0.16, 0.72, 0.2, 1) both;
+    }
+
+    #scroll-text.burst #st-sub {
+      animation: stSubIn 0.8s ease both;
+    }
+
+    @keyframes stWordBurst {
+      0% {
+        opacity: 0;
