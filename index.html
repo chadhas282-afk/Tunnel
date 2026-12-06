@@ -1958,3 +1958,22 @@
     }
 
     #split-view.active {
+    display: block;
+    }
+
+    #split-view .split-col {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      pointer-events: auto;
+      padding: 16px;
+      overflow-y: auto;
+      background: var(--ui-bg);
+      backdrop-filter: blur(14px);
+    }
+
+    #split-view .split-left {
+      left: 0;
+      width: 320px;
+      border-right: 1px solid var(--ui-border);
+    }
