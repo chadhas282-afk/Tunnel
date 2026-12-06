@@ -2318,3 +2318,23 @@
       opacity: 0;
       animation: hyperShock 0.9s cubic-bezier(0.16, 0.72, 0.2, 1) var(--delay, 0s) forwards;
     }
+
+    @keyframes hyperShock {
+      0% {
+        opacity: 0.9;
+        transform: scale(0.12);
+        border-width: 8px;
+      }
+
+      70% {
+        opacity: 0.25;
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.6);
+        border-width: 1px;
+      }
+    }
+
+    #hyper-ring {
