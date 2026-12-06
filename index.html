@@ -2358,3 +2358,23 @@
 
     #hyper-ring.show {
       opacity: 1;
+      transform: scale(1);
+    }
+
+    #hyper-ring.ready {
+      animation: hrReady 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes hrReady {
+      from {
+        filter: drop-shadow(0 0 8px var(--hyper-accent));
+      }
+
+      to {
+        filter: drop-shadow(0 0 24px var(--hyper-accent));
+      }
+    }
+
+    #hyper-ring .hr-label {
+      position: absolute;
+      inset: 0;
