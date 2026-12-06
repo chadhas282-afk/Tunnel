@@ -2158,3 +2158,23 @@
     }
 
     #flash {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      background: radial-gradient(circle at center, #ffffff 0%, rgba(255, 255, 255, 0.4) 40%, transparent 75%);
+      opacity: 0;
+    }
+
+    #hyper-lines {
+      position: fixed;
+      inset: -25%;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      background: repeating-conic-gradient(from 0deg at 50% 50%,
+          rgba(255, 255, 255, 0) 0deg 1.3deg,
+          rgba(255, 255, 255, 0.55) 1.3deg 2.1deg);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 7%, #000 52%, transparent 86%);
+      mask-image: radial-gradient(circle at 50% 50%, transparent 7%, #000 52%, transparent 86%);
+      mix-blend-mode: screen;
