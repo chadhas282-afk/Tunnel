@@ -2198,3 +2198,23 @@
 
       100% {
         opacity: 0;
+        transform: scale(1.6) rotate(22deg);
+      }
+    }
+
+    #hyper-meter {
+      position: fixed;
+      left: 50%;
+      bottom: 62px;
+      z-index: 6;
+      width: min(340px, 62vw);
+      transform: translateX(-50%) translateY(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    #hyper-meter.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
