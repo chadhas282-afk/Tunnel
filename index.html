@@ -2218,3 +2218,23 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    #hyper-meter .hm-track {
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+    }
+
+    #hyper-meter .hm-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ui-accent), #ffffff);
+      box-shadow: 0 0 16px var(--ui-accent);
+      transition: width 0.09s linear;
+    }
+
+    #hyper-meter.ready .hm-fill {
