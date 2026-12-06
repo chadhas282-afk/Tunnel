@@ -2418,3 +2418,23 @@
       pointer-events: none;
       opacity: 0;
       mix-blend-mode: screen;
+      transition: opacity 0.3s ease;
+    }
+
+    #scroll-text.show {
+      opacity: 1;
+    }
+
+    #st-word {
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: calc(clamp(44px, 13vw, 190px) * var(--st-scale, 1));
+      letter-spacing: 0.04em;
+      line-height: 0.9;
+      color: #fff;
+      text-shadow: 0 0 42px var(--hyper-accent), 0 0 120px var(--hyper-accent);
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+      text-align: center;
+    }
+
+    #st-sub {
