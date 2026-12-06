@@ -2298,3 +2298,23 @@
     }
 
     #hyper-shock {
+    position: fixed;
+      inset: 0;
+      z-index: 14;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hyper-shock-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 20vmax;
+      height: 20vmax;
+      margin: -10vmax 0 0 -10vmax;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 24px var(--hyper-accent), inset 0 0 24px var(--hyper-accent);
+      opacity: 0;
+      animation: hyperShock 0.9s cubic-bezier(0.16, 0.72, 0.2, 1) var(--delay, 0s) forwards;
+    }
