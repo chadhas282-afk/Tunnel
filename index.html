@@ -2378,3 +2378,23 @@
     #hyper-ring .hr-label {
       position: absolute;
       inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 10px var(--hyper-accent);
+    }
+
+    #hyper-meter.overcharge .hm-fill {
+      background: linear-gradient(90deg, #ffd24a, #ff5a3c, #ffffff);
+      box-shadow: 0 0 22px #ff7a3c;
+    }
+
+    #hyper-meter.overcharge .hm-label {
+      color: #ffd24a;
+      text-shadow: 0 0 12px #ff7a3c;
+    }
