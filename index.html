@@ -2538,3 +2538,23 @@
 
     body.hide-ui #rail {
       opacity: 0;
+    }
+
+    #zone-name {
+      position: fixed;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(18px, 3vw, 30px);
+      font-weight: 200;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+      text-shadow: 0 0 30px currentColor;
+    }
+
+    #zone-name.show {
+      opacity: 0.9;
