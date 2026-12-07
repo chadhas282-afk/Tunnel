@@ -3058,3 +3058,23 @@
       padding: 4px 8px;
       font-size: 10px;
       background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--ui-border);
+      border-radius: 4px;
+      color: var(--ui-text);
+    }
+
+    #accessibility-panel {
+      position: fixed;
+      left: 20px;
+      top: 20px;
+      z-index: 10;
+      width: 260px;
+      padding: 16px;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-border);
+      border-radius: 14px;
+      backdrop-filter: blur(14px);
+      display: none;
+    }
+
+    #accessibility-panel.active {
