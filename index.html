@@ -2498,3 +2498,23 @@
     }
 
     #scroll-text.hyper #st-word {
+      text-shadow: 0 0 50px #ff6a3c, 0 0 140px #ff2d55;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+    }
+
+    body.reduce-motion #scroll-text,
+    body.seizure-safe #scroll-text {
+      display: none;
+    }
+
+    #vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.6) 100%);
+    }
+
+    #rail {
+      position: fixed;
+      right: 10px;
