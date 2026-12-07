@@ -2518,3 +2518,23 @@
     #rail {
       position: fixed;
       right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 34vh;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      z-index: 9;
+      pointer-events: none;
+    }
+
+    #rail-fill {
+      width: 100%;
+      height: 0%;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, var(--ui-accent), #c084fc);
+      box-shadow: 0 0 10px var(--ui-accent);
+    }
+
+    body.hide-ui #rail {
+      opacity: 0;
