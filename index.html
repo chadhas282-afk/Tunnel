@@ -2978,3 +2978,23 @@
       text-shadow: 0 0 40px var(--ui-danger);
       opacity: 0;
       pointer-events: none;
+      transition: opacity 0.8s ease;
+      white-space: nowrap;
+    }
+
+    #boss-banner.show {
+      opacity: 1;
+    }
+
+    #midi-panel,
+    #osc-panel,
+    #voice-panel {
+      position: fixed;
+      right: 20px;
+      top: 20px;
+      z-index: 10;
+      width: 260px;
+      max-height: 60vh;
+      overflow-y: auto;
+      padding: 16px;
+      background: var(--ui-bg);
