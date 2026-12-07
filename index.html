@@ -2618,3 +2618,23 @@
       flex-direction: column;
       align-items: stretch;
       gap: 8px;
+    }
+
+    .path-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .path-row .btn {
+      flex: 1 1 calc(50% - 3px);
+      font-size: 10px;
+      padding: 7px 0;
+      letter-spacing: 0.06em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .path-row .btn.on {
+      background: rgba(110, 231, 255, 0.22);
+      border-color: rgba(110, 231, 255, 0.5);
