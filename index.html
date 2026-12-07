@@ -2638,3 +2638,23 @@
     .path-row .btn.on {
       background: rgba(110, 231, 255, 0.22);
       border-color: rgba(110, 231, 255, 0.5);
+    }
+
+    @media (max-width: 640px) {
+      #hud {
+        display: none;
+      }
+
+      section {
+        padding: 0 8vw;
+      }
+    }
+
+    body.reduce-motion * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    body.reduce-motion #intro .ring {
+      animation: none;
+    }
