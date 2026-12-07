@@ -2798,3 +2798,23 @@
     }
 
     #photo-mode {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.95);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    #photo-mode.active {
+      display: flex;
+    }
+
+    #photo-mode canvas {
+      max-width: 90vw;
+      max-height: 70vh;
+      border: 2px solid var(--ui-accent);
+      border-radius: 8px;
