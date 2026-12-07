@@ -2678,3 +2678,23 @@
     body.reduce-motion #speedo,
     body.reduce-motion #perf-graph,
     body.reduce-motion #audio-bar {
+      transition: none;
+    }
+
+    body.reduce-motion #fps {
+      opacity: 0.75;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body:not(.motion-allowed) * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      body:not(.motion-allowed) #intro .ring,
+      body:not(.motion-allowed) #title,
+      body:not(.motion-allowed) #scrollCue {
+        animation: none !important;
+      }
+    }
