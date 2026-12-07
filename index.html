@@ -2957,3 +2957,24 @@
       border-color: var(--ui-danger);
       animation: pulse 1s infinite;
     }
+
+    @keyframes pulse {
+      50% {
+        box-shadow: 0 0 12px var(--ui-danger);
+      }
+    }
+
+    #boss-banner {
+      position: fixed;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      font-size: clamp(24px, 4vw, 48px);
+      font-weight: 200;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--ui-danger);
+      text-shadow: 0 0 40px var(--ui-danger);
+      opacity: 0;
+      pointer-events: none;
