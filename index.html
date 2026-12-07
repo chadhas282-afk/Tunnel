@@ -2938,3 +2938,22 @@
     #replay-panel button {
       padding: 8px 16px;
       font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-border);
+      color: var(--ui-text);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #replay-panel button:hover {
+      background: rgba(110, 231, 255, 0.2);
+      border-color: var(--ui-accent);
+    }
+
+    #replay-panel button.recording {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: var(--ui-danger);
+      animation: pulse 1s infinite;
+    }
