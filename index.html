@@ -3037,3 +3037,24 @@
       color: var(--ui-text);
       cursor: pointer;
     }
+
+    .device-btn:hover,
+    .device-btn.connected {
+      background: rgba(110, 231, 255, 0.15);
+      border-color: var(--ui-accent);
+    }
+
+    .mapping-row {
+      display: flex;
+      gap: 6px;
+      margin: 6px 0;
+      font-size: 10px;
+      align-items: center;
+    }
+
+    .mapping-row select,
+    .mapping-row input {
+      flex: 1;
+      padding: 4px 8px;
+      font-size: 10px;
+      background: rgba(255, 255, 255, 0.05);
