@@ -2778,3 +2778,23 @@
     }
 
     .theme-progress-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      margin-left: 10px;
+      overflow: hidden;
+    }
+
+    .theme-progress-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+
+    .theme-progress-locked {
+      opacity: 0.4;
+      filter: grayscale(1);
+    }
+
+    #photo-mode {
