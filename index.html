@@ -3638,3 +3638,23 @@
       </div>
 
       <div class="panel-section" data-section="motion">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="false">
+          <h3>Motion <span class="collapse-icon">▾</span></h3>
+        </div>
+        <div class="panel-section-content">
+          <div class="row" data-search="camera sway drift idle float">
+            <label data-tip="Slow cinematic camera drift">Sway</label>
+            <input type="range" id="cam-sway" min="0" max="100" value="20" aria-label="Camera sway" />
+            <span class="value-display" id="val-cam-sway">20</span>
+          </div>
+          <div class="row" data-search="camera shake jitter turbulence">
+            <label data-tip="Continuous camera shake">Shake</label>
+            <input type="range" id="cam-shake" min="0" max="100" value="10" aria-label="Camera shake" />
+            <span class="value-display" id="val-cam-shake">10</span>
+          </div>
+          <div class="row" data-search="camera tilt bank roll amount">
+            <label data-tip="How much the camera banks while steering">Bank</label>
+            <input type="range" id="cam-tilt" min="0" max="200" value="100" aria-label="Camera bank" />
+            <span class="value-display" id="val-cam-tilt">100</span>
+          </div>
+          <div class="row" data-search="fov kick warp zoom punch">
