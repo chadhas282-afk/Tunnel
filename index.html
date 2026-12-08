@@ -3618,3 +3618,23 @@
         <div class="panel-section-header" role="button" tabindex="0" aria-expanded="false">
           <h3>Camera <span class="collapse-icon">▾</span></h3>
         </div>
+        <div class="panel-section-content">
+          <div class="row" data-search="fov field of view zoom">
+            <label data-tip="Base field of view in degrees">FOV</label>
+            <input type="range" id="fov" min="40" max="110" value="75" aria-label="Field of view" />
+            <span class="value-display" id="val-fov">75</span>
+          </div>
+          <div class="row" data-search="steer sensitivity mouse">
+            <label data-tip="Mouse/touch steering sensitivity">Steer</label>
+            <input type="range" id="steer" min="20" max="200" value="100" aria-label="Steering sensitivity" />
+            <span class="value-display" id="val-steer">100</span>
+          </div>
+          <div class="row" data-search="roll spin barrel">
+            <label data-tip="Barrel roll duration">Roll Speed</label>
+            <input type="range" id="rollspeed" min="40" max="250" value="115" aria-label="Roll speed" />
+            <span class="value-display" id="val-rollspeed">115</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section" data-section="motion">
