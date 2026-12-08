@@ -3238,3 +3238,23 @@
       border: 1px solid var(--ui-border);
       color: var(--ui-text);
       border-radius: 30px;
+      cursor: pointer;
+      display: none;
+      backdrop-filter: blur(10px);
+    }
+
+    #webxr-button:hover {
+      background: rgba(110, 231, 255, 0.2);
+      border-color: var(--ui-accent);
+    }
+
+    #webxr-button.active {
+      background: rgba(110, 231, 255, 0.2);
+      border-color: var(--ui-accent);
+    }
+
+    .colorblind-selector {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
