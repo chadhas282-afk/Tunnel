@@ -3598,3 +3598,23 @@
             <span class="value-display" id="val-density">60</span>
           </div>
           <div class="row" data-search="twist rotation spiral">
+            <label data-tip="Rotates the tunnel geometry around its axis">Twist</label>
+            <input type="range" id="twist" min="0" max="100" value="30" aria-label="Twist" />
+            <span class="value-display" id="val-twist">30</span>
+          </div>
+          <div class="row col" data-search="flight path route line helix eight chaos">
+            <label>Flight Path</label>
+            <div class="path-row">
+              <button class="btn path-btn on" data-mode="0" data-tip="Straight corridor">Line</button>
+              <button class="btn path-btn" data-mode="1" data-tip="Spiraling descent">Helix</button>
+              <button class="btn path-btn" data-mode="2" data-tip="Figure-eight weave">Eight</button>
+              <button class="btn path-btn" data-mode="3" data-tip="Random noise path">Chaos</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section" data-section="camera">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="false">
+          <h3>Camera <span class="collapse-icon">▾</span></h3>
+        </div>
