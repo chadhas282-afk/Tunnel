@@ -3438,3 +3438,23 @@
       letter-spacing: 0.3em;
       text-transform: uppercase;
       opacity: 0.7;
+    }
+
+    #loading-splash .progress {
+      width: 200px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    #loading-splash .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--ui-accent), #c084fc);
+      transition: width 0.3s ease;
+    }
+
+    #selftest {
+      position: fixed;
+      top: 0;
