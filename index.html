@@ -3098,3 +3098,23 @@
     }
 
     .access-row label {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .toggle {
+      width: 44px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--ui-border);
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .toggle.active {
+      background: var(--ui-accent);
+      border-color: var(--ui-accent);
+    }
+
+    .toggle::after {
