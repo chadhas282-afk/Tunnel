@@ -3658,3 +3658,23 @@
             <span class="value-display" id="val-cam-tilt">100</span>
           </div>
           <div class="row" data-search="fov kick warp zoom punch">
+            <label data-tip="How hard the FOV punches during warp">FOV Kick</label>
+            <input type="range" id="fov-kick" min="0" max="200" value="100" aria-label="FOV kick" />
+            <span class="value-display" id="val-fov-kick">100</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel-section" data-section="hyper">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="false">
+          <h3>Hyper Scroll <span class="collapse-icon">▾</span></h3>
+        </div>
+        <div class="panel-section-content">
+          <div class="row" data-search="hyper scroll wheel boost jump enable">
+            <label data-tip="Charge a hyperjump by scrolling, release to launch">Enabled</label>
+            <div class="toggle active" id="toggle-hyper-scroll" role="switch" aria-checked="true"
+              aria-label="Enable hyper scroll" tabindex="0"></div>
+          </div>
+          <div class="row" data-search="hyper sense charge sensitivity wheel">
+            <label data-tip="How fast scrolling charges the hyperjump">Hyper Sense</label>
+            <input type="range" id="hyper-sense" min="0" max="200" value="100" aria-label="Hyper sense" />
+            <span class="value-display" id="val-hyper-sense">100</span>
