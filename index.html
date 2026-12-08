@@ -3258,3 +3258,22 @@
       gap: 6px;
       margin-top: 10px;
       flex-wrap: wrap;
+    }
+
+    .cb-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .cb-swatch:hover {
+      transform: scale(1.15);
+    }
+
+    .cb-swatch.active {
+      border-color: #fff;
+      transform: scale(1.15);
+    }
