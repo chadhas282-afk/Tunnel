@@ -3138,3 +3138,23 @@
       inset: 0;
       z-index: 100;
       background: rgba(0, 0, 0, 0.95);
+      display: none;
+      flex-direction: column;
+    }
+
+    #shader-editor.active {
+      display: flex;
+    }
+
+    #shader-editor header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--ui-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #shader-editor h3 {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
