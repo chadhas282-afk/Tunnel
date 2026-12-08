@@ -3458,3 +3458,23 @@
     #selftest {
       position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(5, 8, 16, 0.96);
+      color: #e8ecff;
+      z-index: 99999;
+      padding: 40px;
+      overflow-y: auto;
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 12px;
+      display: none;
+    }
+
+    #selftest.active {
+      display: block;
+    }
+
+    #selftest-header {
+      display: flex;
+      align-items: center;
