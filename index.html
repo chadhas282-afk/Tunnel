@@ -3578,3 +3578,23 @@
       <button class="qb" data-target="btn-surprise" data-tip="Roll a random scene (S)">✨ Surprise</button>
       <button class="qb" data-target="btn-palette" data-tip="Command palette (⌘K)">⌘ Palette</button>
     </div>
+
+    <div class="panel-tab-panel active" data-tab="flight" role="tabpanel">
+      <div class="themes" id="themes"></div>
+
+      <div class="panel-section essential" data-section="flight">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="true">
+          <h3>Flight <span class="collapse-icon">▾</span></h3>
+        </div>
+        <div class="panel-section-content">
+          <div class="row" data-search="speed velocity throttle">
+            <label data-tip="Throttle — base forward velocity">Speed</label>
+            <input type="range" id="speed" min="0" max="100" value="28" aria-label="Speed" />
+            <span class="value-display" id="val-speed">28</span>
+          </div>
+          <div class="row" data-search="density particles count">
+            <label data-tip="How many of the 24,000 particles are drawn">Density</label>
+            <input type="range" id="density" min="20" max="100" value="60" aria-label="Density" />
+            <span class="value-display" id="val-density">60</span>
+          </div>
+          <div class="row" data-search="twist rotation spiral">
