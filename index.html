@@ -3978,3 +3978,23 @@
         <div class="panel-section-header" role="button" tabindex="0" aria-expanded="true">
           <h3>Audio <span class="collapse-icon">▾</span></h3>
         </div>
+        <div class="panel-section-content">
+          <div class="row">
+            <button class="btn" id="btn-audio" data-tip="Toggle generative engine audio">🔊 Audio</button>
+            <button class="btn" id="btn-music" data-tip="Procedural ambient soundtrack">🎵 Music</button>
+          </div>
+          <div class="row">
+            <button class="btn" id="btn-mic" data-tip="Drive visuals from microphone input">🎤 Mic</button>
+            <button class="btn" id="btn-tour" data-tip="Scripted cinematic flight">Tour ▶</button>
+          </div>
+          <div class="row" data-search="volume gain master">
+            <label data-tip="Master output level">Volume</label>
+            <input type="range" id="volume" min="0" max="100" value="60" aria-label="Volume" />
+            <span class="value-display" id="val-volume">60</span>
+          </div>
+          <div class="row" data-search="reactive audio fft frequency">
+            <label data-tip="How strongly audio drives the visuals">Reactive</label>
+            <input type="range" id="reactivity" min="0" max="100" value="50" aria-label="Audio reactivity" />
+            <span class="value-display" id="val-reactivity">50</span>
+          </div>
+          <div class="row" data-search="beat detection rhythm pulse tempo">
