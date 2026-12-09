@@ -3818,3 +3818,23 @@
             <input type="range" id="rgb-angle" min="0" max="360" value="0" aria-label="RGB angle" />
             <span class="value-display" id="val-rgb-angle">0°</span>
           </div>
+          <div class="row" data-search="film grain noise scanlines">
+            <label data-tip="Analog noise and scanlines">Grain</label>
+            <input type="range" id="grain" min="0" max="100" value="28" aria-label="Film grain" />
+            <span class="value-display" id="val-grain">28</span>
+          </div>
+          <div class="row" data-search="vignette dark edge">
+            <label data-tip="Darkened frame edges">Vignette</label>
+            <input type="range" id="vig-amt" min="0" max="100" value="60" aria-label="Vignette" />
+            <span class="value-display" id="val-vig-amt">60</span>
+          </div>
+          <div class="row" data-search="post fx preset look style">
+            <label data-tip="One-click post-processing recipe">Preset</label>
+            <select id="postfx-preset" class="select" aria-label="Post FX preset">
+              <option value="">Custom</option>
+            </select>
+          </div>
+          <div class="row" data-search="shader look style grade color">
+            <label data-tip="Combined shader look: palette, post fx and motion">Look</label>
+            <select id="shader-look" class="select" aria-label="Shader look">
+              <option value="">None</option>
