@@ -4018,3 +4018,23 @@
             <button class="btn" id="btn-voice" data-tip="Voice commands (F4)">🎤 Voice</button>
             <button class="btn" id="btn-gamepad" data-tip="Gamepad / joystick">🎮 Pad</button>
           </div>
+          <div class="row" data-search="touch gesture pinch swipe mobile">
+            <label data-tip="Enable pinch zoom and two-finger swipe hyper charge">Touch Gestures</label>
+            <div class="toggle active" id="toggle-touch" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
+          <div class="row" data-search="touch sensitivity mobile">
+            <label data-tip="Multiplier for touch gesture strength">Touch Sense</label>
+            <input type="range" id="touch-sens" min="20" max="200" value="100" aria-label="Touch sensitivity" />
+            <span class="value-display" id="val-touch-sens">100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-tab-panel" data-tab="themes" role="tabpanel">
+      <div class="panel-section essential" data-section="theme-builder">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="true">
+          <h3>Theme Builder <span class="collapse-icon">▾</span></h3>
+        </div>
+        <div class="panel-section-content">
+          <input type="text" id="theme-name-input" placeholder="Name this theme…" aria-label="Theme name" />
