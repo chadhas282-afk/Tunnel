@@ -3918,3 +3918,23 @@
             <span class="value-display" id="val-vol-density">100</span>
           </div>
           <div class="row" data-search="volumetric speed animation">
+            <label data-tip="Fog animation speed">Fog Speed</label>
+            <input type="range" id="vol-speed" min="0" max="200" value="100" aria-label="Fog speed" />
+            <span class="value-display" id="val-vol-speed">100</span>
+          </div>
+          <div class="row" data-search="volumetric color tint palette">
+            <label data-tip="Fog color tint">Fog Color</label>
+            <select id="vol-color" class="select" aria-label="Fog color"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section" data-section="grade">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="false">
+          <h3>Color Grade <span class="collapse-icon">▾</span></h3>
+        </div>
+        <div class="panel-section-content">
+          <div class="row" data-search="saturation color vivid muted">
+            <label data-tip="Color intensity">Saturation</label>
+            <input type="range" id="grade-sat" min="0" max="200" value="100" aria-label="Saturation" />
+            <span class="value-display" id="val-grade-sat">100</span>
