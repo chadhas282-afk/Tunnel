@@ -3838,3 +3838,23 @@
             <label data-tip="Combined shader look: palette, post fx and motion">Look</label>
             <select id="shader-look" class="select" aria-label="Shader look">
               <option value="">None</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section" data-section="starfield">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="false">
+          <h3>Starfield <span class="collapse-icon">▾</span></h3>
+        </div>
+        <div class="panel-section-content">
+          <div class="row" data-search="stars brightness glow sparkle">
+            <label data-tip="Brightness of the background stars">Star Brightness</label>
+            <input type="range" id="star-bright" min="0" max="200" value="100" aria-label="Star brightness" />
+            <span class="value-display" id="val-star-bright">100</span>
+          </div>
+          <div class="row" data-search="stars size point scale">
+            <label data-tip="Size of background star points">Star Size</label>
+            <input type="range" id="star-size" min="0" max="200" value="100" aria-label="Star size" />
+            <span class="value-display" id="val-star-size">100</span>
+          </div>
