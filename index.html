@@ -4058,3 +4058,23 @@
             <button class="btn" id="cb-save" data-tip="Save into your theme library">Save</button>
           </div>
         </div>
+      </div>
+
+      <div class="panel-section" data-section="theme-schedule">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="false">
+          <h3>Scheduler <span class="collapse-icon">▾</span></h3>
+        </div>
+        <div class="panel-section-content">
+          <div class="row" data-search="auto cycle theme time">
+            <label data-tip="Auto-advance themes over time">Auto-cycle</label>
+            <div class="toggle" id="theme-autocycle" role="switch" aria-checked="false" tabindex="0"></div>
+          </div>
+          <div class="row" data-search="cycle interval duration seconds">
+            <label data-tip="Seconds between automatic theme changes">Interval</label>
+            <input type="range" id="cycle-interval" min="5" max="120" value="30" aria-label="Cycle interval" />
+            <span class="value-display" id="val-cycle-interval">30s</span>
+          </div>
+          <div class="row" data-search="distance cycle theme">
+            <label data-tip="Advance theme every N light years">Per Distance</label>
+            <input type="range" id="cycle-distance" min="0" max="100" value="0" aria-label="Cycle per distance" />
+            <span class="value-display" id="val-cycle-distance">Off</span>
