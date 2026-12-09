@@ -4158,3 +4158,23 @@
           </div>
           <div class="row" data-search="opacity transparency background panel">
             <label data-tip="Panel background opacity">Panel Opacity</label>
+            <input type="range" id="bg-opacity" min="20" max="100" value="72" aria-label="Panel opacity" />
+            <span class="value-display" id="val-bg-opacity">72%</span>
+          </div>
+          <div class="row" data-search="accent color sync ui tint">
+            <label data-tip="Tint the interface with the active theme">UI Color Sync</label>
+            <div class="toggle active" id="ui-sync" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section" data-section="ui-widgets">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="false">
+          <h3>Widgets <span class="collapse-icon">▾</span></h3>
+        </div>
+        <div class="panel-section-content">
+          <div class="row" data-search="speedometer gauge velocity">
+            <label>Speedometer</label>
+            <div class="toggle active" id="w-speedo" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
+          <div class="row" data-search="minimap radar map">
