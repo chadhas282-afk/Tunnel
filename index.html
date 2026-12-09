@@ -3998,3 +3998,23 @@
             <span class="value-display" id="val-reactivity">50</span>
           </div>
           <div class="row" data-search="beat detection rhythm pulse tempo">
+            <label data-tip="Pulse the visuals on detected beats">Beat Sync</label>
+            <div class="toggle" id="toggle-beat" role="switch" aria-checked="false" tabindex="0"></div>
+          </div>
+          <div class="beat-readout" id="beat-readout">Beat sync off</div>
+        </div>
+      </div>
+
+      <div class="panel-section" data-section="input-devices">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="false">
+          <h3>Input Devices <span class="collapse-icon">▾</span></h3>
+        </div>
+        <div class="panel-section-content">
+          <div class="row">
+            <button class="btn" id="btn-midi" data-tip="Web MIDI devices and CC mapping (F2)">🎹 MIDI</button>
+            <button class="btn" id="btn-osc" data-tip="OSC output for VJ software (F3)">🌐 OSC</button>
+          </div>
+          <div class="row">
+            <button class="btn" id="btn-voice" data-tip="Voice commands (F4)">🎤 Voice</button>
+            <button class="btn" id="btn-gamepad" data-tip="Gamepad / joystick">🎮 Pad</button>
+          </div>
