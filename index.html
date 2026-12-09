@@ -3758,3 +3758,23 @@
       <div class="panel-section essential" data-section="particles">
         <div class="panel-section-header" role="button" tabindex="0" aria-expanded="true">
           <h3>Particles <span class="collapse-icon">▾</span></h3>
+        </div>
+        <div class="panel-section-content">
+          <div class="row" data-search="size scale point">
+            <label data-tip="Point sprite size multiplier">Size</label>
+            <input type="range" id="psize" min="40" max="220" value="100" aria-label="Particle size" />
+            <span class="value-display" id="val-psize">100</span>
+          </div>
+          <div class="row" data-search="spread radius width">
+            <label data-tip="Radial spread of the tunnel wall">Spread</label>
+            <input type="range" id="spread" min="50" max="170" value="100" aria-label="Spread" />
+            <span class="value-display" id="val-spread">100</span>
+          </div>
+          <div class="row" data-search="swirl spin rotate">
+            <label data-tip="Angular velocity of the whole field">Swirl</label>
+            <input type="range" id="swirl" min="0" max="100" value="25" aria-label="Swirl" />
+            <span class="value-display" id="val-swirl">25</span>
+          </div>
+          <div class="row" data-search="flicker twinkle noise">
+            <label data-tip="Per-particle brightness noise">Flicker</label>
+            <input type="range" id="flicker" min="0" max="100" value="35" aria-label="Flicker" />
