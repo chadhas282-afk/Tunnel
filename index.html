@@ -3858,3 +3858,23 @@
             <input type="range" id="star-size" min="0" max="200" value="100" aria-label="Star size" />
             <span class="value-display" id="val-star-size">100</span>
           </div>
+        </div>
+      </div>
+
+      <div class="panel-section" data-section="emitters">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="false">
+          <h3>Emitters <span class="collapse-icon">▾</span></h3>
+        </div>
+        <div class="panel-section-content">
+          <div class="row" data-search="emitter rate global density spawn speed">
+            <label data-tip="Global multiplier for all emitter spawn rates">Emitter Rate</label>
+            <input type="range" id="emitter-rate" min="0" max="200" value="100" aria-label="Emitter rate" />
+            <span class="value-display" id="val-emitter-rate">100</span>
+          </div>
+          <div class="row" data-search="emitter core source">
+            <label>Core</label>
+            <div class="toggle active" id="em-core" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
+          <div class="row" data-search="emitter ring source">
+            <label>Rings</label>
+            <div class="toggle active" id="em-rings" role="switch" aria-checked="true" tabindex="0"></div>
