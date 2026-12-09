@@ -3698,3 +3698,23 @@
             <label data-tip="Time window to chain combos, in seconds">Combo Window</label>
             <input type="range" id="hyper-combo-window" min="1" max="8" value="4" aria-label="Combo window" />
             <span class="value-display" id="val-hyper-combo-window">4</span>
+          </div>
+          <div class="row" data-search="hyper ramp intensity effect strength">
+            <label data-tip="How intense the hyperjump visual effects are">Ramp</label>
+            <input type="range" id="hyper-ramp" min="0" max="200" value="100" aria-label="Hyper ramp" />
+            <span class="value-display" id="val-hyper-ramp">100</span>
+          </div>
+          <div class="row" data-search="hyper color accent palette">
+            <label data-tip="Accent color of the hyper visuals">Color</label>
+            <select id="hyper-color" class="select" aria-label="Hyper color">
+              <option value="Accent">Accent</option>
+            </select>
+          </div>
+          <div class="row" data-search="hyper shockwaves rings burst">
+            <label data-tip="Spawn expanding shockwave rings on jump">Shockwaves</label>
+            <div class="toggle active" id="toggle-hyper-shock" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
+          <div class="row" data-search="hyper combo multiplier chain">
+            <label data-tip="Build a combo multiplier on rapid jumps">Combo</label>
+            <div class="toggle active" id="toggle-hyper-combo" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
