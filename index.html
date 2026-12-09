@@ -4078,3 +4078,23 @@
             <label data-tip="Advance theme every N light years">Per Distance</label>
             <input type="range" id="cycle-distance" min="0" max="100" value="0" aria-label="Cycle per distance" />
             <span class="value-display" id="val-cycle-distance">Off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section" data-section="history">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="false">
+          <h3>History <span class="collapse-icon">▾</span></h3>
+        </div>
+        <div class="panel-section-content">
+          <div class="row">
+            <button class="btn" id="btn-undo" data-tip="Undo (Cmd/Ctrl+Z)" aria-label="Undo" disabled>↶ Undo</button>
+            <button class="btn" id="btn-redo" data-tip="Redo (Cmd/Ctrl+Shift+Z)" aria-label="Redo" disabled>↷
+              Redo</button>
+          </div>
+          <div class="history-depth" id="history-depth">0/0</div>
+        </div>
+      </div>
+
+      <div class="panel-section" data-section="library">
+        <div class="panel-section-header" role="button" tabindex="0" aria-expanded="false">
