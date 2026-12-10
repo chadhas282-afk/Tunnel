@@ -4458,3 +4458,23 @@
       <h2 id="wm-title">Hyperdrive</h2>
       <div class="wm-sub">Particle Tunnel</div>
       <p>Ride a beam of 24,000 particles through folded spacetime. Scroll to accelerate, steer with the mouse, and hold
+        Space to break the light barrier.</p>
+      <div class="wm-actions">
+        <button id="wm-start">Start Flight</button>
+        <button class="ghost" id="wm-tour">Take the Guided Tour</button>
+        <button class="ghost" id="wm-keys">View Shortcuts</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="split-view" aria-hidden="true">
+    <div class="split-col split-left">
+      <h4>Controls</h4>
+      <div id="split-controls"></div>
+    </div>
+    <div class="split-col split-right">
+      <h4>Shader</h4>
+      <textarea id="split-shader" spellcheck="false"
+        style="width:100%;height:60vh;background:#0a0c14;border:1px solid var(--ui-border);border-radius:8px;color:#e8ecff;font-family:var(--mono);font-size:11px;padding:10px;resize:none;outline:none"></textarea>
+      <button class="btn" id="split-apply" style="width:100%;margin-top:8px">Apply Shader</button>
+    </div>
