@@ -4378,3 +4378,23 @@
             <div class="toggle active" id="tl-loop" role="switch" aria-checked="true" tabindex="0"></div>
           </div>
           <div class="row" data-search="auto director hands free">
+            <label data-tip="Automatically generate and play keyframes">Auto Director</label>
+            <div class="toggle" id="toggle-director" role="switch" aria-checked="false" tabindex="0"></div>
+          </div>
+          <div class="row" data-search="director interval seconds">
+            <label data-tip="Seconds between directed keyframes">Director Every</label>
+            <input type="range" id="director-interval" min="2" max="20" value="6" aria-label="Director interval" />
+            <span class="value-display" id="val-director-interval">6s</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="saved-badge" id="saved-badge">● Auto-saved</div>
+
+  <div id="rec-indicator" aria-hidden="true">● REC</div>
+
+  <div id="speedo" class="hidden-widget" aria-hidden="true">
+    <svg viewBox="0 0 100 100" width="100%" height="100%">
+      <circle class="track" cx="50" cy="50" r="40" />
