@@ -4498,3 +4498,23 @@
     <div class="stat-row"><span>Status</span><b id="replay-status">Idle</b></div>
     <p style="font-size:11px;opacity:.7;margin-top:8px">Record, replay and clear flights from the Replay section of the
       control deck.</p>
+  </div>
+
+  <div id="boss-banner" aria-live="assertive"></div>
+
+  <div id="midi-panel" role="region" aria-label="MIDI devices">
+    <h3>MIDI Devices</h3>
+    <div class="device-list" id="midi-inputs"></div>
+    <div class="device-list" id="midi-outputs"></div>
+    <h3 style="margin-top:16px">Mappings</h3>
+    <div id="midi-mappings"></div>
+  </div>
+
+  <div id="osc-panel" role="region" aria-label="OSC settings">
+    <h3>OSC Output</h3>
+    <div class="mapping-row">
+      <label>Host</label><input type="text" id="osc-host" value="127.0.0.1" />
+    </div>
+    <div class="mapping-row">
+      <label>Port</label><input type="number" id="osc-port" value="8000" min="1" max="65535" />
+    </div>
