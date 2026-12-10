@@ -4538,3 +4538,22 @@
     <button class="btn" id="voice-start" style="width:100%">🎤 Start Listening</button>
     <div id="voice-status" style="margin-top:10px;font-size:11px;opacity:0.7;text-align:center">Click to activate</div>
     <div id="voice-commands" style="margin-top:10px;font-size:10px;opacity:0.6"></div>
+  </div>
+
+  <div id="accessibility-panel" role="region" aria-label="Accessibility settings">
+    <h3>Accessibility</h3>
+    <p style="font-size:11px;opacity:.7;margin:0 0 10px">Full settings live in the <b>UI → Accessibility</b> section of
+      the control deck. Hotkeys: F1 this panel, F2 MIDI, F3 OSC, F4 Voice.</p>
+    <button class="btn" id="acc-open-ui" style="width:100%">Open Control Deck</button>
+  </div>
+
+  <div id="photo-mode" role="dialog" aria-modal="true" aria-label="Photo mode">
+    <canvas id="photo-canvas"></canvas>
+    <div class="exif" id="photo-exif"></div>
+    <div class="controls">
+      <button id="photo-save">💾 Save PNG</button>
+      <button id="photo-copy">📋 Copy</button>
+      <button id="photo-share">🔗 Share URL</button>
+      <button id="photo-close">✕ Close</button>
+    </div>
+  </div>
