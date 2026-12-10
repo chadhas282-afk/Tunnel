@@ -4878,3 +4878,23 @@
   `,
     };
     const volumetricPass = new ShaderPass(VOLUMETRIC_SHADER);
+    composer.addPass(volumetricPass);
+
+    const GRADE_SHADER = {
+      uniforms: {
+        tDiffuse: {value: null},
+        uSat: {value: 1},
+        uCon: {value: 1},
+        uBri: {value: 1},
+        uHue: {value: 0},
+        uPixel: {value: 0},
+        uScan: {value: 0},
+        uGlitch: {value: 0},
+        uTime: {value: 0},
+      },
+      vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
