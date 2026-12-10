@@ -4718,3 +4718,23 @@
     renderer.toneMappingExposure = 1.05;
     renderer.domElement.classList.add("webgl");
     document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(THEMES[0].bg);
+    scene.fog = new THREE.FogExp2(THEMES[0].fog, 0.035);
+
+    const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 200);
+    const TUNNEL_LENGTH = 90;
+    camera.position.z = 0;
+
+    scene.add(new THREE.AmbientLight(0x404866, 1.2));
+    const camLight = new THREE.PointLight(0xffffff, 260, 90, 2);
+    scene.add(camLight);
+
+    const params = {
+      speed: 0.28,
+      density: 0.6,
+      twist: 0.3,
+      warp: 0,
+      autopilot: false,
+      pathMode: 0,
