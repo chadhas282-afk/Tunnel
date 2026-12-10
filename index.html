@@ -4358,3 +4358,23 @@
           <div class="row">
             <button class="btn" id="tl-capture" data-tip="Capture the current scene as a keyframe">◆ Capture</button>
             <button class="btn" id="tl-add" data-tip="Add a randomized keyframe">🎲 Random Key</button>
+          </div>
+          <div class="row">
+            <button class="btn" id="tl-play" data-tip="Play or pause the timeline">▶ Play</button>
+            <button class="btn" id="tl-clear" data-tip="Remove all keyframes">✕ Clear</button>
+          </div>
+          <div class="row" data-search="timeline duration seconds length">
+            <label data-tip="Loop length in seconds">Duration</label>
+            <input type="range" id="tl-duration" min="2" max="60" value="10" aria-label="Timeline duration" />
+            <span class="value-display" id="val-tl-duration">10s</span>
+          </div>
+          <div class="row" data-search="timeline scrub playhead">
+            <label data-tip="Scrub the playhead">Playhead</label>
+            <input type="range" id="tl-scrub" min="0" max="1000" value="0" aria-label="Timeline playhead" />
+            <span class="value-display" id="tl-status">0.0s</span>
+          </div>
+          <div class="row" data-search="timeline loop repeat">
+            <label data-tip="Loop the timeline">Loop</label>
+            <div class="toggle active" id="tl-loop" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
+          <div class="row" data-search="auto director hands free">
