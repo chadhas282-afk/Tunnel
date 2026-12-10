@@ -4518,3 +4518,23 @@
     <div class="mapping-row">
       <label>Port</label><input type="number" id="osc-port" value="8000" min="1" max="65535" />
     </div>
+    <button class="btn" id="osc-connect" style="margin-top:10px;width:100%">Connect</button>
+    <div class="mapping-row" style="margin-top:12px">
+      <label>Address</label><input type="text" id="osc-address" value="/hyperdrive" />
+    </div>
+    <div class="mapping-row">
+      <label>Value</label>
+      <select id="osc-value">
+        <option value="speed">Speed</option>
+        <option value="warp">Warp</option>
+        <option value="theme">Theme</option>
+        <option value="density">Density</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="voice-panel" role="region" aria-label="Voice commands">
+    <h3>Voice Commands</h3>
+    <button class="btn" id="voice-start" style="width:100%">🎤 Start Listening</button>
+    <div id="voice-status" style="margin-top:10px;font-size:11px;opacity:0.7;text-align:center">Click to activate</div>
+    <div id="voice-commands" style="margin-top:10px;font-size:10px;opacity:0.6"></div>
