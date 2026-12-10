@@ -4678,3 +4678,23 @@
 
   <div id="intro">
     <div class="ring"></div>
+    <p>Click to enter hyperdrive</p>
+  </div>
+
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+  <script type="module">
+    import * as THREE from "three";
+    import {EffectComposer} from "three/addons/postprocessing/EffectComposer.js";
+    import {RenderPass} from "three/addons/postprocessing/RenderPass.js";
+    import {UnrealBloomPass} from "three/addons/postprocessing/UnrealBloomPass.js";
+    import {AfterimagePass} from "three/addons/postprocessing/AfterimagePass.js";
+    import {ShaderPass} from "three/addons/postprocessing/ShaderPass.js";
+    import {FilmPass} from "three/addons/postprocessing/FilmPass.js";
