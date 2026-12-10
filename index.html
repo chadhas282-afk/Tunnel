@@ -4858,3 +4858,23 @@
       }
       return v;
     }
+
+    void main() {
+      vec3 col = texture2D(tDiffuse, vUv).rgb;
+      if (uAmount > 0.001) {
+        vec2 c = vUv - 0.5;
+        c.x *= uAspect;
+        float r = length(c);
+        float ang = atan(c.y, c.x);
+        vec2 p = vec2(ang * 1.6, r * 3.0 - uTime * uSpeed);
+        float n = fbm(p * (1.4 + uDensity * 2.0));
+        float fall = mix(0.25, 1.0, 1.0 - smoothstep(0.0, 0.9, r));
+        float fog = max(0.0, n - 0.45) * uAmount * fall * 1.8;
+        vec3 tint = mix(uColorA, uColorB, clamp(r * 1.6, 0.0, 1.0));
+        col += tint * fog;
+      }
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `,
+    };
+    const volumetricPass = new ShaderPass(VOLUMETRIC_SHADER);
