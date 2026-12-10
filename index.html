@@ -4578,3 +4578,22 @@
   </div>
 
   <button id="webxr-button" aria-label="Enter VR">🥽 Enter VR</button>
+
+  <div id="attractor-indicator" aria-hidden="true"></div>
+
+  <div id="mutation-indicator" aria-live="polite"></div>
+
+  <div id="seizure-warning" role="dialog" aria-modal="true" aria-labelledby="sw-title">
+    <h2 id="sw-title">⚠ Photosensitivity Warning</h2>
+    <p>Hyperdrive uses flashing lights, rapid motion, colour shifts and pulsing particles. If you have photosensitive
+      epilepsy, a migraine condition, or are sensitive to motion, choose Safe Mode. Safe Mode turns off flashes, RGB
+      split, film grain, trails and pulsing, and slows all animation.</p>
+    <p>Safe Mode can also be switched on later at any time from <b>UI &rarr; Accessibility &rarr; Seizure Safe</b>, or
+      by
+      pressing <b>F1</b> to open the accessibility panel.</p>
+    <p>If you are unsure, Safe Mode is the safer choice. It does not affect navigation or audio.</p>
+    <div class="btn-row">
+      <button class="btn-safe" id="sw-safe" aria-describedby="sw-title">Enable Safe Mode</button>
+      <button class="btn-continue" id="sw-continue">Continue at full effects</button>
+    </div>
+  </div>
