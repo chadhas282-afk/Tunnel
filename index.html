@@ -4818,3 +4818,23 @@
         uAspect: {value: 1.0},
         uColorA: {value: new THREE.Color(0x4dd8ff)},
         uColorB: {value: new THREE.Color(0xb76bff)},
+      },
+      vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+      fragmentShader: `
+    uniform sampler2D tDiffuse;
+    uniform float uTime;
+    uniform float uAmount;
+    uniform float uDensity;
+    uniform float uSpeed;
+    uniform float uAspect;
+    uniform vec3 uColorA;
+    uniform vec3 uColorB;
+    varying vec2 vUv;
+
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
