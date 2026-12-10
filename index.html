@@ -4698,3 +4698,23 @@
     import {AfterimagePass} from "three/addons/postprocessing/AfterimagePass.js";
     import {ShaderPass} from "three/addons/postprocessing/ShaderPass.js";
     import {FilmPass} from "three/addons/postprocessing/FilmPass.js";
+    import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
+    import {RGBShiftShader} from "three/addons/shaders/RGBShiftShader.js";
+
+    const THEMES = [
+      {name: "Aurora", a: 0x4dd8ff, b: 0xb76bff, bg: 0x02030a, fog: 0x02030a},
+      {name: "Ember", a: 0xffb347, b: 0xff3860, bg: 0x0a0302, fog: 0x0a0302},
+      {name: "Toxic", a: 0x9dff3b, b: 0x00ffc8, bg: 0x010803, fog: 0x010803},
+      {name: "Candy", a: 0xff6ee7, b: 0x6ea8ff, bg: 0x07030c, fog: 0x07030c},
+      {name: "Solar", a: 0xfff2ae, b: 0xff7b00, bg: 0x0a0600, fog: 0x0a0600},
+      {name: "Ghost", a: 0xffffff, b: 0x8899bb, bg: 0x000000, fog: 0x000000},
+    ];
+    let themeIndex = 0;
+
+    const renderer = new THREE.WebGLRenderer({antialias: true, powerPreference: "high-performance"});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.domElement.classList.add("webgl");
+    document.body.appendChild(renderer.domElement);
