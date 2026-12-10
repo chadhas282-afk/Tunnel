@@ -4557,3 +4557,24 @@
       <button id="photo-close">✕ Close</button>
     </div>
   </div>
+
+  <div id="shader-editor" role="dialog" aria-modal="true" aria-label="Shader editor">
+    <header>
+      <h3>Shader Editor</h3>
+      <div class="tabs">
+        <button class="tab active" data-shader="particle">Particle</button>
+        <button class="tab" data-shader="star">Stars</button>
+        <button class="tab" data-shader="burst">Burst</button>
+        <button class="tab" data-shader="streak">Streaks</button>
+        <button class="tab" data-shader="post">Post-FX</button>
+      </div>
+    </header>
+    <textarea id="shader-code" spellcheck="false" aria-label="GLSL shader code"></textarea>
+    <div class="editor-footer">
+      <button id="shader-compile">Compile</button>
+      <button id="shader-reset" class="primary">Reset</button>
+      <button id="shader-close">Close</button>
+    </div>
+  </div>
+
+  <button id="webxr-button" aria-label="Enter VR">🥽 Enter VR</button>
