@@ -4778,3 +4778,22 @@
       hyperFlashOn: true,
       hyperColor: "Accent",
       scrollTextOn: true,
+      zoneBurstOn: true,
+      textRevealOn: true,
+      scrollTextSize: 1.0,
+      touchControls: true,
+      touchSens: 1.0,
+      volOn: true,
+      volAmount: 0.35,
+      volDensity: 1.0,
+      volSpeed: 1.0,
+      volColor: "Cyan",
+    };
+
+    let emitterEnabled = {CORE: true, RINGS: true, CRYSTALS: true, NEBULAS: true, SPIRALS: true, FIREFLIES: true};
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+
+    const afterimagePass = new AfterimagePass(0.6);
+    composer.addPass(afterimagePass);
