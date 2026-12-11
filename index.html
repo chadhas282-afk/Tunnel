@@ -5238,3 +5238,23 @@
       new THREE.IcosahedronGeometry(1.7, 2),
       new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0.85, fog: false, blending: THREE.AdditiveBlending})
     );
+    const coreGlow = makeNebulaSprite(0x6ee7ff, 30, [0, 0, -78]);
+    scene.remove(coreGlow);
+    coreGlow.material.fog = false;
+    coreGroup.add(coreWire, coreInner, coreGlow);
+    scene.add(coreGroup);
+
+    const mouse = {x: 0, y: 0};
+    const smooth = {x: 0, y: 0};
+    let warpHeld = false;
+    let scrollProgress = 0;
+    let scrollTarget = 0;
+    let scrollVel = 0;
+    let lastScrollY = scrollY;
+
+    addEventListener("mousemove", (e) => {
+      mouse.x = (e.clientX / innerWidth) * 2 - 1;
+      mouse.y = (e.clientY / innerHeight) * 2 - 1;
+    });
+    addEventListener("touchmove", (e) => {
+      const t = e.touches[0];
