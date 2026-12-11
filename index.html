@@ -5298,3 +5298,23 @@
     function updateHyperMeter() {
       if (!hyperMeter) return;
       const over = hyperCharge > 1;
+      const pct = Math.round(Math.min(hyperCharge, 1) * 100);
+      hyperMeterFill.style.width = pct + "%";
+      hyperMeter.classList.toggle("ready", hyperCharge >= params.hyperThreshold);
+      hyperMeter.classList.toggle("overcharge", over);
+      if (hyperCharge > 0.001) {
+        hyperMeter.classList.add("show");
+        hyperMeterLabel.textContent = over
+          ? "OVERCHARGE " + Math.round((hyperCharge - 1) * 200) + "%"
+          : hyperCharge >= params.hyperThreshold
+            ? "Release to hyperjump"
+            : "Charging " + pct + "%";
+      } else {
+        hyperMeter.classList.remove("show");
+      }
+      const canRing = params.hyperRingOn && !hyperMotionSafe();
+      if (hyperRing) {
+        hyperRing.style.setProperty("--p", Math.min(hyperCharge / HYPER_MAX, 1).toFixed(3));
+        hyperRing.classList.toggle("show", hyperCharge > 0.02 && canRing);
+        hyperRing.classList.toggle("ready", hyperCharge >= params.hyperThreshold && canRing);
+        if (hyperRingLabel) hyperRingLabel.textContent = hyperCharge >= params.hyperThreshold ? "READY" : pct + "%";
