@@ -5378,3 +5378,23 @@
       const charge = hyperCharge;
       hyperCharge = 0;
       updateHyperMeter();
+      if (charge >= params.hyperThreshold) triggerHyperJump(charge);
+    }
+
+    addEventListener("wheel", (e) => {
+      if (!introDone || !params.hyperScroll) return;
+      const d = Math.min(Math.abs(e.deltaY), 120);
+      hyperCharge = Math.min(HYPER_MAX, hyperCharge + (d / 760) * params.hyperSense);
+      updateHyperMeter();
+      clearTimeout(hyperChargeTimer);
+      hyperChargeTimer = setTimeout(releaseHyper, 150);
+    }, {passive: true});
+
+    const HYPER_RANGE_MAP = {
+      "hyper-sense": ["hyperSense", 0.01],
+      "hyper-threshold": ["hyperThreshold", 0.01],
+      "hyper-power": ["hyperPower", 0.01],
+      "hyper-cooldown": ["hyperCooldown", 0.01],
+      "hyper-combo-window": ["hyperComboWindow", 1],
+      "hyper-ramp": ["hyperRamp", 0.01],
+    };
