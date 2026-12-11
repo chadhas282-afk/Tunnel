@@ -5358,3 +5358,23 @@
         if (hyperLines) {
           hyperLines.classList.remove("active");
           void hyperLines.offsetWidth;
+          hyperLines.classList.add("active");
+        }
+        spawnShockRings(strength);
+        hyperFlash(0.55);
+        showScrollText(over > 0 ? "OVERCHARGE" : "HYPERJUMP",
+          hyperCombo > 1 ? "COMBO x" + hyperCombo : "Warp drive engaged",
+          {hyper: true, duration: 1300});
+        document.body.classList.add("hyper-jump");
+        setTimeout(() => document.body.classList.remove("hyper-jump"), 780);
+      }
+      audioWhoosh();
+      const mult = (1 + strength * 1.4) * (1 + (hyperCombo - 1) * 0.08) * params.hyperPower;
+      showToast((over > 0 ? "OVERCHARGE " : "") + "HYPERJUMP x" + mult.toFixed(2) + (hyperCombo > 1 ? "  COMBO x" + hyperCombo : ""));
+      announce("Hyperjump engaged" + (hyperCombo > 1 ? ", combo " + hyperCombo : ""));
+    }
+
+    function releaseHyper() {
+      const charge = hyperCharge;
+      hyperCharge = 0;
+      updateHyperMeter();
