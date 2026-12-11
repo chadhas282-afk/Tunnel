@@ -4978,3 +4978,23 @@
     uniform float uBright;
     void main() {
       vec2 uv = gl_PointCoord - 0.5;
+      float a = smoothstep(0.5, 0.05, length(uv));
+      gl_FragColor = vec4(vec3(0.85, 0.9, 1.0), a * vTw * uBright);
+    }
+  `,
+      uniforms: {uTime: {value: 0}, uBright: {value: 1}, uSize: {value: 1}},
+    });
+    const stars = new THREE.Points(starGeo, starMat);
+    stars.frustumCulled = false;
+    scene.add(stars);
+
+    function makeNebulaSprite(hex, scale, pos) {
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = 256;
+      const ctx = cv.getContext("2d");
+      const g = ctx.createRadialGradient(128, 128, 10, 128, 128, 128);
+      g.addColorStop(0, "rgba(255,255,255,0.5)");
+      g.addColorStop(0.4, "rgba(255,255,255,0.12)");
+      g.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
