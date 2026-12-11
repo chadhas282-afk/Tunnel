@@ -5078,3 +5078,23 @@
   `,
       fragmentShader: `
     varying vec3 vColor;
+    varying float vFade;
+    varying float vFlick;
+    uniform vec4 uAudio;
+    void main() {
+      vec2 uv = gl_PointCoord - 0.5;
+      float d = length(uv);
+      float alpha = smoothstep(0.5, 0.0, d);
+      alpha *= alpha;
+      vec3 c = vColor;
+      c += vec3(uAudio.x * 0.2, uAudio.y * 0.1, uAudio.z * 0.15);
+      gl_FragColor = vec4(c, alpha * vFade * vFlick);
+    }
+  `,
+      uniforms: {
+        uTime: {value: 0},
+        uSpread: {value: 1},
+        uSizeMul: {value: 1},
+        uFlicker: {value: 0.35},
+        uAudio: {value: new THREE.Vector4(0, 0, 0, 0)},
+      },
