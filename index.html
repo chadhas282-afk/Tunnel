@@ -5058,3 +5058,23 @@
     varying float vFade;
     varying float vFlick;
     uniform float uTime;
+    uniform float uSpread;
+    uniform float uSizeMul;
+    uniform float uFlicker;
+    uniform vec4 uAudio;
+    void main() {
+      vColor = color;
+      vec3 p = position;
+      p.xy *= uSpread;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      float dist = -mv.z;
+      vFade = smoothstep(0.0, 14.0, dist) * (1.0 - smoothstep(70.0, 105.0, dist));
+      vFlick = 1.0 - uFlicker * 0.65 * (0.5 + 0.5 * sin(uTime * 9.0 + aSize * 91.0));
+      float ps = aSize * (150.0 / max(dist, 0.5)) * (0.7 + 0.3 * sin(uTime * 2.0 + aSize * 40.0));
+      ps *= 1.0 + uAudio.x * 0.5;
+      gl_PointSize = min(ps * uSizeMul, 60.0);
+      gl_Position = projectionMatrix * mv;
+    }
+  `,
+      fragmentShader: `
+    varying vec3 vColor;
