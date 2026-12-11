@@ -5038,3 +5038,23 @@
       colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
       sizes[i] = 0.5 + t * 1.6;
     }
+
+    for (let i = 0; i < MAX; i++) {spawn(i); paintParticle(i, THEMES[0]);}
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    geometry.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+    geometry.setDrawRange(0, Math.floor(MAX * params.density));
+
+    const material = new THREE.ShaderMaterial({
+      transparent: true,
+      vertexColors: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+    attribute float aSize;
+    varying vec3 vColor;
+    varying float vFade;
+    varying float vFlick;
+    uniform float uTime;
