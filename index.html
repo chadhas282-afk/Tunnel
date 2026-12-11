@@ -4998,3 +4998,23 @@
       g.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, 256, 256);
+      const tex = new THREE.CanvasTexture(cv);
+      const m = new THREE.SpriteMaterial({
+        map: tex, color: hex, transparent: true, opacity: 0.16,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      });
+      const sp = new THREE.Sprite(m);
+      sp.scale.setScalar(scale);
+      sp.position.set(pos[0], pos[1], pos[2]);
+      scene.add(sp);
+      return sp;
+    }
+    const nebulas = [
+      makeNebulaSprite(0x4455ff, 60, [-35, 18, -70]),
+      makeNebulaSprite(0xff4488, 70, [40, -22, -85]),
+      makeNebulaSprite(0x22ffee, 55, [10, 30, -95]),
+    ];
+
+    const MAX = 24000;
+    const positions = new Float32Array(MAX * 3);
+    const seeds = new Float32Array(MAX);
