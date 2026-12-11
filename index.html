@@ -5118,3 +5118,23 @@
       transparent: true, depthWrite: false, vertexColors: true, blending: THREE.AdditiveBlending,
       vertexShader: `
     attribute float aAlpha;
+    varying vec3 vC;
+    varying float vA;
+    void main() {
+      vC = color; vA = aAlpha;
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      float d = max(-mv.z, 0.5);
+      gl_PointSize = min(80.0 / d, 16.0);
+      gl_Position = projectionMatrix * mv;
+    }
+  `,
+      fragmentShader: `
+    varying vec3 vC;
+    varying float vA;
+    void main() {
+      float a = smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5));
+      gl_FragColor = vec4(vC, a * vA);
+    }
+  `,
+    });
+    const burstPoints = new THREE.Points(burstGeo, burstMat);
