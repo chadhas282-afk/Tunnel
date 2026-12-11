@@ -4898,3 +4898,23 @@
       vUv = uv;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
+  `,
+      fragmentShader: `
+    uniform sampler2D tDiffuse;
+    uniform float uSat;
+    uniform float uCon;
+    uniform float uBri;
+    uniform float uHue;
+    uniform float uPixel;
+    uniform float uScan;
+    uniform float uGlitch;
+    uniform float uTime;
+    varying vec2 vUv;
+
+    vec3 hueRotate(vec3 c, float a) {
+      const vec3 k = vec3(0.57735);
+      float cs = cos(a);
+      return c * cs + cross(k, c) * sin(a) + k * dot(k, c) * (1.0 - cs);
+    }
+
+    void main() {
