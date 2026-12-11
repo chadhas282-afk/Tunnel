@@ -5258,3 +5258,23 @@
     });
     addEventListener("touchmove", (e) => {
       const t = e.touches[0];
+      mouse.x = (t.clientX / innerWidth) * 2 - 1;
+      mouse.y = (t.clientY / innerHeight) * 2 - 1;
+    }, {passive: true});
+
+    addEventListener("scroll", () => {
+      const doc = document.documentElement;
+      scrollTarget = Math.min(Math.max(scrollY / Math.max(doc.scrollHeight - innerHeight, 1), 0), 1);
+    }, {passive: true});
+
+    let hyperCharge = 0;
+    let hyperJump = 0;
+    let hyperJumpCooldown = 0;
+    let hyperChargeTimer = null;
+    let hyperCombo = 1;
+    let hyperComboTimer = null;
+    const HYPER_MAX = 1.5;
+    const hyperMeter = document.getElementById("hyper-meter");
+    const hyperMeterFill = document.getElementById("hm-fill");
+    const hyperMeterLabel = document.getElementById("hm-label");
+    const hyperLines = document.getElementById("hyper-lines");
