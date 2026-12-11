@@ -4958,3 +4958,23 @@
       starPhase[i] = Math.random() * Math.PI * 2;
     }
     starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+    starGeo.setAttribute("aPhase", new THREE.BufferAttribute(starPhase, 1));
+    let starMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: `
+    attribute float aPhase;
+    varying float vTw;
+    uniform float uTime;
+    uniform float uSize;
+    void main() {
+      vTw = 0.55 + 0.45 * sin(uTime * 1.6 + aPhase);
+      vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+      gl_PointSize = (1.0 + fract(aPhase) * 2.2) * uSize * (300.0 / max(-mvPosition.z, 1.0));
+      gl_Position = projectionMatrix * mvPosition;
+    }
+  `,
+      fragmentShader: `
+    varying float vTw;
+    uniform float uBright;
+    void main() {
+      vec2 uv = gl_PointCoord - 0.5;
