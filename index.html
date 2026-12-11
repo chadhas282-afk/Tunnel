@@ -5337,3 +5337,24 @@
         setTimeout(() => ring.remove(), 1200 + i * 90);
       }
     }
+
+    function triggerHyperJump(strength) {
+      if (hyperJumpCooldown > 0) return;
+      const motionSafe = hyperMotionSafe();
+      const over = Math.max(0, strength - 1);
+      hyperCombo = params.hyperComboOn ? Math.min(9, hyperCombo + 1) : 1;
+      clearTimeout(hyperComboTimer);
+      if (params.hyperComboOn) {
+        hyperComboTimer = setTimeout(() => {hyperCombo = 1;}, Math.max(1, params.hyperComboWindow) * 1000);
+      }
+      hyperJump = Math.min(2.4, (0.75 + strength * 0.9) * (1 + (hyperCombo - 1) * 0.08) * params.hyperPower);
+      hyperJumpCooldown = Math.max(0, params.hyperCooldown);
+      params.warp = 1;
+      if (motionSafe) {
+        hyperFlash(0.3);
+      } else {
+        shake = Math.min(shake + 1.1 + strength, 3.0);
+        fireBurst();
+        if (hyperLines) {
+          hyperLines.classList.remove("active");
+          void hyperLines.offsetWidth;
