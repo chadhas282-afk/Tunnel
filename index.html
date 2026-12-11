@@ -5418,3 +5418,23 @@
         el.classList.toggle("active", params[key]);
         el.setAttribute("aria-checked", params[key] ? "true" : "false");
         if (render && (key === "hyperRingOn" || key === "hyperShockOn")) updateHyperMeter();
+      };
+      apply(el.classList.contains("active"), false);
+      const flip = () => apply(!params[key], true);
+      el.addEventListener("click", flip);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {e.preventDefault(); flip();}
+      });
+    });
+
+    const hyperToggle = document.getElementById("toggle-hyper-scroll");
+    if (hyperToggle) {
+      const applyHyperToggle = (on, persist) => {
+        params.hyperScroll = !!on;
+        hyperToggle.classList.toggle("active", params.hyperScroll);
+        hyperToggle.setAttribute("aria-checked", params.hyperScroll ? "true" : "false");
+        if (persist) localStorage.setItem("hyperdrive-hyperscroll", params.hyperScroll ? "1" : "0");
+        if (!params.hyperScroll) {
+          hyperCharge = 0;
+          if (hyperMeter) hyperMeter.classList.remove("show", "ready", "overcharge");
+          if (hyperRing) hyperRing.classList.remove("show", "ready");
