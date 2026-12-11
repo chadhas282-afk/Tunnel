@@ -5398,3 +5398,23 @@
       "hyper-combo-window": ["hyperComboWindow", 1],
       "hyper-ramp": ["hyperRamp", 0.01],
     };
+    Object.entries(HYPER_RANGE_MAP).forEach(([id, cfg]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", (e) => {params[cfg[0]] = (+e.target.value) * cfg[1];});
+    });
+
+    const HYPER_TOGGLE_MAP = {
+      "toggle-hyper-shock": "hyperShockOn",
+      "toggle-hyper-combo": "hyperComboOn",
+      "toggle-hyper-ring": "hyperRingOn",
+      "toggle-hyper-flash": "hyperFlashOn",
+    };
+    Object.entries(HYPER_TOGGLE_MAP).forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const apply = (on, render) => {
+        params[key] = !!on;
+        el.classList.toggle("active", params[key]);
+        el.setAttribute("aria-checked", params[key] ? "true" : "false");
+        if (render && (key === "hyperRingOn" || key === "hyperShockOn")) updateHyperMeter();
