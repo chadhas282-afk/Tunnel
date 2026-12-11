@@ -5318,3 +5318,22 @@
         hyperRing.classList.toggle("show", hyperCharge > 0.02 && canRing);
         hyperRing.classList.toggle("ready", hyperCharge >= params.hyperThreshold && canRing);
         if (hyperRingLabel) hyperRingLabel.textContent = hyperCharge >= params.hyperThreshold ? "READY" : pct + "%";
+      }
+      if (hyperChargeLines) {
+        const amt = hyperMotionSafe() ? 0 : Math.min(hyperCharge, HYPER_MAX);
+        hyperChargeLines.style.opacity = (amt * 0.45).toFixed(3);
+        hyperChargeLines.style.transform = "scale(" + (0.85 + amt * 0.35).toFixed(3) + ")";
+      }
+    }
+
+    function spawnShockRings(strength) {
+      if (!hyperShock || hyperMotionSafe() || !params.hyperShockOn) return;
+      const n = strength > 1 ? 4 : 3;
+      for (let i = 0; i < n; i++) {
+        const ring = document.createElement("div");
+        ring.className = "hyper-shock-ring";
+        ring.style.setProperty("--delay", (i * 0.09) + "s");
+        hyperShock.appendChild(ring);
+        setTimeout(() => ring.remove(), 1200 + i * 90);
+      }
+    }
