@@ -5478,3 +5478,23 @@
 
     const scrollTextEl = document.getElementById("scroll-text");
     const scrollTextWord = document.getElementById("st-word");
+    const scrollTextSub = document.getElementById("st-sub");
+    let scrollTextHideTimer = null;
+    let lastScrollText = "";
+
+    function showScrollText(word, sub, opts = {}) {
+      if (!scrollTextEl || hyperMotionSafe()) return;
+      if (opts.kinetic !== false && !params.scrollTextOn) return;
+      lastScrollText = word;
+      scrollTextWord.textContent = word;
+      scrollTextSub.textContent = sub || "";
+      scrollTextEl.classList.toggle("hyper", !!opts.hyper);
+      scrollTextEl.classList.add("show");
+      scrollTextEl.classList.remove("burst");
+      void scrollTextEl.offsetWidth;
+      scrollTextEl.classList.add("burst");
+      clearTimeout(scrollTextHideTimer);
+      scrollTextHideTimer = setTimeout(() => {
+        scrollTextEl.classList.remove("show", "burst", "hyper");
+      }, opts.duration || 1600);
+    }
