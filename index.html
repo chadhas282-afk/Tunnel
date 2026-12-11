@@ -5098,3 +5098,23 @@
         uFlicker: {value: 0.35},
         uAudio: {value: new THREE.Vector4(0, 0, 0, 0)},
       },
+    });
+
+    const points = new THREE.Points(geometry, material);
+    scene.add(points);
+
+    const BURST_MAX = 700;
+    const burstGeo = new THREE.BufferGeometry();
+    const bPos = new Float32Array(BURST_MAX * 3);
+    const bVel = new Float32Array(BURST_MAX * 3);
+    const bCol = new Float32Array(BURST_MAX * 3);
+    const bAlpha = new Float32Array(BURST_MAX);
+    const bLife = new Float32Array(BURST_MAX);
+    let burstCursor = 0;
+    burstGeo.setAttribute("position", new THREE.BufferAttribute(bPos, 3));
+    burstGeo.setAttribute("color", new THREE.BufferAttribute(bCol, 3));
+    burstGeo.setAttribute("aAlpha", new THREE.BufferAttribute(bAlpha, 1));
+    const burstMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, vertexColors: true, blending: THREE.AdditiveBlending,
+      vertexShader: `
+    attribute float aAlpha;
