@@ -5438,3 +5438,23 @@
           hyperCharge = 0;
           if (hyperMeter) hyperMeter.classList.remove("show", "ready", "overcharge");
           if (hyperRing) hyperRing.classList.remove("show", "ready");
+          if (hyperChargeLines) hyperChargeLines.style.opacity = "0";
+        }
+      };
+      applyHyperToggle(localStorage.getItem("hyperdrive-hyperscroll") !== "0", false);
+      const flip = () => applyHyperToggle(!params.hyperScroll, true);
+      hyperToggle.addEventListener("click", flip);
+      hyperToggle.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {e.preventDefault(); flip();}
+      });
+    }
+
+    const HYPER_COLORS = {
+      Accent: "",
+      Inferno: "#ff6a3c",
+      Frost: "#8ad6ff",
+      Prism: "#c77dff",
+      Toxic: "#7dff9b",
+    };
+    function applyHyperColor(name) {
+      if (!(name in HYPER_COLORS)) name = "Accent";
