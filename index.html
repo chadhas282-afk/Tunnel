@@ -5458,3 +5458,23 @@
     };
     function applyHyperColor(name) {
       if (!(name in HYPER_COLORS)) name = "Accent";
+      params.hyperColor = name;
+      const c = HYPER_COLORS[name];
+      if (c) document.documentElement.style.setProperty("--hyper-accent", c);
+      else document.documentElement.style.removeProperty("--hyper-accent");
+    }
+    const hyperColorSel = document.getElementById("hyper-color");
+    if (hyperColorSel) {
+      hyperColorSel.innerHTML = "";
+      Object.keys(HYPER_COLORS).forEach((n) => {
+        const o = document.createElement("option");
+        o.value = n; o.textContent = n;
+        hyperColorSel.appendChild(o);
+      });
+      hyperColorSel.value = params.hyperColor;
+      applyHyperColor(params.hyperColor);
+      hyperColorSel.addEventListener("change", (e) => applyHyperColor(e.target.value));
+    }
+
+    const scrollTextEl = document.getElementById("scroll-text");
+    const scrollTextWord = document.getElementById("st-word");
