@@ -6078,3 +6078,23 @@
       else {
         const fwd = e.key === "ArrowRight" || e.key === "ArrowDown";
         i = (i + (fwd ? 1 : btns.length - 1)) % btns.length;
+      }
+      btns[i].focus();
+      setTheme(i);
+    });
+
+    function setTheme(i) {
+      themeIndex = i;
+      const theme = THEMES[i];
+      scene.background.setHex(theme.bg);
+      scene.fog.color.setHex(theme.fog);
+      ringMat.color.setHex(theme.a);
+      crystalMat.emissive.setHex(theme.a);
+      coreWire.material.color.setHex(theme.a);
+      coreGlow.material.color.setHex(theme.a);
+      for (let p = 0; p < MAX; p++) paintParticle(p, theme);
+      for (let s = 0; s < STREAK_COUNT; s++) {
+        const c = colorA.clone().lerp(colorB, streakSeeds[s]);
+        sCol.set([c.r, c.g, c.b, c.r, c.g, c.b], s * 6);
+      }
+      streakGeo.attributes.color.needsUpdate = true;
