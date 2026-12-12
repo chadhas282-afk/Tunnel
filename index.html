@@ -5698,3 +5698,23 @@
         warpHeld = true;
         setTimeout(() => {warpHeld = false;}, 150);
       }
+      touchStart = {x: 0, y: 0, time: 0, touches: 0};
+    }, {passive: true});
+
+    const touchState = {pinch: false, dist: 0, startFov: 0, lastY: 0, lastTap: 0};
+    renderer.domElement.style.touchAction = "none";
+    renderer.domElement.addEventListener("touchstart", (e) => {
+      if (!params.touchControls) return;
+      if (e.touches.length === 2) {
+        touchState.pinch = true;
+        touchState.dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        touchState.startFov = camera.fov;
+        touchState.lastY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        navigator.vibrate?.(12);
+      }
+    }, {passive: true});
+    renderer.domElement.addEventListener("touchmove", (e) => {
+      if (!params.touchControls || !touchState.pinch || e.touches.length < 2) return;
+      e.preventDefault();
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      const ratio = touchState.dist / Math.max(d, 1);
