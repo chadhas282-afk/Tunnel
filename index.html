@@ -5838,3 +5838,23 @@
     function applyMIDICC(action, value) {
       switch (action) {
         case "speed": params.speed = value; $("speed").value = value * 100; break;
+        case "density": params.density = value; $("density").value = value * 100; break;
+        case "twist": params.twist = value; $("twist").value = value * 100; break;
+        case "warp": warpHeld = value > 0.5; break;
+        case "bloom": bloomPass.strength = value * 1.8; $("bloom").value = value * 100; break;
+        case "theme": setTheme(Math.floor(value * THEMES.length)); break;
+      }
+    }
+    function updateMIDIPanel() {
+      const inputsEl = document.getElementById("midi-inputs");
+      const outputsEl = document.getElementById("midi-outputs");
+      inputsEl.innerHTML = ""; outputsEl.innerHTML = "";
+      midiInputs.forEach(input => {
+        const btn = document.createElement("button"); btn.className = "device-btn"; btn.textContent = `🎹 ${input.name} (in)`;
+        btn.onclick = () => {btn.classList.toggle("connected"); showToast(`MIDI input ${btn.classList.contains("connected") ? "enabled" : "disabled"}`);};
+        inputsEl.appendChild(btn);
+      });
+      midiOutputs.forEach(output => {
+        const btn = document.createElement("button"); btn.className = "device-btn"; btn.textContent = `🎹 ${output.name} (out)`;
+        outputsEl.appendChild(btn);
+      });
