@@ -5858,3 +5858,23 @@
         const btn = document.createElement("button"); btn.className = "device-btn"; btn.textContent = `🎹 ${output.name} (out)`;
         outputsEl.appendChild(btn);
       });
+
+      const mappingsEl = document.getElementById("midi-mappings");
+      mappingsEl.innerHTML = "";
+      const actions = ["speed", "density", "twist", "warp", "bloom", "theme"];
+      actions.forEach(action => {
+        const row = document.createElement("div"); row.className = "mapping-row";
+        row.innerHTML = `<label>${action}</label><select data-action="${action}"><option value="">None</option>${Array.from({length: 128}, (_, i) => `<option value="${i}" ${midiMappings.get(i) === action ? "selected" : ""}>CC#${i}</option>`).join("")}</select>`;
+        row.querySelector("select").onchange = (e) => {
+          const cc = parseInt(e.target.value);
+          Array.from(midiMappings.entries()).forEach(([k, v]) => {if (v === action) midiMappings.delete(k);});
+          if (cc) midiMappings.set(cc, action);
+          localStorage.setItem("midi-mappings", JSON.stringify([...midiMappings]));
+        };
+        mappingsEl.appendChild(row);
+      });
+    }
+
+    try {const saved = JSON.parse(localStorage.getItem("midi-mappings") || "[]"); saved.forEach(([k, v]) => midiMappings.set(k, v));} catch { }
+
+    let oscSocket = null;
