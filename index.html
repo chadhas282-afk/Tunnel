@@ -5978,3 +5978,23 @@
       ensureAnnounceRegions();
       politeRegion.textContent = "";
       requestAnimationFrame(() => {politeRegion.textContent = msg;});
+      lastAnnounce = msg;
+    }
+
+    function announceAlert(msg) {
+      if (!msg) return;
+      ensureAnnounceRegions();
+      if (announceRegion.getAttribute("role") !== "alert") announceRegion.setAttribute("role", "alert");
+      announceRegion.textContent = "";
+      requestAnimationFrame(() => {announceRegion.textContent = msg;});
+    }
+
+    const SPOKEN_UNITS = {
+      "cycle-interval": (v) => `${v} seconds`,
+      "cycle-distance": (v) => (+v === 0 ? "off" : `${v} light years`),
+      "ui-scale": (v) => `${v} percent`,
+      "bg-opacity": (v) => `${v} percent`,
+      "vig-amt": (v) => `${v} percent`,
+      "grade-hue": (v) => `${v} degrees`,
+      "cam-tilt": (v) => `${v} percent`,
+      "fov-kick": (v) => `${v} percent`,
