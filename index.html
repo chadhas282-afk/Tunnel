@@ -5578,3 +5578,23 @@
       setTimeout(() => {document.getElementById("scrollCue").style.opacity = "0";}, 12000);
       setTimeout(() => intro.remove(), 900);
     });
+
+    addEventListener("keydown", (e) => {
+      if (e.code === "Space") {e.preventDefault(); warpHeld = true;}
+      if (e.key === "h" || e.key === "H") document.body.classList.toggle("hide-ui");
+      if (e.key === "a" || e.key === "A") toggleAutopilot();
+      if (e.key === "ArrowDown" || e.key === "PageDown") {
+        e.preventDefault(); gotoSection(currentSection() + 1);
+      }
+      if (e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault(); gotoSection(currentSection() - 1);
+      }
+      if (e.code === "KeyE") fireBurst();
+      if (e.code === "KeyR") {startBarrelRoll(); audioWhoosh();}
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= THEMES.length) setTheme(n - 1);
+      if (e.key === "p" || e.key === "P") setPathMode((params.pathMode + PATH_MODES.length + 1) % PATH_MODES.length);
+      if (e.key === "u" || e.key === "U") {
+        document.body.classList.remove("hide-ui");
+        showToast("UI restored");
+      }
