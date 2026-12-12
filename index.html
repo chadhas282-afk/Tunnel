@@ -5638,3 +5638,23 @@
     addEventListener("gamepadconnected", (e) => {
       gamepadIndex = e.gamepad.index;
       gamepadState.connected = true;
+      showToast(`Gamepad connected: ${e.gamepad.id}`);
+    });
+    addEventListener("gamepaddisconnected", (e) => {
+      if (e.gamepad.index === gamepadIndex) {
+        gamepadState.connected = false;
+        gamepadIndex = -1;
+        showToast("Gamepad disconnected");
+      }
+    });
+    function pollGamepad() {
+      const gp = navigator.getGamepads()[gamepadIndex];
+      if (!gp) return;
+      gamepadState.axes = Array.from(gp.axes);
+      gamepadState.buttons = gp.buttons.map(b => ({pressed: b.pressed, value: b.value}));
+
+      mouse.x = -gamepadState.axes[0] * 1.2;
+      mouse.y = gamepadState.axes[1] * 1.0;
+      if (gamepadState.buttons[7]?.pressed) {
+        warpHeld = true;
+        params.speed = Math.min(1, params.speed + 0.01);
