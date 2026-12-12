@@ -5758,3 +5758,23 @@
     }
     const touchSensInput = document.getElementById("touch-sens");
     if (touchSensInput) {
+      touchSensInput.addEventListener("input", (e) => {params.touchSens = e.target.value / 100;});
+    }
+
+    const xrButton = document.getElementById("webxr-button");
+    let xrSession = null;
+    let xrReferenceSpace = null;
+    let xrFrame = null;
+    async function initXR() {
+      if (!navigator.xr) {showToast("WebXR not supported"); return;}
+      try {
+        const session = await navigator.xr.requestSession("immersive-vr", {requiredFeatures: ["local-floor", "bounded-floor"], optionalFeatures: ["hand-tracking", "eye-tracking"]});
+        xrSession = session;
+        renderer.xr.enabled = true;
+        renderer.xr.setReferenceSpaceType("local-floor");
+        await renderer.xr.setSession(session);
+        xrButton.textContent = "🥽 Exit VR";
+        xrButton.classList.add("active");
+        showToast("VR session started");
+        session.addEventListener("end", onXREnd);
+      } catch (err) {console.error(err); showToast("VR session failed");}
