@@ -5618,3 +5618,23 @@
         if (document.body.classList.contains("focus-mode")) toggleFocusMode();
         return;
       }
+      if (typing) return;
+      if (e.key === "/") {
+        e.preventDefault();
+        document.getElementById("hdr-search").click();
+      } else if (e.key === "?") {
+        e.preventDefault();
+        document.getElementById("cheatsheet").classList.toggle("active");
+      } else if (e.key === "f" || e.key === "F") {
+        toggleFocusMode();
+      }
+    });
+
+    renderer.domElement.addEventListener("pointerdown", () => {warpHeld = true;});
+    addEventListener("pointerup", () => {warpHeld = false;});
+
+    const gamepadState = {axes: [0, 0, 0, 0], buttons: [], connected: false};
+    let gamepadIndex = -1;
+    addEventListener("gamepadconnected", (e) => {
+      gamepadIndex = e.gamepad.index;
+      gamepadState.connected = true;
