@@ -5958,3 +5958,23 @@
         announceRegion = document.createElement("div");
         announceRegion.id = "hd-live";
         announceRegion.className = "sr-only";
+        announceRegion.setAttribute("aria-live", "assertive");
+        announceRegion.setAttribute("aria-atomic", "true");
+        announceRegion.setAttribute("role", "alert");
+        document.body.appendChild(announceRegion);
+      }
+      if (!politeRegion) {
+        politeRegion = document.createElement("div");
+        politeRegion.id = "hd-live-status";
+        politeRegion.className = "sr-only";
+        politeRegion.setAttribute("aria-live", "polite");
+        politeRegion.setAttribute("aria-atomic", "true");
+        document.body.appendChild(politeRegion);
+      }
+    }
+
+    function announce(msg) {
+      if (!msg) return;
+      ensureAnnounceRegions();
+      politeRegion.textContent = "";
+      requestAnimationFrame(() => {politeRegion.textContent = msg;});
