@@ -6038,3 +6038,23 @@
       $("osc-panel").classList.toggle("active");
     });
     $("btn-voice").addEventListener("click", () => {
+      $("voice-panel").classList.toggle("active");
+      if (!recognition) initVoice();
+    });
+    $("btn-gamepad").addEventListener("click", () => {
+      showToast(gamepadState.connected ? "Gamepad active" : "No gamepad detected — press a button on a controller");
+    });
+    $("btn-accessibility").addEventListener("click", () => {
+      $("accessibility-panel").classList.toggle("active");
+    });
+
+    const themesEl = $("themes");
+    const swatchEls = [];
+    THEMES.forEach((t, i) => {
+      const s = document.createElement("button");
+      s.type = "button";
+      s.className = "swatch" + (i === 0 ? " active" : "");
+      const c1 = "#" + t.a.toString(16).padStart(6, "0");
+      const c2 = "#" + t.b.toString(16).padStart(6, "0");
+      s.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
+      s.title = t.name;
