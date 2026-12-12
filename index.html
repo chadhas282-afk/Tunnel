@@ -5918,3 +5918,22 @@
       recognition.lang = "en-US";
       recognition.onresult = (e) => {
         const transcript = e.results[e.results.length - 1][0].transcript.toLowerCase().trim();
+        document.getElementById("voice-status").textContent = `Heard: "${transcript}"`;
+        for (const [cmd, action] of Object.entries(voiceCommands)) {
+          const regex = cmd.replace("*", "(.+)");
+          const match = transcript.match(new RegExp(`^${regex}$`));
+          if (match) {action(match); showToast(`Voice: ${transcript}`); break;}
+        }
+      };
+      recognition.onerror = (e) => {if (e.error !== "no-speech") console.error(e);};
+    }
+    document.getElementById("voice-start").addEventListener("click", (e) => {
+      if (!recognition) initVoice();
+      if (recognition) {
+        try {recognition.start(); e.target.textContent = "🛑 Stop Listening"; e.target.classList.add("on"); document.getElementById("voice-status").textContent = "Listening...";}
+        catch {recognition.stop(); e.target.textContent = "🎤 Start Listening"; e.target.classList.remove("on"); document.getElementById("voice-status").textContent = "Stopped";}
+      }
+    });
+
+    const voiceList = document.getElementById("voice-commands");
+    voiceList.innerHTML = Object.keys(voiceCommands).map(cmd => `<div>> ${cmd}</div>`).join("");
