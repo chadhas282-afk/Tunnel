@@ -5778,3 +5778,23 @@
         showToast("VR session started");
         session.addEventListener("end", onXREnd);
       } catch (err) {console.error(err); showToast("VR session failed");}
+    }
+    function onXREnd() {
+      xrSession = null;
+      renderer.xr.enabled = false;
+      xrButton.textContent = "🥽 Enter VR";
+      xrButton.classList.remove("active");
+      showToast("VR session ended");
+    }
+    xrButton.addEventListener("click", async () => {
+      if (xrSession) {await xrSession.end();} else {await initXR();}
+    });
+
+    if (navigator.xr) {
+      navigator.xr.isSessionSupported("immersive-vr").then(supported => {
+        if (supported) xrButton.style.display = "block";
+      });
+    }
+
+    let midiAccess = null;
+    const midiInputs = new Map();
