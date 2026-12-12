@@ -5518,3 +5518,23 @@
     Object.entries(SCROLL_FX_TOGGLE_MAP).forEach(([id, key]) => {
       const el = document.getElementById(id);
       if (!el) return;
+      const apply = (on) => {
+        params[key] = !!on;
+        el.classList.toggle("active", params[key]);
+        el.setAttribute("aria-checked", params[key] ? "true" : "false");
+        if (key === "textRevealOn") document.body.classList.toggle("text-reveal-off", !params[key]);
+      };
+      apply(el.classList.contains("active"));
+      const flip = () => apply(!params[key]);
+      el.addEventListener("click", flip);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {e.preventDefault(); flip();}
+      });
+    });
+
+    const scrollTextSizeInput = document.getElementById("scroll-text-size");
+    function applyScrollTextSize(v) {
+      params.scrollTextSize = v;
+      document.documentElement.style.setProperty("--st-scale", String(v));
+    }
+    if (scrollTextSizeInput) {
