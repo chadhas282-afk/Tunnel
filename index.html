@@ -6018,3 +6018,23 @@
       "tl-duration": (v) => `${v} seconds`,
       "director-interval": (v) => `${v} seconds`,
     };
+
+    function spokenValue(id, raw) {
+      const custom = SPOKEN_UNITS[id];
+      if (custom) return custom(raw);
+      const el = $(id);
+      const suffix = {speed: " percent", density: " percent", twist: " percent", psize: " percent", spread: " percent", swirl: " percent", flicker: " percent", bloom: " percent", trails: " percent", rgbshift: " percent", grain: " percent", volume: " percent", reactivity: " percent"}[id];
+      if (suffix && el && el.max === "100") return `${raw} percent`;
+      if (el && el.max) return `${raw} of ${el.max}`;
+      return String(raw);
+    }
+
+
+    $("btn-midi").addEventListener("click", () => {
+      $("midi-panel").classList.toggle("active");
+      if (!midiAccess) initMIDI();
+    });
+    $("btn-osc").addEventListener("click", () => {
+      $("osc-panel").classList.toggle("active");
+    });
+    $("btn-voice").addEventListener("click", () => {
