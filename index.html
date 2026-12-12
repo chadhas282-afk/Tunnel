@@ -5558,3 +5558,23 @@
       if (z !== activeZone) {
         const first = activeZone === -1;
         activeZone = z;
+        setTheme(ZONES[z].theme);
+        zoneEl.textContent = ZONES[z].name;
+        zoneEl.style.color = "#" + THEMES[ZONES[z].theme].a.toString(16).padStart(6, "0");
+        zoneEl.classList.add("show");
+        clearTimeout(zoneFadeTimer);
+        zoneFadeTimer = setTimeout(() => zoneEl.classList.remove("show"), 2200);
+        if (!first) triggerZoneBurst(z);
+      }
+    }
+
+    let introDone = false;
+    const intro = document.getElementById("intro");
+    intro.addEventListener("click", () => {
+      intro.classList.add("fade");
+      introDone = true;
+      params.warp = 1;
+      setTimeout(() => {const h = document.getElementById("hint"); if (h) h.style.opacity = "0";}, 9000);
+      setTimeout(() => {document.getElementById("scrollCue").style.opacity = "0";}, 12000);
+      setTimeout(() => intro.remove(), 900);
+    });
