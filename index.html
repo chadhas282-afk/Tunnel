@@ -5818,3 +5818,23 @@
       midiInputs.set(input.id, input);
       input.onmidimessage = (msg) => handleMIDIMessage(msg.data);
     }
+    function addMIDIOutput(output) {midiOutputs.set(output.id, output);}
+    function handleMIDIMessage(data) {
+      const [status, note, velocity] = data;
+      const channel = status & 0x0F;
+      const type = status >> 4;
+      if (type === 0x9 && velocity > 0) {
+        if (note >= 36 && note <= 41) setTheme(note - 36);
+        else if (note === 42) fireBurst();
+        else if (note === 43) startBarrelRoll();
+        else if (note === 44) toggleAutopilot();
+        else if (note === 45) toggleAudio();
+        else if (note === 46) toggleTour();
+      } else if (type === 0xB) {
+        const action = midiMappings.get(note);
+        if (action) applyMIDICC(action, velocity / 127);
+      }
+    }
+    function applyMIDICC(action, value) {
+      switch (action) {
+        case "speed": params.speed = value; $("speed").value = value * 100; break;
