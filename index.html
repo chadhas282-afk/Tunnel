@@ -6058,3 +6058,23 @@
       const c2 = "#" + t.b.toString(16).padStart(6, "0");
       s.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
       s.title = t.name;
+      s.setAttribute("aria-label", `Theme ${i + 1}: ${t.name}`);
+      s.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      s.addEventListener("click", () => setTheme(i));
+      themesEl.appendChild(s);
+      swatchEls.push(s);
+    });
+    themesEl.setAttribute("role", "radiogroup");
+    themesEl.setAttribute("aria-label", "Themes");
+    themesEl.addEventListener("keydown", (e) => {
+      const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+      if (!keys.includes(e.key)) return;
+      e.preventDefault();
+      const btns = swatchEls;
+      let i = btns.indexOf(document.activeElement);
+      if (i < 0) i = themeIndex;
+      if (e.key === "Home") i = 0;
+      else if (e.key === "End") i = btns.length - 1;
+      else {
+        const fwd = e.key === "ArrowRight" || e.key === "ArrowDown";
+        i = (i + (fwd ? 1 : btns.length - 1)) % btns.length;
