@@ -5798,3 +5798,23 @@
 
     let midiAccess = null;
     const midiInputs = new Map();
+    const midiOutputs = new Map();
+    const midiMappings = new Map();
+    async function initMIDI() {
+      try {
+        midiAccess = await navigator.requestMIDIAccess({sysex: true});
+        midiAccess.inputs.forEach(input => addMIDIInput(input));
+        midiAccess.outputs.forEach(output => addMIDIOutput(output));
+        midiAccess.addEventListener("statechange", (e) => {
+          if (e.port.type === "input") addMIDIInput(e.port);
+          else addMIDIOutput(e.port);
+          updateMIDIPanel();
+        });
+        updateMIDIPanel();
+        showToast("MIDI enabled");
+      } catch (err) {console.error(err); showToast("MIDI not available");}
+    }
+    function addMIDIInput(input) {
+      midiInputs.set(input.id, input);
+      input.onmidimessage = (msg) => handleMIDIMessage(msg.data);
+    }
