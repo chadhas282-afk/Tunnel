@@ -5878,3 +5878,23 @@
     try {const saved = JSON.parse(localStorage.getItem("midi-mappings") || "[]"); saved.forEach(([k, v]) => midiMappings.set(k, v));} catch { }
 
     let oscSocket = null;
+    document.getElementById("osc-connect").addEventListener("click", () => {
+      const host = document.getElementById("osc-host").value;
+      const port = document.getElementById("osc-port").value;
+      try {
+        oscSocket = new WebSocket(`ws://${host}:${port}`);
+        oscSocket.onopen = () => {showToast("OSC connected"); document.getElementById("osc-connect").textContent = "Disconnect"; document.getElementById("osc-connect").classList.add("on");};
+        oscSocket.onclose = () => {showToast("OSC disconnected"); document.getElementById("osc-connect").textContent = "Connect"; document.getElementById("osc-connect").classList.remove("on"); oscSocket = null;};
+      } catch (e) {showToast("OSC connection failed");}
+    });
+    function sendOSC(address, value) {
+      if (oscSocket?.readyState === WebSocket.OPEN) {
+        oscSocket.send(JSON.stringify({address, value, timestamp: Date.now()}));
+      }
+    }
+
+    let recognition = null;
+    const voiceCommands = {
+      "warp": () => {warpHeld = true; setTimeout(() => warpHeld = false, 1000);},
+      "stop warp": () => {warpHeld = false;},
+      "roll": () => startBarrelRoll(),
