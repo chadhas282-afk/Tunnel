@@ -5678,3 +5678,23 @@
     let touchStart = {x: 0, y: 0, time: 0, touches: 0};
     let longPressTimer = null;
     renderer.domElement.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        touchStart = {x: e.touches[0].clientX, y: e.touches[0].clientY, time: Date.now(), touches: 1};
+        longPressTimer = setTimeout(() => {
+          const rect = renderer.domElement.getBoundingClientRect();
+          spawnAttractor(touchStart.x - rect.left, touchStart.y - rect.top, false);
+          navigator.vibrate?.(50);
+        }, 500);
+      } else if (e.touches.length === 2) {
+        touchStart.touches = 2;
+        touchStart.x = e.touches[0].clientX - e.touches[1].clientX;
+        touchStart.y = e.touches[0].clientY - e.touches[1].clientY;
+      }
+    }, {passive: true});
+    renderer.domElement.addEventListener("touchend", (e) => {
+      clearTimeout(longPressTimer);
+      if (touchStart.touches === 1 && Date.now() - touchStart.time < 500) {
+
+        warpHeld = true;
+        setTimeout(() => {warpHeld = false;}, 150);
+      }
