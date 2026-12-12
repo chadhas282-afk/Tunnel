@@ -5658,3 +5658,23 @@
       if (gamepadState.buttons[7]?.pressed) {
         warpHeld = true;
         params.speed = Math.min(1, params.speed + 0.01);
+      }
+      if (gamepadState.buttons[6]?.pressed) {
+        params.speed = Math.max(0, params.speed - 0.01);
+      }
+      if (gamepadState.buttons[0]?.pressed) fireBurst();
+      if (gamepadState.buttons[1]?.pressed) startBarrelRoll();
+      if (gamepadState.buttons[2]?.pressed) toggleAudio();
+      if (gamepadState.buttons[3]?.pressed) toggleTour();
+      if (gamepadState.buttons[9]?.pressed) toggleAutopilot();
+      if (gamepadState.buttons[8]?.pressed) document.body.classList.toggle("hide-ui");
+
+      if (gamepadState.buttons[12]?.pressed) setTheme(0);
+      if (gamepadState.buttons[13]?.pressed) setTheme(1);
+      if (gamepadState.buttons[14]?.pressed) setTheme(2);
+      if (gamepadState.buttons[15]?.pressed) setTheme(3);
+    }
+
+    let touchStart = {x: 0, y: 0, time: 0, touches: 0};
+    let longPressTimer = null;
+    renderer.domElement.addEventListener("touchstart", (e) => {
