@@ -5898,3 +5898,23 @@
       "warp": () => {warpHeld = true; setTimeout(() => warpHeld = false, 1000);},
       "stop warp": () => {warpHeld = false;},
       "roll": () => startBarrelRoll(),
+      "burst": () => fireBurst(),
+      "auto": () => toggleAutopilot(),
+      "audio": () => toggleAudio(),
+      "tour": () => toggleTour(),
+      "hide": () => document.body.classList.add("hide-ui"),
+      "show": () => document.body.classList.remove("hide-ui"),
+      "theme *": (match) => {const n = parseInt(match[1]); if (n >= 1 && n <= 6) setTheme(n - 1);},
+      "speed *": (match) => {const v = parseFloat(match[1]); if (!isNaN(v)) {params.speed = Math.min(1, Math.max(0, v)); $("speed").value = params.speed * 100;} },
+    };
+    function initVoice() {
+      if (!("webkitSpeechRecognition" in window) && !("SpeechRecognition" in window)) {
+        showToast("Voice recognition not supported"); return;
+      }
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = false;
+      recognition.lang = "en-US";
+      recognition.onresult = (e) => {
+        const transcript = e.results[e.results.length - 1][0].transcript.toLowerCase().trim();
