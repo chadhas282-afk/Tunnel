@@ -5937,3 +5937,24 @@
 
     const voiceList = document.getElementById("voice-commands");
     voiceList.innerHTML = Object.keys(voiceCommands).map(cmd => `<div>> ${cmd}</div>`).join("");
+
+    let peerConnection = null;
+    let dataChannel = null;
+    let isHost = false;
+
+    window.hyperdriveMultiplayer = {
+      createRoom: async () => {isHost = true; showToast("Room created (signaling needed)");},
+      joinRoom: async (code) => {isHost = false; showToast("Joining room...");},
+      sendState: (state) => {if (dataChannel?.readyState === "open") dataChannel.send(JSON.stringify(state));},
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    let announceRegion = null;
+    let politeRegion = null;
+    let lastAnnounce = "";
+    function ensureAnnounceRegions() {
+      if (!announceRegion) {
+        announceRegion = document.createElement("div");
+        announceRegion.id = "hd-live";
+        announceRegion.className = "sr-only";
