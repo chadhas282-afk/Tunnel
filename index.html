@@ -5498,3 +5498,23 @@
         scrollTextEl.classList.remove("show", "burst", "hyper");
       }, opts.duration || 1600);
     }
+
+    const ZONE_WORDS = ["AURORA", "EMBER", "TOXIC", "CANDY", "SOLAR", "GHOST"];
+
+    function triggerZoneBurst(z) {
+      if (!params.zoneBurstOn || hyperMotionSafe()) return;
+      shake = Math.min(shake + 0.9, 2.6);
+      hyperFlash(0.22);
+      spawnShockRings(0.8);
+      showScrollText(ZONE_WORDS[z] || (ZONES[z] ? ZONES[z].name.toUpperCase() : "ZONE"),
+        "Zone " + String(z + 1).padStart(2, "0"));
+    }
+
+    const SCROLL_FX_TOGGLE_MAP = {
+      "toggle-scroll-text": "scrollTextOn",
+      "toggle-zone-burst": "zoneBurstOn",
+      "toggle-text-reveal": "textRevealOn",
+    };
+    Object.entries(SCROLL_FX_TOGGLE_MAP).forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
