@@ -5538,3 +5538,23 @@
       document.documentElement.style.setProperty("--st-scale", String(v));
     }
     if (scrollTextSizeInput) {
+      scrollTextSizeInput.addEventListener("input", (e) => applyScrollTextSize((+e.target.value) / 100));
+    }
+
+    const ZONES = [
+      {from: 0.00, name: "Aurora Drift", theme: 0},
+      {from: 0.22, name: "Ember Belt", theme: 1},
+      {from: 0.42, name: "Toxic Rift", theme: 2},
+      {from: 0.60, name: "Candy Nebula", theme: 3},
+      {from: 0.78, name: "Solar Expanse", theme: 4},
+      {from: 0.92, name: "Ghost Realm", theme: 5},
+    ];
+    let activeZone = -1;
+    const zoneEl = document.getElementById("zone-name");
+    let zoneFadeTimer = null;
+    function checkZone(p) {
+      let z = 0;
+      for (let i = 0; i < ZONES.length; i++) if (p >= ZONES[i].from) z = i;
+      if (z !== activeZone) {
+        const first = activeZone === -1;
+        activeZone = z;
