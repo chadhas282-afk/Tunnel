@@ -5738,3 +5738,23 @@
       if (params.touchControls && e.touches.length === 0 && e.changedTouches.length === 1) {
         const now = Date.now();
         if (now - touchState.lastTap < 300) {fireBurst(); navigator.vibrate?.(20);}
+        touchState.lastTap = now;
+      }
+    }, {passive: true});
+
+    const touchToggle = document.getElementById("toggle-touch");
+    if (touchToggle) {
+      const applyTouch = (on) => {
+        params.touchControls = !!on;
+        touchToggle.classList.toggle("active", params.touchControls);
+        touchToggle.setAttribute("aria-checked", params.touchControls ? "true" : "false");
+      };
+      applyTouch(true);
+      const flip = () => applyTouch(!params.touchControls);
+      touchToggle.addEventListener("click", flip);
+      touchToggle.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {e.preventDefault(); flip();}
+      });
+    }
+    const touchSensInput = document.getElementById("touch-sens");
+    if (touchSensInput) {
