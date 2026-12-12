@@ -5718,3 +5718,23 @@
       e.preventDefault();
       const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
       const ratio = touchState.dist / Math.max(d, 1);
+      camera.fov = Math.min(140, Math.max(35, touchState.startFov * ratio));
+      camera.updateProjectionMatrix();
+      const y = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      const dy = touchState.lastY - y;
+      touchState.lastY = y;
+      if (dy > 0) {
+        hyperCharge = Math.min(HYPER_MAX, hyperCharge + dy * 0.0022 * params.hyperSense * params.touchSens);
+        updateHyperMeter();
+        clearTimeout(hyperChargeTimer);
+        hyperChargeTimer = setTimeout(releaseHyper, 160);
+      }
+    }, {passive: false});
+    renderer.domElement.addEventListener("touchend", (e) => {
+      if (touchState.pinch && e.touches.length < 2) {
+        touchState.pinch = false;
+        if (hyperCharge > 0) {clearTimeout(hyperChargeTimer); releaseHyper();}
+      }
+      if (params.touchControls && e.touches.length === 0 && e.changedTouches.length === 1) {
+        const now = Date.now();
+        if (now - touchState.lastTap < 300) {fireBurst(); navigator.vibrate?.(20);}
