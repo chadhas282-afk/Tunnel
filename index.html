@@ -6298,3 +6298,23 @@
     function applyShaderLook(name) {
       const look = SHADER_LOOKS[name];
       if (!look) return;
+      if (typeof setTheme === "function") setTheme(look.theme);
+      applyPostfxPreset(look.postfx);
+      Object.entries(look.motion).forEach(([id, v]) => {
+        const el = $(id);
+        if (!el) return;
+        el.value = String(v);
+        el.dispatchEvent(new Event("input", {bubbles: true}));
+      });
+      if (typeof syncAllValues === "function") syncAllValues();
+      if (typeof pushHistory === "function") pushHistory("Shader look " + name);
+      showToast("Look: " + name);
+      announce("Shader look " + name + " applied");
+    }
+
+    const postfxPresetSel = $("postfx-preset");
+    if (postfxPresetSel) {
+      Object.keys(POSTFX_PRESETS).forEach((n) => {
+        const o = document.createElement("option");
+        o.value = n; o.textContent = n;
+        postfxPresetSel.appendChild(o);
