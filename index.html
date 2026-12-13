@@ -6578,3 +6578,23 @@
         EMITTERS.forEach((name) => {
           const el = $("em-" + name);
           const on = state.emitters[name.toUpperCase()];
+          if (el && typeof on === "boolean") {
+            el.classList.toggle("active", on);
+            el.setAttribute("aria-checked", on ? "true" : "false");
+            emitterEnabled[name.toUpperCase()] = on;
+          }
+        });
+      }
+      if (state.theme) {
+        if ($("theme-name-input") && state.theme.name) $("theme-name-input").value = state.theme.name;
+        if (state.theme.a) $("cb-hex-a").value = state.theme.a;
+        if (state.theme.b) $("cb-hex-b").value = state.theme.b;
+        if (state.theme.bg) $("cb-hex-bg").value = state.theme.bg;
+        applyThemeBuilder();
+      }
+      if (state.a11y) {
+        setReducedMotion(!!state.a11y.reducedMotion);
+        setHighContrast(!!state.a11y.highContrast);
+        setSeizureSafe(!!state.a11y.seizureSafe);
+        if (state.a11y.colorblind) setColorblindMode(state.a11y.colorblind);
+      }
