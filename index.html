@@ -6398,3 +6398,23 @@
         el.classList.toggle("active", on);
         el.setAttribute("aria-checked", on ? "true" : "false");
         emitterEnabled[name.toUpperCase()] = on;
+        localStorage.setItem("hyperdrive-em-" + name, on ? "1" : "0");
+      };
+      el.addEventListener("click", () => apply(!el.classList.contains("active")));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {e.preventDefault(); el.click();}
+      });
+      apply(localStorage.getItem("hyperdrive-em-" + name) !== "0");
+    });
+
+    const setMasterVolume = (v) => {
+      params.volume = v;
+      if (masterGain) masterGain.gain.value = audioOn ? v : 0;
+    };
+    $("volume").addEventListener("input", (e) => setMasterVolume(e.target.value / 100));
+    $("reactivity").addEventListener("input", (e) => {params.reactivity = e.target.value / 100;});
+
+    $("btn-music").addEventListener("click", () => {
+      toggleMusic();
+      const on = musicGain ? musicGain.gain.value > 0.01 : false;
+      $("btn-music").classList.toggle("on", on);
