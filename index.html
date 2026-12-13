@@ -6238,3 +6238,23 @@
     $("cam-tilt").addEventListener("input", (e) => {params.camTilt = e.target.value / 100;});
     $("fov-kick").addEventListener("input", (e) => {params.fovKick = e.target.value / 100;});
     $("grade-sat").addEventListener("input", (e) => {params.gradeSat = e.target.value / 100;});
+    $("grade-con").addEventListener("input", (e) => {params.gradeCon = e.target.value / 100;});
+    $("grade-bri").addEventListener("input", (e) => {params.gradeBri = e.target.value / 100;});
+    $("grade-hue").addEventListener("input", (e) => {params.gradeHue = +e.target.value / 360;});
+    $("grade-pixel").addEventListener("input", (e) => {params.gradePixel = e.target.value / 100;});
+    $("grade-scan").addEventListener("input", (e) => {params.gradeScan = e.target.value / 100;});
+    $("grade-glitch").addEventListener("input", (e) => {params.gradeGlitch = e.target.value / 100;});
+    $("bloom-rad").addEventListener("input", (e) => {
+      params.bloomRadius = e.target.value / 100;
+      bloomPass.radius = params.bloomRadius;
+    });
+    $("bloom-thresh").addEventListener("input", (e) => {
+      params.bloomThreshold = e.target.value / 100;
+      bloomPass.threshold = params.bloomThreshold;
+    });
+    $("rgb-angle").addEventListener("input", (e) => {
+      params.rgbAngle = +e.target.value * Math.PI / 180;
+      if (rgbShiftPass.uniforms.angle) rgbShiftPass.uniforms.angle.value = params.rgbAngle;
+    });
+    $("star-bright").addEventListener("input", (e) => {params.starBright = e.target.value / 100;});
+    $("star-size").addEventListener("input", (e) => {params.starSize = e.target.value / 100;});
