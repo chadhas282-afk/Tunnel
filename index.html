@@ -6478,3 +6478,23 @@
     let autoCycle = false, cycleTimer = null;
     function scheduleCycle() {
       clearInterval(cycleTimer);
+      if (!autoCycle) return;
+      cycleTimer = setInterval(() => setTheme((themeIndex + 1) % THEMES.length),
+        Math.max(5, +$("cycle-interval").value) * 1000);
+    }
+    const cycleToggle = $("theme-autocycle");
+    cycleToggle.addEventListener("click", () => {
+      autoCycle = !autoCycle;
+      cycleToggle.classList.toggle("active", autoCycle);
+      cycleToggle.setAttribute("aria-checked", autoCycle ? "true" : "false");
+      scheduleCycle();
+      showToast(autoCycle ? "Theme auto-cycle on" : "Theme auto-cycle off");
+    });
+    $("cycle-interval").addEventListener("input", scheduleCycle);
+
+    let lastCycleDist = 0;
+    function checkDistanceCycle() {
+      const every = +$("cycle-distance").value;
+      if (!autoCycle || !every) {lastCycleDist = totalDist; return;}
+      if (totalDist - lastCycleDist >= every) {
+        lastCycleDist = totalDist;
