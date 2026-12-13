@@ -6358,3 +6358,23 @@
     const volColorSel = $("vol-color");
     if (volColorSel) {
       Object.keys(VOL_COLORS).forEach((n) => {
+        const o = document.createElement("option");
+        o.value = n; o.textContent = n;
+        volColorSel.appendChild(o);
+      });
+      volColorSel.value = params.volColor;
+      applyVolColor(params.volColor);
+      volColorSel.addEventListener("change", (e) => {
+        applyVolColor(e.target.value);
+        if (typeof pushHistory === "function") pushHistory("Fog color " + e.target.value);
+      });
+    }
+    const volToggle = $("toggle-volumetric");
+    if (volToggle) {
+      const applyVol = (on) => {
+        params.volOn = !!on;
+        volToggle.classList.toggle("active", params.volOn);
+        volToggle.setAttribute("aria-checked", params.volOn ? "true" : "false");
+      };
+      applyVol(params.volOn);
+      const flip = () => applyVol(!params.volOn);
