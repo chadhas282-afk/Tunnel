@@ -6458,3 +6458,23 @@
     function showSavedBadge() {
       const b = $("saved-badge");
       if (!b) return;
+      b.classList.add("show");
+      clearTimeout(showSavedBadge._t);
+      showSavedBadge._t = setTimeout(() => b.classList.remove("show"), 1600);
+    }
+
+    $("cb-save").addEventListener("click", () => {
+      applyThemeBuilder();
+      const lib = JSON.parse(localStorage.getItem("hyperdrive-theme-lib") || "[]");
+      const t = THEMES[themeIndex];
+      const entry = {name: t.name, a: t.a, b: t.b, bg: t.bg, fog: t.fog};
+      const existing = lib.findIndex((x) => x.name === entry.name);
+      if (existing >= 0) lib[existing] = entry; else lib.push(entry);
+      localStorage.setItem("hyperdrive-theme-lib", JSON.stringify(lib));
+      showSavedBadge();
+      showToast(`Saved "${t.name}" to your theme library`);
+    });
+
+    let autoCycle = false, cycleTimer = null;
+    function scheduleCycle() {
+      clearInterval(cycleTimer);
