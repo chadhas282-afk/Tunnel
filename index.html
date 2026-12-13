@@ -6138,3 +6138,23 @@
       a.download = `hyperdrive-${Date.now()}.png`;
       a.click();
       flashEl.style.opacity = "0.5";
+      setTimeout(() => {flashEl.style.transition = "opacity 0.4s ease"; flashEl.style.opacity = "0";}, 60);
+    });
+
+    const BEST_KEY = "hyperdrive-best";
+    let bestDist = parseFloat(localStorage.getItem(BEST_KEY) || "0");
+    let totalDist = 0;
+    document.getElementById("hud-best").textContent = bestDist.toFixed(0);
+    $("btn-reset").addEventListener("click", () => {
+      bestDist = 0; totalDist = 0;
+      localStorage.setItem(BEST_KEY, "0");
+      document.getElementById("hud-best").textContent = "0";
+    });
+
+    const sections = Array.from(document.querySelectorAll("#scroll-content section"));
+    function currentSection() {
+      let idx = 0, best = Infinity;
+      sections.forEach((s, i) => {
+        const d = Math.abs(s.getBoundingClientRect().top);
+        if (d < best) {best = d; idx = i;}
+      });
