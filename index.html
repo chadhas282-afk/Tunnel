@@ -6418,3 +6418,23 @@
       toggleMusic();
       const on = musicGain ? musicGain.gain.value > 0.01 : false;
       $("btn-music").classList.toggle("on", on);
+    });
+    $("btn-mic").addEventListener("click", async () => {
+      await toggleMic();
+      $("btn-mic").classList.toggle("on", !!micStream);
+    });
+
+    const hexOf = (v) => v.replace("#", "");
+    const bindColor = (colorId, hexId) => {
+      const c = $(colorId), h = $(hexId);
+      c.addEventListener("input", () => {h.value = c.value; applyThemeBuilder();});
+      h.addEventListener("input", () => {
+        const v = h.value.trim();
+        if (/^#?[0-9a-fA-F]{6}$/.test(v)) {c.value = v.startsWith("#") ? v : "#" + v; applyThemeBuilder();}
+      });
+    };
+    bindColor("cb-color-a", "cb-hex-a");
+    bindColor("cb-color-b", "cb-hex-b");
+    bindColor("cb-color-bg", "cb-hex-bg");
+
+    function applyThemeBuilder() {
