@@ -6218,3 +6218,23 @@
       showToast("UI restored");
     });
     $("btn-burst").addEventListener("click", () => {fireBurst(); audioWhoosh();});
+
+    let baseFov = +$("fov").value;
+    $("fov").addEventListener("input", (e) => {
+      baseFov = +e.target.value;
+      camera.updateProjectionMatrix();
+    });
+    $("steer").addEventListener("input", (e) => {params.steer = e.target.value / 100;});
+    $("rollspeed").addEventListener("input", (e) => {params.rollSpeed = e.target.value / 100;});
+    $("rgbshift").addEventListener("input", (e) => {params.rgbshift = e.target.value / 100;});
+    $("grain").addEventListener("input", (e) => {params.grain = e.target.value / 100;});
+    $("vig-amt").addEventListener("input", (e) => {
+      const v = e.target.value / 100;
+      $("vignette").style.opacity = v;
+    });
+
+    $("cam-sway").addEventListener("input", (e) => {params.camSway = e.target.value / 100;});
+    $("cam-shake").addEventListener("input", (e) => {params.camShake = e.target.value / 100;});
+    $("cam-tilt").addEventListener("input", (e) => {params.camTilt = e.target.value / 100;});
+    $("fov-kick").addEventListener("input", (e) => {params.fovKick = e.target.value / 100;});
+    $("grade-sat").addEventListener("input", (e) => {params.gradeSat = e.target.value / 100;});
