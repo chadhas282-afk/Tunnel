@@ -6318,3 +6318,23 @@
         const o = document.createElement("option");
         o.value = n; o.textContent = n;
         postfxPresetSel.appendChild(o);
+      });
+      postfxPresetSel.addEventListener("change", (e) => {
+        if (e.target.value) applyPostfxPreset(e.target.value);
+      });
+    }
+    const shaderLookSel = $("shader-look");
+    if (shaderLookSel) {
+      Object.keys(SHADER_LOOKS).forEach((n) => {
+        const o = document.createElement("option");
+        o.value = n; o.textContent = n;
+        shaderLookSel.appendChild(o);
+      });
+      shaderLookSel.addEventListener("change", (e) => {
+        if (e.target.value) applyShaderLook(e.target.value);
+      });
+    }
+    ["bloom", "trails", "rgbshift", "grain", "vig-amt"].forEach((id) => {
+      const el = $(id);
+      if (el) el.addEventListener("input", () => {
+        if (postfxPresetSel) postfxPresetSel.value = "";
