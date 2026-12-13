@@ -6258,3 +6258,23 @@
     });
     $("star-bright").addEventListener("input", (e) => {params.starBright = e.target.value / 100;});
     $("star-size").addEventListener("input", (e) => {params.starSize = e.target.value / 100;});
+    $("emitter-rate").addEventListener("input", (e) => {params.emitterRate = e.target.value / 100;});
+
+    const POSTFX_PRESETS = {
+      Clean: {bloom: 28, trails: 0, rgbshift: 0, grain: 0, "vig-amt": 38},
+      Cinematic: {bloom: 58, trails: 34, rgbshift: 14, grain: 26, "vig-amt": 62, "grade-con": 114, "grade-sat": 94},
+      Dream: {bloom: 88, trails: 62, rgbshift: 22, grain: 8, "vig-amt": 30, "grade-sat": 128, "grade-bri": 106},
+      Neon: {bloom: 76, trails: 46, rgbshift: 58, grain: 14, "vig-amt": 56, "grade-sat": 152, "grade-con": 118, "grade-hue": 300},
+      VHS: {bloom: 44, trails: 72, rgbshift: 42, grain: 82, "vig-amt": 72, "grade-sat": 118, "grade-scan": 46, "grade-glitch": 16},
+      Noir: {bloom: 18, trails: 26, rgbshift: 0, grain: 48, "vig-amt": 88, "grade-sat": 0, "grade-con": 132, "grade-scan": 22},
+      Infrared: {bloom: 62, trails: 36, rgbshift: 68, grain: 18, "vig-amt": 50, "grade-hue": 150, "grade-sat": 142},
+      Subtle: {bloom: 24, trails: 14, rgbshift: 6, grain: 12, "vig-amt": 34, "grade-con": 104},
+    };
+
+    const SHADER_LOOKS = {
+      Aurora: {theme: 0, postfx: "Dream", motion: {twist: 28, swirl: 30, speed: 34}},
+      Inferno: {theme: 1, postfx: "Cinematic", motion: {twist: 60, swirl: 44, speed: 66}},
+      Matrix: {theme: 2, postfx: "Neon", motion: {twist: 12, swirl: 70, speed: 48}},
+      Bubblegum: {theme: 3, postfx: "Dream", motion: {twist: 40, swirl: 52, speed: 40}},
+      Solstice: {theme: 4, postfx: "VHS", motion: {twist: 72, swirl: 24, speed: 74}},
+      Phantom: {theme: 5, postfx: "Noir", motion: {twist: 20, swirl: 16, speed: 30}},
