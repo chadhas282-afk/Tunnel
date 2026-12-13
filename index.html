@@ -6638,3 +6638,22 @@
         if (!f) return;
         f.text().then(onLoaded, () => showToast("Could not read that file"));
       };
+      input.click();
+    }
+
+    addEventListener("storage", (e) => {
+      if (e.key === PRESET_KEY) {
+        renderPresets();
+        showToast("Presets synced from another tab");
+        announce("Preset list updated from another tab");
+      } else if (e.key === "hyperdrive-session") {
+        try {
+          const incoming = JSON.parse(e.newValue || "{}");
+          if (incoming.controls) {
+            applyFullState(incoming);
+            showToast("Session synced from another tab");
+          }
+        } catch { }
+      }
+    });
+    window.addEventListener("hd:presets-changed", renderPresets);
