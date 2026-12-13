@@ -6558,3 +6558,23 @@
         if (!el) return;
         el.value = v;
         el.dispatchEvent(new Event("input", {bubbles: true}));
+      });
+      syncAllValues();
+      showSavedBadge();
+    }
+    function applyFullState(state) {
+      if (!state || typeof state !== "object") throw new Error("Not a Hyperdrive state");
+      if (state.controls) writeControls(state.controls);
+      if (typeof state.themeIndex === "number" && THEMES[state.themeIndex]) setTheme(state.themeIndex);
+      if (typeof state.pathMode === "number") setPathMode(state.pathMode);
+      if (typeof state.autopilot === "boolean" && state.autopilot !== params.autopilot) toggleAutopilot();
+      if (state.quality?.tier && QUALITY_TIERS[state.quality.tier]) {
+        qualityAuto = !!state.quality.auto;
+        qualityTier = state.quality.tier;
+        maxTier = state.quality.tier;
+        applyQuality();
+      }
+      if (state.emitters) {
+        EMITTERS.forEach((name) => {
+          const el = $("em-" + name);
+          const on = state.emitters[name.toUpperCase()];
