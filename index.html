@@ -6598,3 +6598,23 @@
         setSeizureSafe(!!state.a11y.seizureSafe);
         if (state.a11y.colorblind) setColorblindMode(state.a11y.colorblind);
       }
+      pushHistory("State applied", {silent: true});
+      showToast("Session state applied");
+    }
+    function loadPresets() {
+      try {return JSON.parse(localStorage.getItem(PRESET_KEY) || "[]");} catch {return [];}
+    }
+    function savePresets(list) {
+      localStorage.setItem(PRESET_KEY, JSON.stringify(list));
+      window.dispatchEvent(new CustomEvent("hd:presets-changed"));
+    }
+
+    function b64encode(obj) {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+    }
+    function b64decode(str) {
+      let raw = String(str);
+      try {raw = decodeURIComponent(raw);} catch { }
+      return JSON.parse(decodeURIComponent(escape(atob(raw))));
+    }
+    function buildStateURL(payload) {
