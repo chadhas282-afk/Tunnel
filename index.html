@@ -6098,3 +6098,23 @@
         sCol.set([c.r, c.g, c.b, c.r, c.g, c.b], s * 6);
       }
       streakGeo.attributes.color.needsUpdate = true;
+      geometry.attributes.color.needsUpdate = true;
+      $("hud-theme").textContent = theme.name;
+      swatchEls.forEach((el, k) => {
+        el.classList.toggle("active", k === i);
+        el.setAttribute("aria-pressed", k === i ? "true" : "false");
+      });
+      if (!THEMES[i].labelUpdated) {
+        THEMES[i].labelUpdated = true;
+        if (swatchEls[i]) {
+          swatchEls[i].setAttribute("aria-label", `Theme ${i + 1}: ${theme.name}`);
+          swatchEls[i].title = theme.name;
+        }
+      }
+      announce(`Theme ${i + 1}, ${theme.name}`);
+    }
+
+    $("speed").addEventListener("input", (e) => {params.speed = e.target.value / 100;});
+    $("density").addEventListener("input", (e) => {
+      params.density = e.target.value / 100;
+      applyDrawRange();
