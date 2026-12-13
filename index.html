@@ -6118,3 +6118,23 @@
     $("density").addEventListener("input", (e) => {
       params.density = e.target.value / 100;
       applyDrawRange();
+    });
+    $("twist").addEventListener("input", (e) => {params.twist = e.target.value / 100;});
+    $("psize").addEventListener("input", (e) => {params.psize = e.target.value / 100;});
+    $("spread").addEventListener("input", (e) => {params.spread = e.target.value / 100;});
+    $("swirl").addEventListener("input", (e) => {params.swirl = e.target.value / 100;});
+    $("flicker").addEventListener("input", (e) => {params.flicker = e.target.value / 100;});
+    $("bloom").addEventListener("input", (e) => {bloomPass.strength = (e.target.value / 100) * 1.8;});
+    $("trails").addEventListener("input", (e) => {params.trailBase = e.target.value / 100;});
+    params.trailBase = 0.3;
+    $("btn-warp").addEventListener("click", () => {params.warp = 1; fireBurst(); audioWhoosh();});
+    $("btn-roll").addEventListener("click", startBarrelRoll);
+
+    $("btn-snap").addEventListener("click", () => {
+      composer.render();
+      const url = renderer.domElement.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `hyperdrive-${Date.now()}.png`;
+      a.click();
+      flashEl.style.opacity = "0.5";
