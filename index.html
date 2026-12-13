@@ -6198,3 +6198,23 @@
       if (!keys.includes(e.key)) return;
       e.preventDefault();
       let i = pathBtnEls.indexOf(document.activeElement);
+      if (i < 0) i = params.pathMode ?? 0;
+      if (e.key === "Home") i = 0;
+      else if (e.key === "End") i = pathBtnEls.length - 1;
+      else {
+        const fwd = e.key === "ArrowRight" || e.key === "ArrowDown";
+        i = (i + (fwd ? 1 : pathBtnEls.length - 1)) % pathBtnEls.length;
+      }
+      pathBtnEls[i].focus();
+      setPathMode(i);
+    });
+    setPathMode(0);
+
+    params.trailBase = 0.3;
+
+    $("btn-hide").addEventListener("click", () => document.body.classList.add("hide-ui"));
+    $("btn-showui").addEventListener("click", () => {
+      document.body.classList.remove("hide-ui");
+      showToast("UI restored");
+    });
+    $("btn-burst").addEventListener("click", () => {fireBurst(); audioWhoosh();});
