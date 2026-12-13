@@ -6278,3 +6278,23 @@
       Bubblegum: {theme: 3, postfx: "Dream", motion: {twist: 40, swirl: 52, speed: 40}},
       Solstice: {theme: 4, postfx: "VHS", motion: {twist: 72, swirl: 24, speed: 74}},
       Phantom: {theme: 5, postfx: "Noir", motion: {twist: 20, swirl: 16, speed: 30}},
+      Cyberpunk: {theme: 3, postfx: "Infrared", motion: {twist: 84, swirl: 60, speed: 58}},
+    };
+
+    function applyPostfxPreset(name) {
+      const preset = POSTFX_PRESETS[name];
+      if (!preset) return;
+      Object.entries(preset).forEach(([id, v]) => {
+        const el = $(id);
+        if (!el) return;
+        el.value = String(v);
+        el.dispatchEvent(new Event("input", {bubbles: true}));
+      });
+      if (typeof syncAllValues === "function") syncAllValues();
+      if (typeof pushHistory === "function") pushHistory("Post FX preset " + name);
+      announce("Post FX preset " + name + " applied");
+    }
+
+    function applyShaderLook(name) {
+      const look = SHADER_LOOKS[name];
+      if (!look) return;
