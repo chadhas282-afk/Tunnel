@@ -6538,3 +6538,23 @@
         themeIndex,
         pathMode: params.pathMode,
         autopilot: !!params.autopilot,
+        quality: {tier: qualityTier, auto: qualityAuto},
+        emitters: {...emitterEnabled},
+        theme: {
+          name: $("theme-name-input")?.value ?? THEMES[themeIndex].name,
+          a: $("cb-hex-a")?.value, b: $("cb-hex-b")?.value, bg: $("cb-hex-bg")?.value,
+        },
+        a11y: {
+          reducedMotion: localStorage.getItem("a11y-reduced-motion") === "true",
+          highContrast: localStorage.getItem("a11y-high-contrast") === "true",
+          seizureSafe: localStorage.getItem("a11y-seizure-safe") === "true",
+          colorblind: localStorage.getItem("a11y-colorblind") || "normal",
+        },
+      };
+    }
+    function writeControls(vals) {
+      Object.entries(vals).forEach(([id, v]) => {
+        const el = $(id);
+        if (!el) return;
+        el.value = v;
+        el.dispatchEvent(new Event("input", {bubbles: true}));
