@@ -6498,3 +6498,23 @@
       if (!autoCycle || !every) {lastCycleDist = totalDist; return;}
       if (totalDist - lastCycleDist >= every) {
         lastCycleDist = totalDist;
+        setTheme((themeIndex + 1) % THEMES.length);
+        showToast(`Theme advanced after ${every} ly`);
+      }
+    }
+
+    const BUILTIN_PRESETS = [
+      {name: "Calm Drift", desc: "Slow, wide and quiet", values: {speed: 12, density: 40, twist: 18, psize: 130, spread: 140, swirl: 14, flicker: 12, bloom: 42, trails: 12, fov: 88, steer: 80, rollspeed: 70, rgbshift: 4, grain: 14, "vig-amt": 40}},
+      {name: "Hyperspace", desc: "Fast streaks at lightspeed", values: {speed: 82, density: 72, twist: 46, psize: 70, spread: 86, swirl: 62, flicker: 52, bloom: 82, trails: 68, fov: 66, steer: 150, rollspeed: 175, rgbshift: 26, grain: 22, "vig-amt": 78}},
+      {name: "Deep Focus", desc: "Dense and steady, minimal flicker", values: {speed: 44, density: 92, twist: 8, psize: 92, spread: 78, swirl: 8, flicker: 4, bloom: 46, trails: 22, fov: 80, steer: 95, rollspeed: 90, rgbshift: 2, grain: 8, "vig-amt": 55}},
+      {name: "Liquid Chrome", desc: "Tight spiral, hard reflections", values: {speed: 56, density: 66, twist: 92, psize: 84, spread: 104, swirl: 88, flicker: 30, bloom: 92, trails: 54, fov: 58, steer: 120, rollspeed: 140, rgbshift: 40, grain: 18, "vig-amt": 88}},
+      {name: "Nebula Drift", desc: "Soft bloom, wide scatter", values: {speed: 30, density: 54, twist: 34, psize: 190, spread: 158, swirl: 40, flicker: 44, bloom: 96, trails: 40, fov: 96, steer: 88, rollspeed: 100, rgbshift: 18, grain: 30, "vig-amt": 70}},
+      {name: "VHS Signal", desc: "Heavy shift, grain and trails", values: {speed: 62, density: 58, twist: 26, psize: 116, spread: 96, swirl: 34, flicker: 78, bloom: 62, trails: 84, fov: 72, steer: 110, rollspeed: 130, rgbshift: 88, grain: 76, "vig-amt": 52}},
+      {name: "Zen Mode", desc: "Very slow, very soft, no effects", values: {speed: 6, density: 30, twist: 6, psize: 210, spread: 170, swirl: 6, flicker: 0, bloom: 24, trails: 0, fov: 100, steer: 70, rollspeed: 60, rgbshift: 0, grain: 6, "vig-amt": 30}},
+      {name: "Seizure Safe", desc: "Flashes and strong effects disabled", safe: true, values: {speed: 26, density: 44, twist: 20, psize: 150, spread: 130, swirl: 20, flicker: 0, bloom: 0, trails: 0, fov: 84, steer: 85, rollspeed: 80, rgbshift: 0, grain: 0, "vig-amt": 45, "cam-shake": 0, "grade-glitch": 0, "grade-scan": 0, "grade-pixel": 0, "grade-hue": 0, "grade-sat": 85}},
+    ];
+
+    const PRESET_KEY = "hyperdrive-presets";
+    const PRESET_CONTROLS = ["speed", "density", "twist", "psize", "spread", "swirl",
+      "flicker", "bloom", "trails", "fov", "steer", "rollspeed", "rgbshift", "grain", "vig-amt",
+      "cam-sway", "cam-shake", "cam-tilt", "fov-kick",
