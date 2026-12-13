@@ -6438,3 +6438,23 @@
     bindColor("cb-color-bg", "cb-hex-bg");
 
     function applyThemeBuilder() {
+      const a = parseInt(hexOf($("cb-hex-a").value), 16);
+      const b = parseInt(hexOf($("cb-hex-b").value), 16);
+      const bg = parseInt(hexOf($("cb-hex-bg").value), 16);
+      if ([a, b, bg].some(Number.isNaN)) return;
+      THEMES[themeIndex] = {
+        ...THEMES[themeIndex],
+        name: $("theme-name-input").value.trim() || THEMES[themeIndex].name,
+        a, b, bg, fog: bg,
+      };
+      setTheme(themeIndex);
+      const sw = document.querySelectorAll(".swatch")[themeIndex];
+      if (sw) sw.style.background = `linear-gradient(135deg, #${hexOf($("cb-hex-a").value)}, #${hexOf($("cb-hex-b").value)})`;
+      showSavedBadge();
+    }
+    $("cb-apply").addEventListener("click", applyThemeBuilder);
+    $("theme-name-input").addEventListener("change", applyThemeBuilder);
+
+    function showSavedBadge() {
+      const b = $("saved-badge");
+      if (!b) return;
