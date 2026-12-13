@@ -6518,3 +6518,23 @@
     const PRESET_CONTROLS = ["speed", "density", "twist", "psize", "spread", "swirl",
       "flicker", "bloom", "trails", "fov", "steer", "rollspeed", "rgbshift", "grain", "vig-amt",
       "cam-sway", "cam-shake", "cam-tilt", "fov-kick",
+      "grade-sat", "grade-con", "grade-bri", "grade-hue", "grade-pixel", "grade-scan", "grade-glitch",
+      "bloom-rad", "bloom-thresh", "rgb-angle", "star-bright", "star-size", "emitter-rate"];
+    const STATE_CONTROLS = [...PRESET_CONTROLS, "volume", "reactivity", "cycle-interval",
+      "cycle-distance", "ui-scale", "bg-opacity"];
+
+    function readControls() {
+      const out = {};
+      PRESET_CONTROLS.forEach((id) => {if ($(id)) out[id] = $(id).value;});
+      return out;
+    }
+    function readFullState() {
+      const controls = {};
+      STATE_CONTROLS.forEach((id) => {if ($(id)) controls[id] = $(id).value;});
+      return {
+        v: 1,
+        app: "hyperdrive",
+        controls,
+        themeIndex,
+        pathMode: params.pathMode,
+        autopilot: !!params.autopilot,
