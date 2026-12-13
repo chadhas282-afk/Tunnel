@@ -6657,3 +6657,24 @@
       }
     });
     window.addEventListener("hd:presets-changed", renderPresets);
+
+    const HISTORY_LIMIT = 50;
+    const history = [];
+    let historyIndex = -1;
+    let historyTimer = null;
+    let pendingHistoryLabel = "";
+
+    function snapshot(label) {
+      return {
+        label: label || "Change",
+        controls: readControls(),
+        themeIndex,
+        time: Date.now(),
+      };
+    }
+
+    function pushHistory(label, {silent = false} = {}) {
+      if (historyTimer) {clearTimeout(historyTimer); historyTimer = null;}
+      pendingHistoryLabel = "";
+      if (historyIndex < history.length - 1) history.length = historyIndex + 1;
+      const snap = snapshot(label || pendingHistoryLabel || "Change");
