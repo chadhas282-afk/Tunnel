@@ -6178,3 +6178,23 @@
       document.querySelectorAll(".path-btn").forEach((b, k) => {
         const on = k === m;
         b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      $("hud-path").textContent = PATH_MODES[m];
+      announce(`Path ${PATH_MODES[m]}`);
+    }
+    const pathBtnEls = Array.from(document.querySelectorAll(".path-btn"));
+    const pathsRow = pathBtnEls[0]?.parentElement;
+    if (pathsRow) {
+      pathsRow.setAttribute("role", "radiogroup");
+      pathsRow.setAttribute("aria-label", "Flight path");
+    }
+    pathBtnEls.forEach((b, i) => {
+      b.setAttribute("aria-label", `Path ${PATH_MODES[i]}`);
+      b.addEventListener("click", () => setPathMode(parseInt(b.dataset.mode, 10)));
+    });
+    pathsRow?.addEventListener("keydown", (e) => {
+      const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+      if (!keys.includes(e.key)) return;
+      e.preventDefault();
+      let i = pathBtnEls.indexOf(document.activeElement);
