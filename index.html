@@ -6338,3 +6338,23 @@
       const el = $(id);
       if (el) el.addEventListener("input", () => {
         if (postfxPresetSel) postfxPresetSel.value = "";
+        if (shaderLookSel) shaderLookSel.value = "";
+      });
+    });
+
+    const VOL_COLORS = {
+      Cyan: [0x4dd8ff, 0xb76bff],
+      Fire: [0xff6a3c, 0xffd166],
+      Toxic: [0x7dff9b, 0x2bd6a8],
+      Rose: [0xff5fa2, 0x9b6bff],
+      Mono: [0xdfeaff, 0x8fa3c8],
+    };
+    function applyVolColor(name) {
+      const c = VOL_COLORS[name] || VOL_COLORS.Cyan;
+      params.volColor = VOL_COLORS[name] ? name : "Cyan";
+      volumetricPass.uniforms.uColorA.value.setHex(c[0]);
+      volumetricPass.uniforms.uColorB.value.setHex(c[1]);
+    }
+    const volColorSel = $("vol-color");
+    if (volColorSel) {
+      Object.keys(VOL_COLORS).forEach((n) => {
