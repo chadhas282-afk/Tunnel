@@ -6378,3 +6378,23 @@
       };
       applyVol(params.volOn);
       const flip = () => applyVol(!params.volOn);
+      volToggle.addEventListener("click", flip);
+      volToggle.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {e.preventDefault(); flip();}
+      });
+    }
+    const volAmountInput = $("vol-amount");
+    if (volAmountInput) volAmountInput.addEventListener("input", (e) => {params.volAmount = e.target.value / 100;});
+    const volDensityInput = $("vol-density");
+    if (volDensityInput) volDensityInput.addEventListener("input", (e) => {params.volDensity = e.target.value / 100;});
+    const volSpeedInput = $("vol-speed");
+    if (volSpeedInput) volSpeedInput.addEventListener("input", (e) => {params.volSpeed = e.target.value / 100;});
+
+    const EMITTERS = ["core", "rings", "crystals", "nebulas", "spirals", "fireflies"];
+    EMITTERS.forEach((name) => {
+      const el = $("em-" + name);
+      if (!el) return;
+      const apply = (on) => {
+        el.classList.toggle("active", on);
+        el.setAttribute("aria-checked", on ? "true" : "false");
+        emitterEnabled[name.toUpperCase()] = on;
