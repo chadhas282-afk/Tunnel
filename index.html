@@ -6158,3 +6158,23 @@
         const d = Math.abs(s.getBoundingClientRect().top);
         if (d < best) {best = d; idx = i;}
       });
+      return idx;
+    }
+    function gotoSection(i) {
+      i = Math.max(0, Math.min(sections.length - 1, i));
+      sections[i].scrollIntoView({behavior: "smooth", block: "center"});
+    }
+    const btnAuto = $("btn-auto");
+    function toggleAutopilot() {
+      params.autopilot = !params.autopilot;
+      btnAuto.classList.toggle("on", params.autopilot);
+      $("hud-mode").textContent = params.autopilot ? "Autopilot" : "Cruise";
+    }
+    btnAuto.addEventListener("click", toggleAutopilot);
+
+    const PATH_MODES = ["Line", "Helix", "Eight", "Chaos"];
+    function setPathMode(m) {
+      params.pathMode = m;
+      document.querySelectorAll(".path-btn").forEach((b, k) => {
+        const on = k === m;
+        b.classList.toggle("on", on);
