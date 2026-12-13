@@ -6678,3 +6678,23 @@
       pendingHistoryLabel = "";
       if (historyIndex < history.length - 1) history.length = historyIndex + 1;
       const snap = snapshot(label || pendingHistoryLabel || "Change");
+      const last = history[history.length - 1];
+      if (last && JSON.stringify(last.controls) === JSON.stringify(snap.controls)
+        && last.themeIndex === snap.themeIndex) return;
+      history.push(snap);
+      if (history.length > HISTORY_LIMIT) history.shift();
+      historyIndex = history.length - 1;
+      updateHistoryButtons();
+      if (!silent) showToast(`Recorded: ${snap.label}`);
+    }
+
+    function scheduleHistory(label) {
+      pendingHistoryLabel = label || pendingHistoryLabel;
+      if (historyTimer) return;
+      historyTimer = setTimeout(() => pushHistory(pendingHistoryLabel), 650);
+    }
+
+    function applySnapshot(snap) {
+      if (snap.themeIndex !== themeIndex && THEMES[snap.themeIndex]) setTheme(snap.themeIndex);
+      Object.entries(snap.controls).forEach(([id, v]) => {
+        const el = $(id);
