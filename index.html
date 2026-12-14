@@ -6978,3 +6978,23 @@
       renderGallery();
       announce(`Community gallery: ${list.length} presets`);
     }
+    function hex6(n) {return "#" + ((n >>> 0) & 0xffffff).toString(16).padStart(6, "0");}
+    function galleryColors() {
+      const th = THEMES[themeIndex] || THEMES[0];
+      return [hex6(th.a), hex6(th.b)];
+    }
+    function renderGallery() {
+      const el = $("gallery-grid");
+      if (!el) return;
+      const list = loadGallery();
+      el.innerHTML = "";
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "preset-empty";
+        empty.textContent = "No community presets yet.";
+        el.appendChild(empty);
+      }
+      list.slice().sort((a, b) => (b.likes || 0) - (a.likes || 0)).forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "gallery-card";
+        card.dataset.preset = item.id;
