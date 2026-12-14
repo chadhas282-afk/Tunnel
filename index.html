@@ -6758,3 +6758,23 @@
         announce(`${el.getAttribute("aria-label") || el.textContent?.trim() || "Control"} unavailable`);
         return;
       }
+      e.preventDefault();
+      el.click();
+      const name = el.getAttribute("aria-label") || el.textContent?.trim() || role || "control";
+      announce(`${name} ${el.getAttribute("aria-checked") === "true" || el.getAttribute("aria-pressed") === "true" ? "on" : "off"}`);
+    });
+
+    document.querySelectorAll(".cb-swatch, .path-btn, .density-presets button, #shader-editor .tab").forEach((el) => {
+      if (el.tagName === "BUTTON") return;
+      el.setAttribute("role", el.classList.contains("cb-swatch") ? "radio" : "button");
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+      if (!el.getAttribute("aria-label") && !el.textContent.trim()) el.setAttribute("aria-label", el.title || "Option");
+    });
+
+    document.querySelectorAll(".toggle").forEach((el) => {
+      if (!el.hasAttribute("role")) el.setAttribute("role", "switch");
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+      if (el.getAttribute("aria-label")) return;
+      const row = el.closest(".row");
+      let name = row?.querySelector("label")?.textContent?.trim();
+      if (!name) {
