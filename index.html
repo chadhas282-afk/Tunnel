@@ -6958,3 +6958,23 @@
     renderPresets();
 
     const GALLERY_KEY = "hyperdrive-community";
+    const COMMUNITY_SEED = [
+      {id: "seed-aurora", name: "Aurora Bloom", author: "nova", desc: "Soft polar light", likes: 42, colors: ["#4dd8ff", "#b76bff"], values: {speed: 34, density: 58, twist: 40, psize: 160, spread: 150, swirl: 44, flicker: 22, bloom: 88, trails: 30, fov: 92, steer: 92, rollspeed: 104, rgbshift: 12, grain: 16, "vig-amt": 62}},
+      {id: "seed-vhs", name: "Late Night VHS", author: "rewind", desc: "Analog decay", likes: 27, colors: ["#ff3860", "#6ea8ff"], values: {speed: 60, density: 56, twist: 30, psize: 120, spread: 98, swirl: 38, flicker: 74, bloom: 64, trails: 80, fov: 74, steer: 112, rollspeed: 128, rgbshift: 84, grain: 72, "vig-amt": 52}},
+      {id: "seed-zen", name: "Zen Garden", author: "moss", desc: "Calm and open", likes: 19, colors: ["#9dff3b", "#00ffc8"], values: {speed: 8, density: 34, twist: 10, psize: 200, spread: 168, swirl: 10, flicker: 2, bloom: 30, trails: 6, fov: 98, steer: 74, rollspeed: 62, rgbshift: 0, grain: 8, "vig-amt": 34}},
+      {id: "seed-chrome", name: "Liquid Chrome", author: "mercury", desc: "Hard reflections", likes: 35, colors: ["#ffffff", "#8899bb"], values: {speed: 54, density: 68, twist: 88, psize: 86, spread: 106, swirl: 86, flicker: 28, bloom: 94, trails: 50, fov: 60, steer: 122, rollspeed: 142, rgbshift: 44, grain: 20, "vig-amt": 86}},
+    ];
+    function loadGallery() {
+      let list = null;
+      try {list = JSON.parse(localStorage.getItem(GALLERY_KEY) || "null");} catch {list = null;}
+      if (!Array.isArray(list)) {
+        list = COMMUNITY_SEED.map((p) => ({...p, colors: [...p.colors], values: {...p.values}, seeded: true}));
+        try {localStorage.setItem(GALLERY_KEY, JSON.stringify(list));} catch { }
+      }
+      return list;
+    }
+    function saveGallery(list) {
+      try {localStorage.setItem(GALLERY_KEY, JSON.stringify(list));} catch { }
+      renderGallery();
+      announce(`Community gallery: ${list.length} presets`);
+    }
