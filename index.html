@@ -6798,3 +6798,23 @@
       label.className = "preset-label";
       label.textContent = p.name;
       if (p.desc) {
+        const d = document.createElement("em");
+        d.className = "preset-desc";
+        d.textContent = p.desc;
+        label.appendChild(d);
+      }
+      const actions = document.createElement("span");
+      actions.className = "preset-actions";
+      const mk = (act, label2, tip) => {
+        const b = document.createElement("button");
+        b.dataset.act = act;
+        b.textContent = label2;
+        b.title = tip;
+        b.setAttribute("aria-label", `${tip} ${p.name}`);
+        return b;
+      };
+      const loadBtn = mk("load", "▶", "Load");
+      loadBtn.onclick = () => {
+        if (p.safe) setSeizureSafe(true);
+        pushHistory(`Load "${p.name}"`);
+        writeControls(p.values);
