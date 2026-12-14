@@ -6857,3 +6857,24 @@
       builtinWrap.appendChild(bh);
       BUILTIN_PRESETS.forEach((p) => builtinWrap.appendChild(presetRow(p, {builtin: true})));
       el.appendChild(builtinWrap);
+
+      const userWrap = document.createElement("div");
+      userWrap.className = "preset-group";
+      const uh = document.createElement("h4");
+      uh.textContent = "Saved";
+      userWrap.appendChild(uh);
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "preset-empty";
+        empty.textContent = "No presets saved yet.";
+        userWrap.appendChild(empty);
+      } else {
+        list.forEach((p, i) => userWrap.appendChild(presetRow(p, {index: i})));
+      }
+      el.appendChild(userWrap);
+    }
+    $("preset-save").addEventListener("click", () => {
+      const list = loadPresets();
+      const name = prompt("Preset name", THEMES[themeIndex].name + " " + (list.length + 1));
+      if (!name) return;
+      list.push({name, values: readControls(), saved: Date.now()});
