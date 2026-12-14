@@ -6918,3 +6918,23 @@
           localStorage.setItem("hyperdrive-session", JSON.stringify(state));
           applyFullState(state);
           announce("Session loaded");
+        } catch (err) {
+          showToast("That file is not a Hyperdrive session");
+        }
+      });
+    });
+    $("btn-undo").addEventListener("click", () => undo());
+    $("btn-redo").addEventListener("click", () => redo());
+
+    pushHistory("Session start", {silent: true});
+    updateHistoryButtons();
+
+    function handleHashState() {
+      const hash = location.hash.slice(1);
+      if (!hash) return false;
+      try {
+        if (hash.startsWith("state=")) {
+          const state = b64decode(hash.slice(6));
+          applyFullState(state);
+          return true;
+        }
