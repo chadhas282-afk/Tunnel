@@ -6738,3 +6738,23 @@
 
     const HISTORY_TRACKED = [...PRESET_CONTROLS];
     document.querySelectorAll("#panel input[type=range]").forEach((r) => {
+      if (!HISTORY_TRACKED.includes(r.id)) return;
+      r.addEventListener("change", () => scheduleHistory(`${r.getAttribute("aria-label") || r.id} change`));
+    });
+
+    const ACTIVATION_KEYS = ["Enter", " ", "Spacebar"];
+    document.addEventListener("keydown", (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!ACTIVATION_KEYS.includes(e.key)) return;
+      const el = e.target;
+      if (!el || el.nodeType !== 1) return;
+      const role = el.getAttribute("role");
+      const isButton = el.tagName === "BUTTON";
+      if (!isButton && role !== "switch" && role !== "button") return;
+      const disabled = el.hasAttribute("disabled") || el.getAttribute("aria-disabled") === "true";
+      if (disabled) {
+        e.preventDefault();
+        e.stopPropagation();
+        announce(`${el.getAttribute("aria-label") || el.textContent?.trim() || "Control"} unavailable`);
+        return;
+      }
