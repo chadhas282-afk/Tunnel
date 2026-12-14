@@ -7258,3 +7258,23 @@
         run: () => {activateTab(el.closest(".panel-tab-panel").dataset.tab); el.focus();},
       }));
       const actions = [
+        {label: "Warp", hint: "Space", run: () => $("btn-warp").click()},
+        {label: "Barrel roll", hint: "R", run: () => $("btn-roll").click()},
+        {label: "Hyperburst", hint: "E", run: () => $("btn-burst").click()},
+        {label: "Toggle autopilot", hint: "A", run: () => $("btn-auto").click()},
+        {label: "Next theme", hint: "1-6", run: () => setTheme((themeIndex + 1) % THEMES.length)},
+        {label: "Hide interface", hint: "H", run: () => $("btn-hide").click()},
+        {label: "Show interface", hint: "U", run: () => $("btn-showui").click()},
+        {label: "Toggle split view", hint: "", run: () => $("btn-split").click()},
+        {label: "Keyboard reference", hint: "?", run: () => cheat.classList.add("active")},
+        {label: "Toggle focus mode", hint: "F", run: toggleFocusMode},
+        {label: "Save current preset", hint: "", run: () => $("preset-save").click()},
+        {label: "Toggle audio", hint: "", run: () => $("btn-audio").click()},
+      ];
+      const ql = q.toLowerCase();
+      cpItems = [...controls, ...actions].filter((i) => !ql || i.label.toLowerCase().includes(ql));
+      cpIndex = 0;
+      cpResults.innerHTML = cpItems.length
+        ? cpItems.map((i, k) =>
+          `<div class="cp-item${k === 0 ? " sel" : ""}" data-k="${k}"><span>${i.label}</span><span class="cp-hint">${i.hint}</span></div>`).join("")
+        : '<div class="cp-empty">No matches</div>';
