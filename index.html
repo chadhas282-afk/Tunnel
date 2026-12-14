@@ -7178,3 +7178,23 @@
         o.frequency.setValueAtTime(up ? 880 : 620, clickCtx.currentTime);
         g.gain.setValueAtTime(0.0001, clickCtx.currentTime);
         g.gain.exponentialRampToValueAtTime(0.05, clickCtx.currentTime + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, clickCtx.currentTime + 0.06);
+        o.connect(g); g.connect(clickCtx.destination);
+        o.start(); o.stop(clickCtx.currentTime + 0.07);
+      } catch { }
+    }
+    $("panel").addEventListener("click", (e) => {
+      if (e.target.closest(".btn, .toggle, .path-btn, .header-btn, .ptab, .swatch, .density-row button")) uiClick();
+    }, true);
+
+    const KEYS = [
+      ["Space", "Warp / light barrier"], ["Scroll", "Accelerate"], ["Mouse", "Steer"],
+      ["R", "Barrel roll"], ["E", "Hyperburst"], ["A", "Autopilot"],
+      ["T", "Guided tour"], ["H", "Hide interface"], ["U", "Restore interface"],
+      ["1-6", "Jump to theme"], ["F1", "Accessibility panel"], ["F2", "MIDI devices"],
+      ["F3", "OSC output"], ["F4", "Voice commands"], ["Cmd/Ctrl+K", "Command palette"],
+      ["?", "This reference"],
+    ];
+    $("cheat-grid").innerHTML = KEYS.map(([k, d]) =>
+      `<div class="key-row"><kbd>${k}</kbd><span>${d}</span></div>`).join("");
+    const cheat = $("cheatsheet");
