@@ -7058,3 +7058,23 @@
       writeControls(item.values);
       showToast(`Loaded "${item.name}"`);
       return true;
+    }
+    function removeGalleryPreset(id) {
+      saveGallery(loadGallery().filter((p) => p.id !== id));
+      return true;
+    }
+    function publishGalleryPreset(name, author) {
+      const list = loadGallery();
+      const item = {
+        id: `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        name: name || `${THEMES[themeIndex].name} look`,
+        author: author || "you",
+        desc: "Published from this session",
+        likes: 0,
+        colors: galleryColors(),
+        values: readControls(),
+        saved: Date.now(),
+      };
+      list.push(item);
+      saveGallery(list);
+      return item.id;
