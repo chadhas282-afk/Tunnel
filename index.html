@@ -6838,3 +6838,22 @@
         };
         actions.appendChild(shareBtn);
         actions.appendChild(delBtn);
+      }
+      row.appendChild(label);
+      row.appendChild(actions);
+      return row;
+    }
+
+    function renderPresets() {
+      const el = $("preset-list");
+      if (!el) return;
+      const list = loadPresets();
+      el.innerHTML = "";
+
+      const builtinWrap = document.createElement("div");
+      builtinWrap.className = "preset-group";
+      const bh = document.createElement("h4");
+      bh.textContent = "Built-in";
+      builtinWrap.appendChild(bh);
+      BUILTIN_PRESETS.forEach((p) => builtinWrap.appendChild(presetRow(p, {builtin: true})));
+      el.appendChild(builtinWrap);
