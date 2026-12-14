@@ -6717,3 +6717,24 @@
       announce(`Undo ${history[historyIndex + 1].label}`);
       return true;
     }
+
+    function redo() {
+      if (historyIndex >= history.length - 1) {showToast("Nothing to redo"); return false;}
+      historyIndex++;
+      applySnapshot(history[historyIndex]);
+      updateHistoryButtons();
+      showToast(`Redo: ${history[historyIndex].label}`);
+      announce(`Redo ${history[historyIndex].label}`);
+      return true;
+    }
+
+    function updateHistoryButtons() {
+      const u = $("btn-undo"), r = $("btn-redo");
+      if (u) {u.disabled = historyIndex <= 0; u.setAttribute("aria-disabled", historyIndex <= 0);}
+      if (r) {r.disabled = historyIndex >= history.length - 1; r.setAttribute("aria-disabled", historyIndex >= history.length - 1);}
+      const depth = $("history-depth");
+      if (depth) depth.textContent = `${Math.max(historyIndex, 0)}/${Math.max(history.length - 1, 0)}`;
+    }
+
+    const HISTORY_TRACKED = [...PRESET_CONTROLS];
+    document.querySelectorAll("#panel input[type=range]").forEach((r) => {
