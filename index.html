@@ -6938,3 +6938,23 @@
           applyFullState(state);
           return true;
         }
+        if (hash.startsWith("preset=")) {
+          const p = b64decode(hash.slice(7));
+          if (p?.values) {
+            pushHistory("Shared preset");
+            writeControls(p.values);
+            showToast(`Loaded shared preset${p.name ? ` "${p.name}"` : ""}`);
+            return true;
+          }
+        }
+      } catch (err) {
+        showToast("That link could not be read");
+        console.warn("hash state parse failed:", err);
+      }
+      return false;
+    }
+    addEventListener("hashchange", () => {handleHashState();});
+
+    renderPresets();
+
+    const GALLERY_KEY = "hyperdrive-community";
