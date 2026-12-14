@@ -6878,3 +6878,23 @@
       const name = prompt("Preset name", THEMES[themeIndex].name + " " + (list.length + 1));
       if (!name) return;
       list.push({name, values: readControls(), saved: Date.now()});
+      savePresets(list); renderPresets();
+      showToast(`Preset "${name}" saved`);
+    });
+    $("preset-export").addEventListener("click", () => {
+      downloadJSON({app: "hyperdrive", kind: "presets", presets: loadPresets()},
+        "hyperdrive-presets.json");
+      showToast("Presets exported");
+    });
+    $("preset-import").addEventListener("click", () => {
+      pickJSON((txt) => {
+        try {
+          const incoming = JSON.parse(txt);
+          const list = Array.isArray(incoming) ? incoming
+            : Array.isArray(incoming.presets) ? incoming.presets : [incoming];
+          if (!list.length) throw new Error("empty");
+          savePresets(loadPresets().concat(list));
+          announce(`Imported ${list.length} preset${list.length === 1 ? "" : "s"}`);
+          showToast(`Imported ${list.length} preset(s)`);
+        } catch {showToast("Could not read that file");}
+      });
