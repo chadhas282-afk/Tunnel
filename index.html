@@ -7038,3 +7038,23 @@
         actions.append(like, load, link, del);
         card.append(thumb, title, meta, actions);
         el.appendChild(card);
+      });
+      const status = $("gallery-status");
+      if (status) status.textContent = `${list.length} preset${list.length === 1 ? "" : "s"}`;
+    }
+    function toggleGalleryLike(id) {
+      const list = loadGallery();
+      const item = list.find((p) => p.id === id);
+      if (!item) return false;
+      item.liked = !item.liked;
+      item.likes = Math.max(0, (item.likes || 0) + (item.liked ? 1 : -1));
+      saveGallery(list);
+      return true;
+    }
+    function loadGalleryPreset(id) {
+      const item = loadGallery().find((p) => p.id === id);
+      if (!item) return false;
+      pushHistory(`Community "${item.name}"`);
+      writeControls(item.values);
+      showToast(`Loaded "${item.name}"`);
+      return true;
