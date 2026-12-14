@@ -7118,3 +7118,23 @@
     renderGallery();
 
     const WIDGETS = {"w-speedo": "speedo", "w-minimap": "minimap", "w-graph": "perf-graph"};
+    Object.entries(WIDGETS).forEach(([id, target]) => {
+      const t = $(id), el = $(target);
+      if (!t || !el) return;
+      const apply = (on) => {
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-checked", on ? "true" : "false");
+        el.classList.toggle("hidden-widget", !on);
+        el.setAttribute("aria-hidden", on ? "false" : "true");
+        localStorage.setItem("hyperdrive-widget-" + target, on ? "1" : "0");
+      };
+      t.addEventListener("click", () => apply(!t.classList.contains("active")));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {e.preventDefault(); t.click();}
+      });
+      apply(localStorage.getItem("hyperdrive-widget-" + target) !== "0");
+    });
+
+    const hudToggle = $("w-hud");
+    hudToggle.addEventListener("click", () => {
+      const on = !hudToggle.classList.contains("active");
