@@ -6698,3 +6698,22 @@
       if (snap.themeIndex !== themeIndex && THEMES[snap.themeIndex]) setTheme(snap.themeIndex);
       Object.entries(snap.controls).forEach(([id, v]) => {
         const el = $(id);
+        if (el && String(el.value) !== String(v)) {
+          el.value = v;
+          el.dispatchEvent(new Event("input", {bubbles: true}));
+        }
+      });
+      syncAllValues();
+      showSavedBadge();
+    }
+
+    function undo() {
+      if (historyTimer) {pushHistory(pendingHistoryLabel);}
+      if (historyIndex <= 0) {showToast("Nothing to undo"); return false;}
+      historyIndex--;
+      applySnapshot(history[historyIndex]);
+      updateHistoryButtons();
+      showToast(`Undo: ${history[historyIndex + 1].label}`);
+      announce(`Undo ${history[historyIndex + 1].label}`);
+      return true;
+    }
