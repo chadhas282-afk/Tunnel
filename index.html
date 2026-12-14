@@ -7158,3 +7158,23 @@
 
     const clicksToggle = $("w-clicks");
     clicksToggle.addEventListener("click", () => {
+      const on = !clicksToggle.classList.contains("active");
+      clicksToggle.classList.toggle("active", on);
+      clicksToggle.setAttribute("aria-checked", on ? "true" : "false");
+      localStorage.setItem("hyperdrive-ui-sounds", on ? "1" : "0");
+      showToast(on ? "UI sounds on" : "UI sounds off");
+    });
+    hapticsToggle.classList.toggle("active", localStorage.getItem("hyperdrive-haptics") === "1");
+    clicksToggle.classList.toggle("active", localStorage.getItem("hyperdrive-ui-sounds") === "1");
+
+    let clickCtx = null;
+    function uiClick(up = false) {
+      if (!clicksToggle.classList.contains("active")) return;
+      try {
+        clickCtx = clickCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (clickCtx.state === "suspended") clickCtx.resume();
+        const o = clickCtx.createOscillator(), g = clickCtx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(up ? 880 : 620, clickCtx.currentTime);
+        g.gain.setValueAtTime(0.0001, clickCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.05, clickCtx.currentTime + 0.006);
