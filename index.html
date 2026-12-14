@@ -7217,3 +7217,24 @@
       $("accessibility-panel").classList.remove("active");
       activateTab("ui");
     });
+
+    const split = $("split-view");
+    $("btn-split").addEventListener("click", () => {
+      const on = document.body.classList.toggle("split-mode");
+      split.classList.toggle("active", on);
+      split.setAttribute("aria-hidden", on ? "false" : "true");
+      $("btn-split").classList.toggle("on", on);
+      if (on) {
+        const mirror = $("split-controls");
+        mirror.innerHTML = "";
+        document.querySelectorAll("#panel .panel-tab-panel.active .panel-section").forEach((sec) => {
+          const clone = sec.cloneNode(true);
+          clone.querySelector(".panel-section-header")?.remove();
+          clone.querySelectorAll("input, button, .toggle").forEach((n) => n.remove());
+          mirror.appendChild(clone);
+        });
+        const shader = document.querySelector("#shader-editor textarea");
+        if (shader) $("split-shader").value = shader.value;
+      }
+      showToast(on ? "Split view on" : "Split view off");
+    });
