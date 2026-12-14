@@ -7198,3 +7198,22 @@
     $("cheat-grid").innerHTML = KEYS.map(([k, d]) =>
       `<div class="key-row"><kbd>${k}</kbd><span>${d}</span></div>`).join("");
     const cheat = $("cheatsheet");
+    const toggleCheat = () => cheat.classList.toggle("active");
+    $("btn-cheatsheet").addEventListener("click", toggleCheat);
+    $("cheat-close").addEventListener("click", () => cheat.classList.remove("active"));
+    cheat.addEventListener("click", (e) => {if (e.target === cheat) cheat.classList.remove("active");});
+
+    const welcome = $("welcome-modal");
+    const openWelcome = () => welcome.classList.add("active");
+    $("btn-welcome").addEventListener("click", openWelcome);
+    $("wm-start").addEventListener("click", () => welcome.classList.remove("active"));
+    $("wm-keys").addEventListener("click", () => {welcome.classList.remove("active"); cheat.classList.add("active");});
+    $("wm-tour").addEventListener("click", () => {
+      welcome.classList.remove("active");
+      toggleTour();
+    });
+    $("btn-tutorial").addEventListener("click", () => toggleTour());
+    $("acc-open-ui").addEventListener("click", () => {
+      $("accessibility-panel").classList.remove("active");
+      activateTab("ui");
+    });
