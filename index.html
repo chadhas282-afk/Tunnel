@@ -7138,3 +7138,23 @@
     const hudToggle = $("w-hud");
     hudToggle.addEventListener("click", () => {
       const on = !hudToggle.classList.contains("active");
+      hudToggle.classList.toggle("active", on);
+      hudToggle.setAttribute("aria-checked", on ? "true" : "false");
+      $("hud").classList.toggle("hidden-widget", !on);
+      localStorage.setItem("hyperdrive-widget-hud", on ? "1" : "0");
+    });
+    hudToggle.classList.toggle("active", localStorage.getItem("hyperdrive-widget-hud") !== "0");
+    $("hud").classList.toggle("hidden-widget", !hudToggle.classList.contains("active"));
+
+    const hapticsToggle = $("w-haptics");
+    hapticsToggle.addEventListener("click", () => {
+      const on = !hapticsToggle.classList.contains("active");
+      hapticsToggle.classList.toggle("active", on);
+      hapticsToggle.setAttribute("aria-checked", on ? "true" : "false");
+      localStorage.setItem("hyperdrive-haptics", on ? "1" : "0");
+      if (on && navigator.vibrate) navigator.vibrate(20);
+      showToast(on ? "Haptics on" : "Haptics off");
+    });
+
+    const clicksToggle = $("w-clicks");
+    clicksToggle.addEventListener("click", () => {
