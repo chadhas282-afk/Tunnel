@@ -6818,3 +6818,23 @@
         if (p.safe) setSeizureSafe(true);
         pushHistory(`Load "${p.name}"`);
         writeControls(p.values);
+        showToast(`Loaded "${p.name}"`);
+      };
+      actions.appendChild(loadBtn);
+      if (!builtin) {
+        const shareBtn = mk("share", "⧉", "Copy link");
+        shareBtn.onclick = () => {
+          const url = buildStateURL({name: p.name, values: p.values});
+          navigator.clipboard?.writeText(url);
+          showToast("Preset link copied");
+        };
+        const delBtn = mk("del", "✕", "Delete");
+        delBtn.onclick = () => {
+          const l = loadPresets();
+          l.splice(index, 1);
+          savePresets(l);
+          renderPresets();
+          announce(`${p.name} deleted`);
+        };
+        actions.appendChild(shareBtn);
+        actions.appendChild(delBtn);
