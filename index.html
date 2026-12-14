@@ -7018,3 +7018,23 @@
         like.onclick = () => toggleGalleryLike(item.id);
         const load = document.createElement("button");
         load.type = "button";
+        load.textContent = "▶";
+        load.setAttribute("aria-label", `Load ${item.name}`);
+        load.onclick = () => loadGalleryPreset(item.id);
+        const link = document.createElement("button");
+        link.type = "button";
+        link.textContent = "⧉";
+        link.setAttribute("aria-label", `Copy link for ${item.name}`);
+        link.onclick = () => {
+          const url = buildStateURL({name: item.name, values: item.values});
+          navigator.clipboard?.writeText(url);
+          showToast("Community link copied");
+        };
+        const del = document.createElement("button");
+        del.type = "button";
+        del.textContent = "✕";
+        del.setAttribute("aria-label", `Delete ${item.name}`);
+        del.onclick = () => removeGalleryPreset(item.id);
+        actions.append(like, load, link, del);
+        card.append(thumb, title, meta, actions);
+        el.appendChild(card);
