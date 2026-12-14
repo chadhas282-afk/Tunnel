@@ -7278,3 +7278,23 @@
         ? cpItems.map((i, k) =>
           `<div class="cp-item${k === 0 ? " sel" : ""}" data-k="${k}"><span>${i.label}</span><span class="cp-hint">${i.hint}</span></div>`).join("")
         : '<div class="cp-empty">No matches</div>';
+      cpResults.querySelectorAll(".cp-item").forEach((el) => {
+        el.addEventListener("click", () => {cpItems[+el.dataset.k].run(); closePalette();});
+      });
+    }
+    cpInput.addEventListener("input", (e) => buildPalette(e.target.value));
+    cpInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {e.preventDefault(); cpIndex = Math.min(cpIndex + 1, cpItems.length - 1);}
+      else if (e.key === "ArrowUp") {e.preventDefault(); cpIndex = Math.max(cpIndex - 1, 0);}
+      else if (e.key === "Enter") {e.preventDefault(); cpItems[cpIndex]?.run(); closePalette(); return;}
+      else return;
+      cpResults.querySelectorAll(".cp-item").forEach((el, k) =>
+        el.classList.toggle("sel", k === cpIndex));
+    });
+    $("btn-palette").addEventListener("click", openPalette);
+    cp.addEventListener("click", (e) => {if (e.target === cp) closePalette();});
+
+    const notifList = [], notifCount = $("notif-count"), notifCenter = $("notif-center");
+    function pushNotification(msg) {
+      notifList.unshift({msg, t: Date.now()});
+      notifList.length = Math.min(notifList.length, 30);
