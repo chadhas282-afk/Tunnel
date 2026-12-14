@@ -7238,3 +7238,23 @@
       }
       showToast(on ? "Split view on" : "Split view off");
     });
+    $("split-apply").addEventListener("click", () => {
+      const target = document.querySelector("#shader-editor textarea");
+      if (target) {target.value = $("split-shader").value; showToast("Shader copied to editor — hit Compile");}
+      else showToast("No shader editor found");
+    });
+
+    const cp = $("command-palette"), cpInput = $("cp-input"), cpResults = $("cp-results");
+    let cpItems = [], cpIndex = 0;
+    function openPalette() {
+      cp.classList.add("active");
+      cpInput.value = ""; cpInput.focus(); buildPalette("");
+    }
+    function closePalette() {cp.classList.remove("active");}
+    function buildPalette(q) {
+      const controls = Array.from(document.querySelectorAll("#panel input[type=range]")).map((el) => ({
+        label: el.closest(".row")?.querySelector("label")?.textContent || el.id,
+        hint: "Set value",
+        run: () => {activateTab(el.closest(".panel-tab-panel").dataset.tab); el.focus();},
+      }));
+      const actions = [
