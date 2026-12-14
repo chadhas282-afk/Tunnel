@@ -6898,3 +6898,23 @@
           showToast(`Imported ${list.length} preset(s)`);
         } catch {showToast("Could not read that file");}
       });
+    });
+    $("preset-share").addEventListener("click", () => {
+      const state = readFullState();
+      navigator.clipboard?.writeText(buildStateURL(state));
+      showToast("Session link copied to clipboard");
+    });
+    $("state-export").addEventListener("click", () => {
+      const state = readFullState();
+      localStorage.setItem("hyperdrive-session", JSON.stringify(state));
+      downloadJSON(state, `hyperdrive-session-${Date.now()}.json`);
+      announce("Session saved to file");
+      showToast("Session state saved");
+    });
+    $("state-import").addEventListener("click", () => {
+      pickJSON((txt) => {
+        try {
+          const state = JSON.parse(txt);
+          localStorage.setItem("hyperdrive-session", JSON.stringify(state));
+          applyFullState(state);
+          announce("Session loaded");
