@@ -7078,3 +7078,23 @@
       list.push(item);
       saveGallery(list);
       return item.id;
+    }
+    function exportGalleryPack() {
+      downloadJSON({app: "hyperdrive", kind: "community", presets: loadGallery()}, "hyperdrive-community.json");
+      showToast("Community pack exported");
+    }
+    function importGalleryPack(pack) {
+      const incoming = Array.isArray(pack) ? pack : Array.isArray(pack?.presets) ? pack.presets : [pack];
+      const valid = incoming.filter((p) => p && p.values);
+      if (!valid.length) throw new Error("empty");
+      const list = loadGallery();
+      valid.forEach((p) => list.push({
+        id: p.id || `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        name: p.name || "Imported",
+        author: p.author || "anon",
+        desc: p.desc || "",
+        likes: p.likes || 0,
+        colors: p.colors || galleryColors(),
+        values: p.values,
+      }));
+      saveGallery(list);
