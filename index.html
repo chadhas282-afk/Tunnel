@@ -6778,3 +6778,23 @@
       const row = el.closest(".row");
       let name = row?.querySelector("label")?.textContent?.trim();
       if (!name) {
+        const sec = el.closest(".panel-section");
+        name = sec?.querySelector(".panel-section-header h3")?.textContent?.trim();
+      }
+      name = (name || el.id || "Toggle").replace(/\s*▾\s*$/, "").trim();
+      el.setAttribute("aria-label", name);
+      if (row?.querySelector("label") && !row.querySelector("label").htmlFor) {
+        const lab = row.querySelector("label");
+        const id = el.id || `lbl-${Math.random().toString(36).slice(2, 8)}`;
+        el.id = id;
+        lab.htmlFor = id;
+      }
+    });
+
+    function presetRow(p, {builtin = false, index = -1} = {}) {
+      const row = document.createElement("div");
+      row.className = "preset-item" + (builtin ? " builtin" : "");
+      const label = document.createElement("span");
+      label.className = "preset-label";
+      label.textContent = p.name;
+      if (p.desc) {
