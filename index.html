@@ -7098,3 +7098,23 @@
         values: p.values,
       }));
       saveGallery(list);
+      showToast(`Imported ${valid.length} community preset(s)`);
+      return valid.length;
+    }
+    $("gallery-publish").addEventListener("click", () => {
+      const name = prompt("Publish to gallery — name", THEMES[themeIndex].name + " look");
+      if (!name) return;
+      const author = prompt("Your handle", "you") || "you";
+      publishGalleryPreset(name, author);
+      showToast("Published to community gallery");
+    });
+    $("gallery-export").addEventListener("click", exportGalleryPack);
+    $("gallery-import").addEventListener("click", () => {
+      pickJSON((txt) => {
+        try {importGalleryPack(JSON.parse(txt));}
+        catch {showToast("Could not read that pack");}
+      });
+    });
+    renderGallery();
+
+    const WIDGETS = {"w-speedo": "speedo", "w-minimap": "minimap", "w-graph": "perf-graph"};
