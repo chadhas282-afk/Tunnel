@@ -7718,3 +7718,23 @@
     if (savedTab && tabPanels.some((p) => p.dataset.tab === savedTab)) activateTab(savedTab);
 
     const observer = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {if (en.isIntersecting) en.target.classList.add("visible");});
+    }, {threshold: 0.22});
+    document.querySelectorAll("section").forEach((s) => observer.observe(s));
+
+    addEventListener("resize", () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      applyQuality();
+    });
+
+    const ROLL_DUR = 1.15;
+    let rollT = 0;
+    let rollDur = ROLL_DUR;
+    function startBarrelRoll() {
+      rollDur = ROLL_DUR / Math.max(params.rollSpeed, 0.2);
+      rollT = rollDur;
+    }
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
