@@ -7638,3 +7638,23 @@
       localStorage.setItem("hyperdrive-ui-scale", v);
     });
     const savedScale = localStorage.getItem("hyperdrive-ui-scale");
+    if (savedScale) {$("ui-scale").value = savedScale; $("ui-scale").dispatchEvent(new Event("input"));}
+
+    $("bg-opacity").addEventListener("input", (e) => {
+      const v = e.target.value;
+      document.documentElement.style.setProperty("--panel-alpha", (v / 100).toFixed(2));
+      syncValueLabel("bg-opacity");
+      localStorage.setItem("hyperdrive-panel-opacity", v);
+    });
+    const savedOpacity = localStorage.getItem("hyperdrive-panel-opacity");
+    if (savedOpacity) {$("bg-opacity").value = savedOpacity; $("bg-opacity").dispatchEvent(new Event("input"));}
+
+    const uiSync = $("ui-sync");
+    function applyUISync(on) {
+      uiSync.classList.toggle("active", on);
+      uiSync.setAttribute("aria-checked", on ? "true" : "false");
+      const t = THEMES[themeIndex];
+      if (on) {
+        const ca = "#" + t.a.toString(16).padStart(6, "0");
+        const cb = "#" + t.b.toString(16).padStart(6, "0");
+        const root = document.documentElement.style;
