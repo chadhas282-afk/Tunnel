@@ -7598,3 +7598,23 @@
       if (typeof pushHistory === "function") pushHistory("Reset all");
       document.querySelectorAll("#panel input[type=range]").forEach((r) => {
         if (r.value !== r.defaultValue) {
+          r.value = r.defaultValue;
+          r.dispatchEvent(new Event("input", {bubbles: true}));
+        }
+      });
+      syncAllValues();
+      showToast("All controls reset");
+      announce("All controls reset to defaults");
+    });
+
+    document.querySelectorAll("#panel .panel-section").forEach((sec) => {
+      const h = sec.querySelector(".panel-section-header h3");
+      if (!h) return;
+      const n = sec.querySelectorAll(
+        ".panel-section-content input[type=range], .panel-section-content .toggle, .panel-section-content select"
+      ).length;
+      if (n) h.dataset.count = n;
+    });
+
+    document.querySelectorAll("#density-presets button").forEach((b) => {
+      b.addEventListener("click", () => {
