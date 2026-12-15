@@ -7857,3 +7857,24 @@
       masterGain.connect(analyser);
       audioData = new Uint8Array(analyser.frequencyBinCount);
       audioDataTime = new Uint8Array(analyser.frequencyBinCount);
+
+      musicGain = audioCtx.createGain();
+      musicGain.gain.value = 0;
+      musicGain.connect(masterGain);
+      startProceduralMusic();
+
+      setupMicInput();
+    }
+
+    function startProceduralMusic() {
+
+      const notes = [55, 61.74, 69.3, 73.42, 82.41, 92.5, 110, 123.47];
+      let noteIndex = 0;
+      let nextNoteTime = audioCtx.currentTime + 2;
+
+      function scheduleNotes() {
+        while (nextNoteTime < audioCtx.currentTime + 4) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "lowpass";
