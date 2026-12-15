@@ -7878,3 +7878,22 @@
           const gain = audioCtx.createGain();
           const filter = audioCtx.createBiquadFilter();
           filter.type = "lowpass";
+          filter.frequency.value = 800 + scrollProgress * 2000;
+          filter.Q.value = 2;
+
+          osc.type = "sine";
+          osc.frequency.value = notes[noteIndex % notes.length] * (1 + Math.random() * 0.02);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(musicGain);
+
+          const attack = 0.1, decay = 1.5, sustain = 0.3, release = 2;
+          const now = nextNoteTime;
+          gain.gain.setValueAtTime(0, now);
+          gain.gain.linearRampToValueAtTime(0.15 * (0.3 + scrollProgress * 0.7), now + attack);
+          gain.gain.exponentialRampToValueAtTime(0.05 * (0.3 + scrollProgress * 0.7), now + attack + decay);
+          gain.gain.setValueAtTime(0.05 * (0.3 + scrollProgress * 0.7), now + attack + decay + sustain);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + attack + decay + sustain + release);
+
+          osc.start(now);
+          osc.stop(now + attack + decay + sustain + release + 0.1);
