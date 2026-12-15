@@ -7558,3 +7558,23 @@
             src.value = String(v);
             src.dispatchEvent(new Event("input", {bubbles: true}));
             src.dispatchEvent(new Event("change", {bubbles: true}));
+          }
+        }
+        syncValueLabel(id);
+      };
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {e.preventDefault(); finish(true);}
+        else if (e.key === "Escape") {e.preventDefault(); finish(false);}
+        e.stopPropagation();
+      });
+      input.addEventListener("blur", () => finish(true));
+    }
+    document.querySelectorAll("#panel .value-display").forEach((span) => {
+      const src = $(span.id.replace("val-", ""));
+      if (!src || src.tagName !== "INPUT" || src.type !== "range") return;
+      span.classList.add("editable");
+      span.setAttribute("title", "Click to type an exact value");
+      span.addEventListener("click", () => beginValueEdit(span));
+    });
+
+    document.querySelectorAll("#quick-bar .qb").forEach((b) => {
