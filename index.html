@@ -7298,3 +7298,22 @@
     function pushNotification(msg) {
       notifList.unshift({msg, t: Date.now()});
       notifList.length = Math.min(notifList.length, 30);
+      if (notifCount) {
+        notifCount.style.display = "block";
+        notifCount.textContent = notifList.length;
+      }
+      renderNotifications();
+    }
+    function renderNotifications() {
+      if (!notifCenter) return;
+      notifCenter.innerHTML = notifList.map((n) =>
+        `<div class="notif-item">${n.msg}</div>`).join("");
+    }
+    $("notif-bell").addEventListener("click", () => {
+      const open = document.body.classList.toggle("notif-open");
+      notifCenter.classList.toggle("active", open);
+      if (open) setTimeout(() => {
+        document.body.classList.remove("notif-open");
+        notifCenter.classList.remove("active");
+      }, 6000);
+    });
