@@ -7437,3 +7437,24 @@
         row.classList.toggle("filtered-match", !!q && match);
         if (match && q) hits++;
       });
+
+      if (q && hits) {
+        for (const p of tabPanels) {
+          if ([...p.querySelectorAll(".row[data-search]")].some((r) => !r.classList.contains("filtered-out"))) {
+            activateTab(p.dataset.tab);
+            break;
+          }
+        }
+      }
+    }
+    searchInput.addEventListener("input", (e) => runSearch(e.target.value));
+    $("clear-search").addEventListener("click", () => {
+      searchInput.value = ""; runSearch(""); searchInput.focus();
+    });
+    $("hdr-search").addEventListener("click", () => {
+      const w = searchWrap;
+      const open = w.classList.toggle("open");
+      if (open) searchInput.focus();
+    });
+
+    const VALUE_FMT = {
