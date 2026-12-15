@@ -7518,3 +7518,23 @@
       });
 
       r.addEventListener("dblclick", () => {
+        if (r.value === r.defaultValue) return;
+        r.value = r.defaultValue;
+        r.dispatchEvent(new Event("input", {bubbles: true}));
+        const name = r.getAttribute("aria-label") || r.id;
+        showToast(`${name} reset to ${r.defaultValue}`);
+        announce(`${name} reset to ${spokenValue(r.id, r.defaultValue)}`);
+      });
+      updateRangeFill(r);
+      syncValueLabel(r.id);
+    });
+    syncAllValues();
+
+    function beginValueEdit(span) {
+      if (span.dataset.editing) return;
+      const id = span.id.replace("val-", "");
+      const src = $(id);
+      if (!src || src.tagName !== "INPUT" || src.type !== "range") return;
+      span.dataset.editing = "1";
+      const input = document.createElement("input");
+      input.type = "number";
