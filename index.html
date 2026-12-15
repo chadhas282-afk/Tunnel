@@ -7838,3 +7838,22 @@
     }
 
     let analyser = null;
+    let audioData = null;
+    let audioDataTime = null;
+    let proceduralMusic = null;
+    let musicGain = null;
+    let micStream = null;
+    let micSource = null;
+    let micAnalyser = null;
+    const FFT_SIZE = 256;
+    const FREQ_BANDS = 16;
+
+    function initEnhancedAudio() {
+      if (!audioCtx) initAudio();
+
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = FFT_SIZE;
+      analyser.smoothingTimeConstant = 0.8;
+      masterGain.connect(analyser);
+      audioData = new Uint8Array(analyser.frequencyBinCount);
+      audioDataTime = new Uint8Array(analyser.frequencyBinCount);
