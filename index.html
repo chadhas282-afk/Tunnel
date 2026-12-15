@@ -7498,3 +7498,23 @@
       const min = +r.min || 0, max = +r.max || 100;
       const pct = max > min ? ((+r.value - min) / (max - min)) * 100 : 0;
       r.style.setProperty("--fill", pct + "%");
+    }
+    let valueAnnounceTimer = null;
+    document.querySelectorAll("#panel input[type=range]").forEach((r) => {
+      r.addEventListener("input", () => {
+        updateRangeFill(r);
+        syncValueLabel(r.id);
+        if (r.getAttribute("aria-valuetext")) return;
+        clearTimeout(valueAnnounceTimer);
+        const name = r.getAttribute("aria-label") || r.id;
+        const value = spokenValue(r.id, r.value);
+        valueAnnounceTimer = setTimeout(() => announce(`${name} ${value}`), 220);
+      });
+
+      r.addEventListener("change", () => {
+        clearTimeout(valueAnnounceTimer);
+        const name = r.getAttribute("aria-label") || r.id;
+        announce(`${name} set to ${spokenValue(r.id, r.value)}`);
+      });
+
+      r.addEventListener("dblclick", () => {
