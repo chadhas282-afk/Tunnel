@@ -7738,3 +7738,23 @@
 
     const toastEl = document.getElementById("toast");
     let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    let audioCtx = null, audioOn = false;
+    let humOsc = null, humGain = null, humFilter = null, subOsc = null, subGain = null;
+    let masterGain = null;
+    const audioBar = document.getElementById("audio-bar");
+
+    const bars = [];
+    for (let i = 0; i < 40; i++) {
+      const b = document.createElement("div");
+      audioBar.appendChild(b);
+      bars.push(b);
+    }
+
+    function initAudio() {
