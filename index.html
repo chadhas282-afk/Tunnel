@@ -7678,3 +7678,23 @@
     const hdrFocus = $("hdr-focus");
     function toggleFocusMode() {
       const on = document.body.classList.toggle("focus-mode");
+      hdrFocus.classList.toggle("on", on);
+      showToast(on ? "Focus mode — press F or Esc to exit" : "Focus mode off");
+    }
+    hdrFocus.addEventListener("click", toggleFocusMode);
+
+    const sheetHandle = $("sheet-handle");
+    const panelEl = $("panel");
+    const isSheet = () => matchMedia("(max-width: 720px), (pointer: coarse)").matches;
+    if (sheetHandle) {
+      let startY = 0, dragging = false, moved = 0;
+      sheetHandle.addEventListener("pointerdown", (e) => {
+        if (!isSheet()) return;
+        startY = e.clientY; dragging = true; moved = 0;
+        sheetHandle.setPointerCapture(e.pointerId);
+      });
+      sheetHandle.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        moved = e.clientY - startY;
+        panelEl.style.transition = "none";
+        panelEl.style.transform = `translateY(${Math.max(-40, Math.min(moved, 320))}px)`;
