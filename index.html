@@ -7658,3 +7658,23 @@
         const ca = "#" + t.a.toString(16).padStart(6, "0");
         const cb = "#" + t.b.toString(16).padStart(6, "0");
         const root = document.documentElement.style;
+        root.setProperty("--accent", ca);
+        root.setProperty("--accent-2", cb);
+        root.setProperty("--ui-accent", ca);
+      } else {
+        for (const v of ["--accent", "--accent-2", "--ui-accent"])
+          document.documentElement.style.removeProperty(v);
+      }
+      localStorage.setItem("hyperdrive-ui-sync", on ? "1" : "0");
+    }
+    uiSync.addEventListener("click", () => applyUISync(!uiSync.classList.contains("active")));
+    uiSync.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {e.preventDefault(); uiSync.click();}
+    });
+    applyUISync(localStorage.getItem("hyperdrive-ui-sync") !== "0");
+    const _setThemeUI = setTheme;
+    setTheme = function (i) {_setThemeUI(i); if (uiSync.classList.contains("active")) applyUISync(true);};
+
+    const hdrFocus = $("hdr-focus");
+    function toggleFocusMode() {
+      const on = document.body.classList.toggle("focus-mode");
