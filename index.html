@@ -7418,3 +7418,22 @@
     $("hdr-presets").addEventListener("click", () => {
       activateTab("themes");
       const sec = document.querySelector('.panel-section[data-section="library"]');
+      if (sec.classList.contains("collapsed")) applyCollapse(sec, false);
+      sec.scrollIntoView({block: "nearest"});
+      $("preset-save").focus({preventScroll: true});
+    });
+
+    const searchInput = $("panel-search");
+    const searchWrap = $("panel-search-wrap");
+    function runSearch(q) {
+      q = q.trim().toLowerCase();
+      searchWrap.classList.toggle("has-value", q.length > 0);
+      let hits = 0;
+      document.querySelectorAll("#panel .row[data-search]").forEach((row) => {
+        const label = row.querySelector("label")?.textContent || "";
+        const hay = (row.dataset.search + " " + label).toLowerCase();
+        const match = !q || hay.includes(q);
+        row.classList.toggle("filtered-out", !match);
+        row.classList.toggle("filtered-match", !!q && match);
+        if (match && q) hits++;
+      });
