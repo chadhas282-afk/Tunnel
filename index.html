@@ -7818,3 +7818,23 @@
     }
 
     function audioBoom() {
+      if (!audioOn) return;
+      const dur = 0.9;
+      const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) {
+        const env = Math.pow(1 - i / data.length, 2);
+        data[i] = (Math.random() * 2 - 1) * env;
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const f = audioCtx.createBiquadFilter();
+      f.type = "lowpass";
+      f.frequency.value = 220;
+      const g = audioCtx.createGain();
+      g.gain.value = 0.8;
+      src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+      src.start();
+    }
+
+    let analyser = null;
