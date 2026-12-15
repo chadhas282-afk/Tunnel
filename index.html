@@ -7458,3 +7458,23 @@
     });
 
     const VALUE_FMT = {
+      "cycle-interval": (v) => v + "s",
+      "cycle-distance": (v) => (+v === 0 ? "Off" : v + " ly"),
+      "ui-scale": (v) => v + "%",
+      "bg-opacity": (v) => v + "%",
+      "grade-hue": (v) => v + "°",
+      "rgb-angle": (v) => v + "°",
+      "hyper-sense": (v) => v + "%",
+      "hyper-threshold": (v) => v + "%",
+      "hyper-power": (v) => v + "%",
+      "hyper-cooldown": (v) => (v / 100).toFixed(2) + "s",
+      "hyper-combo-window": (v) => v + "s",
+      "hyper-ramp": (v) => v + "%",
+      "scroll-text-size": (v) => v + "%",
+      "touch-sens": (v) => v + "%",
+      "vol-amount": (v) => v + "%",
+      "vol-density": (v) => v + "%",
+      "vol-speed": (v) => v + "%",
+      "tl-duration": (v) => v + "s",
+      "director-interval": (v) => v + "s",
+    };
