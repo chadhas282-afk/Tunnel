@@ -7398,3 +7398,23 @@
       head.addEventListener("click", flip);
       head.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {e.preventDefault(); flip();}
+      });
+    });
+    function applyCollapse(sec, collapsed) {
+      sec.classList.toggle("collapsed", collapsed);
+      const head = sec.querySelector(".panel-section-header");
+      if (head) head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      if (!sec.classList.contains("essential"))
+        localStorage.setItem("hyperdrive-collapse-" + sec.dataset.section, collapsed ? "1" : "0");
+    }
+
+    let allCollapsed = false;
+    $("hdr-collapse").addEventListener("click", () => {
+      allCollapsed = !allCollapsed;
+      document.querySelectorAll(".panel-section").forEach((s) => applyCollapse(s, allCollapsed));
+      $("hdr-collapse").classList.toggle("on", allCollapsed);
+    });
+
+    $("hdr-presets").addEventListener("click", () => {
+      activateTab("themes");
+      const sec = document.querySelector('.panel-section[data-section="library"]');
