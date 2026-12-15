@@ -7798,3 +7798,23 @@
       masterGain.gain.linearRampToValueAtTime(audioOn ? (params.volume ?? 0.6) : 0.0, audioCtx.currentTime + 0.4);
       showToast(audioOn ? "Engine audio on" : "Engine audio off");
     }
+    $("btn-audio").addEventListener("click", toggleAudio);
+
+    function audioWhoosh() {
+      if (!audioOn) return;
+      const dur = 0.5;
+      const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const f = audioCtx.createBiquadFilter();
+      f.type = "bandpass";
+      f.frequency.value = 600 + Math.random() * 600;
+      const g = audioCtx.createGain();
+      g.gain.value = 0.4;
+      src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+      src.start();
+    }
+
+    function audioBoom() {
