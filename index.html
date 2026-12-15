@@ -7618,3 +7618,23 @@
 
     document.querySelectorAll("#density-presets button").forEach((b) => {
       b.addEventListener("click", () => {
+        document.querySelectorAll("#density-presets button").forEach((x) => x.classList.toggle("on", x === b));
+        document.body.classList.remove("density-minimal", "density-dense");
+        if (b.dataset.density !== "standard")
+          document.body.classList.add("density-" + b.dataset.density);
+        localStorage.setItem("hyperdrive-density", b.dataset.density);
+      });
+    });
+    const savedDensity = localStorage.getItem("hyperdrive-density");
+    if (savedDensity) {
+      const b = document.querySelector(`#density-presets button[data-density="${savedDensity}"]`);
+      if (b) b.click();
+    }
+
+    $("ui-scale").addEventListener("input", (e) => {
+      const v = e.target.value;
+      document.documentElement.style.setProperty("--ui-scale", v / 100);
+      syncValueLabel("ui-scale");
+      localStorage.setItem("hyperdrive-ui-scale", v);
+    });
+    const savedScale = localStorage.getItem("hyperdrive-ui-scale");
