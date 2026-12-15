@@ -7778,3 +7778,23 @@
       humOsc.frequency.value = 55;
       humOsc.connect(humGain);
       humOsc.start();
+
+      subGain = audioCtx.createGain();
+      subGain.gain.value = 0.15;
+      subGain.connect(humFilter);
+      subOsc = audioCtx.createOscillator();
+      subOsc.type = "sine";
+      subOsc.frequency.value = 28;
+      subOsc.connect(subGain);
+      subOsc.start();
+    }
+
+    function toggleAudio() {
+      initAudio();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      audioOn = !audioOn;
+      $("btn-audio").classList.toggle("on", audioOn);
+      audioBar.classList.toggle("on", audioOn);
+      masterGain.gain.linearRampToValueAtTime(audioOn ? (params.volume ?? 0.6) : 0.0, audioCtx.currentTime + 0.4);
+      showToast(audioOn ? "Engine audio on" : "Engine audio off");
+    }
