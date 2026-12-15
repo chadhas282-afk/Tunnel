@@ -7358,3 +7358,23 @@
       document.querySelectorAll(".ptab").forEach((b) => {
         const on = b.dataset.tab === id;
         b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        if (on) b.scrollIntoView({block: "nearest", inline: "nearest", behavior: "smooth"});
+      });
+      tabPanels.forEach((p) => {
+        const on = p.dataset.tab === id;
+        p.classList.toggle("active", on);
+        p.setAttribute("aria-hidden", on ? "false" : "true");
+      });
+      localStorage.setItem("hyperdrive-tab", id);
+      if (focusFirst) {
+        const first = tabPanels.find((p) => p.dataset.tab === id)
+          ?.querySelector("input:not([type=hidden]), button, .toggle");
+        if (first) first.focus({preventScroll: true});
+      }
+    }
+
+    tabsBar.addEventListener("keydown", (e) => {
+      const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+      if (!keys.includes(e.key)) return;
