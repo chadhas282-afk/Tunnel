@@ -7338,3 +7338,23 @@
       b.className = "ptab" + (t.id === activeTab ? " active" : "");
       b.dataset.tab = t.id;
       b.id = "ptab-" + t.id;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", t.id === activeTab ? "true" : "false");
+      b.setAttribute("aria-controls", "ptpanel-" + t.id);
+      b.tabIndex = t.id === activeTab ? 0 : -1;
+      b.textContent = t.icon + " " + t.label;
+      b.addEventListener("click", () => activateTab(t.id));
+      tabsBar.appendChild(b);
+      void i;
+    });
+    tabPanels.forEach((p) => {
+      p.id = "ptpanel-" + p.dataset.tab;
+      p.setAttribute("aria-labelledby", "ptab-" + p.dataset.tab);
+      p.setAttribute("aria-hidden", p.dataset.tab === activeTab ? "false" : "true");
+    });
+
+    function activateTab(id, focusFirst = false) {
+      activeTab = id;
+      document.querySelectorAll(".ptab").forEach((b) => {
+        const on = b.dataset.tab === id;
+        b.classList.toggle("active", on);
