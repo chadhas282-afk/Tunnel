@@ -7478,3 +7478,23 @@
       "tl-duration": (v) => v + "s",
       "director-interval": (v) => v + "s",
     };
+    const TRACKED = ["speed", "density", "twist", "fov", "steer", "rollspeed", "psize",
+      "spread", "swirl", "flicker", "bloom", "trails", "rgbshift", "grain",
+      "volume", "reactivity", "cycle-interval", "cycle-distance", "ui-scale", "bg-opacity", "vig-amt",
+      "cam-sway", "cam-shake", "cam-tilt", "fov-kick",
+      "grade-sat", "grade-con", "grade-bri", "grade-hue", "grade-pixel", "grade-scan", "grade-glitch",
+      "bloom-rad", "bloom-thresh", "rgb-angle", "star-bright", "star-size", "emitter-rate", "hyper-sense",
+      "hyper-threshold", "hyper-power", "hyper-cooldown", "hyper-combo-window", "hyper-ramp",
+      "scroll-text-size", "touch-sens", "vol-amount", "vol-density", "vol-speed",
+      "tl-duration", "director-interval"];
+    function syncValueLabel(id) {
+      const src = $(id), out = $("val-" + id);
+      if (!src || !out) return;
+      const raw = src.value;
+      out.textContent = (VALUE_FMT[out.id.replace("val-", "")] || ((v) => v))(raw);
+    }
+    function syncAllValues() {TRACKED.forEach(syncValueLabel);}
+    function updateRangeFill(r) {
+      const min = +r.min || 0, max = +r.max || 100;
+      const pct = max > min ? ((+r.value - min) / (max - min)) * 100 : 0;
+      r.style.setProperty("--fill", pct + "%");
