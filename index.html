@@ -7578,3 +7578,23 @@
     });
 
     document.querySelectorAll("#quick-bar .qb").forEach((b) => {
+      b.addEventListener("click", () => {
+        const target = document.getElementById(b.dataset.target);
+        if (!target) return;
+        target.click();
+        b.classList.toggle("on", target.classList.contains("on"));
+      });
+    });
+    const syncQuickBar = () => {
+      document.querySelectorAll("#quick-bar .qb").forEach((b) => {
+        const target = document.getElementById(b.dataset.target);
+        if (target) b.classList.toggle("on", target.classList.contains("on"));
+      });
+    };
+    setInterval(syncQuickBar, 1000);
+
+    const resetAllBtn = $("btn-reset-all");
+    if (resetAllBtn) resetAllBtn.addEventListener("click", () => {
+      if (typeof pushHistory === "function") pushHistory("Reset all");
+      document.querySelectorAll("#panel input[type=range]").forEach((r) => {
+        if (r.value !== r.defaultValue) {
