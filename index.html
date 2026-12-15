@@ -7698,3 +7698,23 @@
         moved = e.clientY - startY;
         panelEl.style.transition = "none";
         panelEl.style.transform = `translateY(${Math.max(-40, Math.min(moved, 320))}px)`;
+      });
+      const settle = (open) => {
+        dragging = false;
+        panelEl.style.transition = "";
+        panelEl.style.transform = "";
+        panelEl.classList.toggle("sheet-open", open);
+      };
+      sheetHandle.addEventListener("pointerup", () => {
+        if (!dragging) return;
+        if (moved < -12) settle(true);
+        else if (moved > 12) settle(false);
+        else settle(!panelEl.classList.contains("sheet-open"));
+      });
+      sheetHandle.addEventListener("pointercancel", () => settle(false));
+    }
+
+    const savedTab = localStorage.getItem("hyperdrive-tab");
+    if (savedTab && tabPanels.some((p) => p.dataset.tab === savedTab)) activateTab(savedTab);
+
+    const observer = new IntersectionObserver((entries) => {
