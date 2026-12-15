@@ -7317,3 +7317,24 @@
         notifCenter.classList.remove("active");
       }, 6000);
     });
+
+    const _replayToast = showToast;
+    showToast = function (msg) {pushNotification(msg); _replayToast(msg);};
+
+    const TAB_DEFS = [
+      {id: "flight", label: "Flight", icon: "✈"},
+      {id: "particles", label: "Look", icon: "✦"},
+      {id: "audio", label: "Sound", icon: "♪"},
+      {id: "themes", label: "Themes", icon: "◑"},
+      {id: "ui", label: "UI", icon: "▤"},
+      {id: "actions", label: "Go", icon: "⚡"},
+    ];
+    const tabsBar = $("panel-tabs-bar");
+    const tabPanels = Array.from(document.querySelectorAll(".panel-tab-panel"));
+    let activeTab = "flight";
+
+    TAB_DEFS.forEach((t, i) => {
+      const b = document.createElement("button");
+      b.className = "ptab" + (t.id === activeTab ? " active" : "");
+      b.dataset.tab = t.id;
+      b.id = "ptab-" + t.id;
