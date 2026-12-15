@@ -7378,3 +7378,23 @@
     tabsBar.addEventListener("keydown", (e) => {
       const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
       if (!keys.includes(e.key)) return;
+      e.preventDefault();
+      const ids = TAB_DEFS.map((t) => t.id);
+      let i = ids.indexOf(activeTab);
+      if (e.key === "ArrowLeft") i = (i - 1 + ids.length) % ids.length;
+      else if (e.key === "ArrowRight") i = (i + 1) % ids.length;
+      else if (e.key === "Home") i = 0;
+      else i = ids.length - 1;
+      activateTab(ids[i]);
+      $(`ptab-${ids[i]}`)?.focus({preventScroll: true});
+    });
+
+    document.querySelectorAll(".panel-section").forEach((sec) => {
+      const head = sec.querySelector(".panel-section-header");
+      if (!head) return;
+      const persisted = localStorage.getItem("hyperdrive-collapse-" + sec.dataset.section);
+      if (persisted === "1" && !sec.classList.contains("essential")) applyCollapse(sec, true);
+      const flip = () => applyCollapse(sec, !sec.classList.contains("collapsed"));
+      head.addEventListener("click", flip);
+      head.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {e.preventDefault(); flip();}
