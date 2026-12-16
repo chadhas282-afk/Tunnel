@@ -8298,3 +8298,23 @@
 
     function pickRecMime() {
       if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported) return "";
+      for (const m of ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]) {
+        if (MediaRecorder.isTypeSupported(m)) return m;
+      }
+      return "";
+    }
+    function setRecStatus(text) {if (recStatusEl) recStatusEl.textContent = text;}
+    function updateRecButtons() {
+      const on = !!mediaRecorder;
+      if (recStartBtn) {recStartBtn.disabled = on; recStartBtn.classList.toggle("on", on);}
+      if (recStopBtn) recStopBtn.disabled = !on;
+      const dl = $("rec-download");
+      if (dl) dl.disabled = !lastClipBlob;
+      const gb = $("rec-gif");
+      if (gb) gb.disabled = !!gifCapture;
+    }
+    function startClipRecording() {
+      if (mediaRecorder) return false;
+      if (typeof MediaRecorder === "undefined" || !renderer.domElement.captureStream) {
+        showToast("Clip recording not supported here");
+        return false;
