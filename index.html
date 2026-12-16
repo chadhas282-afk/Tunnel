@@ -8438,3 +8438,23 @@
         const pk = prefix + k;
         if (dict.has(pk)) {
           prefix = pk;
+        } else {
+          emit(dict.get(prefix));
+          dict.set(pk, nextCode);
+          nextCode++;
+          if (nextCode === 4096) {
+            emit(clear);
+            reset();
+          } else if (nextCode === (1 << codeSize) && codeSize < 12) {
+            codeSize++;
+          }
+          prefix = k;
+        }
+      }
+      emit(dict.get(prefix));
+      emit(end);
+      if (bitCount > 0) out.push(bitBuf & 0xff);
+      return out;
+    }
+    function encodeGif(frames, w, h, delayCs) {
+      buildGifPalette();
