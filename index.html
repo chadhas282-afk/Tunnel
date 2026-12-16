@@ -7958,3 +7958,23 @@
         panner.refDistance = 1;
         panner.maxDistance = 100;
         panner.rolloffFactor = 1;
+        panner.positionX.setValueAtTime(camera.position.x, audioCtx.currentTime);
+        panner.positionY.setValueAtTime(camera.position.y, audioCtx.currentTime);
+        panner.positionZ.setValueAtTime(camera.position.z - 10, audioCtx.currentTime);
+        if (!humGain._connected) {
+          humGain.disconnect();
+          humGain.connect(panner);
+          panner.connect(humFilter);
+          humGain._connected = true;
+        }
+      }
+    }
+
+    function toggleMusic() {
+      if (!musicGain) initEnhancedAudio();
+      musicGain.gain.linearRampToValueAtTime(musicGain.gain.value > 0.01 ? 0 : 0.3, audioCtx.currentTime + 1);
+      showToast(musicGain.gain.value > 0.01 ? "Music off" : "Procedural music on");
+    }
+
+    async function toggleMic() {
+      if (micStream) {
