@@ -7918,3 +7918,23 @@
         console.log("Mic not available:", e);
       }
     }
+
+    function updateAudioAnalysis() {
+      if (!analyser) return;
+      analyser.getByteFrequencyData(audioData);
+      analyser.getByteTimeDomainData(audioDataTime);
+      detectBeat(audioData, audioData.length);
+
+      const barCount = bars.length;
+      const binCount = audioData.length;
+      for (let i = 0; i < barCount; i++) {
+        const bin = Math.floor(i * binCount / barCount);
+        const val = audioData[bin] / 255;
+        bars[i].style.height = (val * 100) + '%';
+      }
+
+      const react = params.reactivity;
+      if (material.uniforms.uAudio) {
+
+        const bass = audioData.slice(0, 5).reduce((a, b) => a + b, 0) / 5 / 255 * react;
+        const mid = audioData.slice(5, 30).reduce((a, b) => a + b, 0) / 25 / 255 * react;
