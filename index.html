@@ -8178,3 +8178,23 @@
       ];
       dcLeaderboard.innerHTML = lb.map((e, i) => `<div class="lb-entry"><span>${i + 1}. ${e.name}</span><b>${e.score.toLocaleString()}</b></div>`).join("");
       dailyChallenge.classList.add("active");
+    }
+
+    function updateDailyChallenge() {
+      const target = 50000 + (DAILY_SEED % 10) * 10000;
+      if (totalDist > target) {
+        const saved = JSON.parse(localStorage.getItem(`daily-${DAILY_SEED}`) || "{}");
+        if (!saved.completed) {
+          saved.completed = true;
+          saved.best = Math.max(saved.best || 0, totalDist);
+          localStorage.setItem(`daily-${DAILY_SEED}`, JSON.stringify(saved));
+          showToast("🎯 Daily Challenge Complete!");
+          updateThemeProgress();
+        }
+      }
+    }
+
+    const replayPanel = document.getElementById("replay-panel");
+    const replayRecord = document.getElementById("replay-record");
+    const replayPlay = document.getElementById("replay-play");
+    const replaySave = document.getElementById("replay-save");
