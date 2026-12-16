@@ -8158,3 +8158,23 @@
       navigator.clipboard.writeText(shareUrl);
       showToast("Share URL copied");
     };
+
+    const DAILY_SEED = Math.floor(Date.now() / 86400000);
+    const dailyChallenge = document.getElementById("daily-challenge");
+    const dcTarget = document.getElementById("dc-target");
+    const dcBest = document.getElementById("dc-best");
+    const dcRank = document.getElementById("dc-rank");
+    const dcLeaderboard = document.getElementById("dc-leaderboard");
+
+    function initDailyChallenge() {
+      const saved = JSON.parse(localStorage.getItem(`daily-${DAILY_SEED}`) || "{}");
+      dcTarget.textContent = `${(50000 + (DAILY_SEED % 10) * 10000).toLocaleString()} ly`;
+      dcBest.textContent = `${(saved.best || 0).toLocaleString()} ly`;
+      dcRank.textContent = saved.rank || "—";
+      const lb = saved.leaderboard || [
+        {name: "Pilot_Alpha", score: 75000},
+        {name: "VoidRunner", score: 62000},
+        {name: "StarChaser", score: 48000},
+      ];
+      dcLeaderboard.innerHTML = lb.map((e, i) => `<div class="lb-entry"><span>${i + 1}. ${e.name}</span><b>${e.score.toLocaleString()}</b></div>`).join("");
+      dailyChallenge.classList.add("active");
