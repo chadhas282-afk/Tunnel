@@ -8478,3 +8478,23 @@
         out.push(0x2C);
         push16(0);
         push16(0);
+        push16(w);
+        push16(h);
+        out.push(0x00);
+        out.push(8);
+        const data = lzwEncode(frames[fi], 8);
+        for (let i = 0; i < data.length; i += 255) {
+          const stop = Math.min(i + 255, data.length);
+          out.push(stop - i);
+          for (let j = i; j < stop; j++) out.push(data[j]);
+        }
+        out.push(0x00);
+      }
+      out.push(0x3B);
+      return new Uint8Array(out);
+    }
+    function encodeGifFromRgba(rgbaFrames, w, h, delayCs) {
+      const frames = rgbaFrames.map((f) => quantizeFrame(f, w, h));
+      return encodeGif(frames, w, h, delayCs || 10);
+    }
+    function startGifCapture(opts = {}) {
