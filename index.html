@@ -8358,3 +8358,23 @@
       mediaRecorder.stop();
       mediaRecorder = null;
       document.body.classList.remove("recording");
+      updateRecButtons();
+      return true;
+    }
+    if (recStartBtn) recStartBtn.onclick = () => startClipRecording();
+    if (recStopBtn) recStopBtn.onclick = () => stopClipRecording();
+    updateRecButtons();
+
+    let GIF_PALETTE = null;
+    let GIF_LUT = null;
+    function buildGifPalette() {
+      if (GIF_PALETTE) return;
+      const pal = new Uint8Array(768);
+      for (let i = 0; i < 216; i++) {
+        const rq = Math.floor(i / 36), gq = Math.floor((i % 36) / 6), bq = i % 6;
+        pal[i * 3] = rq * 51;
+        pal[i * 3 + 1] = gq * 51;
+        pal[i * 3 + 2] = bq * 51;
+      }
+      for (let i = 216; i < 256; i++) {
+        const g = Math.round(((i - 216) / 39) * 255);
