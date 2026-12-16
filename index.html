@@ -8258,3 +8258,23 @@
         warp: warpHeld,
         mouse: {...mouse},
         theme: themeIndex,
+        params: {...params},
+        camera: {x: camera.position.x, y: camera.position.y, z: camera.position.z, rotZ: camera.rotation.z},
+      });
+    }
+
+    function playReplayFrame(dt) {
+      if (!replayPlaying || replayIndex >= replayData.length) {
+        replayPlaying = false;
+        replayPlay.textContent = "▶ Play";
+        return;
+      }
+      const frame = replayData[replayIndex];
+      scrollProgress = frame.scroll;
+      warpHeld = frame.warp;
+      mouse.x = frame.mouse.x;
+      mouse.y = frame.mouse.y;
+      setTheme(frame.theme);
+      Object.assign(params, frame.params);
+      camera.position.set(frame.camera.x, frame.camera.y, frame.camera.z);
+      camera.rotation.z = frame.camera.rotZ;
