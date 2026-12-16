@@ -8218,3 +8218,23 @@
       else showToast("Recording stopped");
       setReplayStatus();
     };
+
+    replayPlay.onclick = () => {
+      if (replayData.length === 0) {showToast("No recording to play"); return;}
+      replayPlaying = !replayPlaying;
+      replayPlay.textContent = replayPlaying ? "⏸ Pause" : "▶ Play";
+      if (replayPlaying) {replayIndex = 0; showToast("Playing recording");}
+      setReplayStatus();
+    };
+
+    replaySave.onclick = () => {
+      if (replayData.length === 0) {showToast("No recording to save"); return;}
+      localStorage.setItem("hyperdrive-replay", JSON.stringify(replayData));
+      showToast("Replay saved");
+      setReplayStatus();
+    };
+
+    replayClear.onclick = () => {
+      replayData = [];
+      replayPlaying = false;
+      replayIndex = 0;
