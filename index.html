@@ -8278,3 +8278,23 @@
       Object.assign(params, frame.params);
       camera.position.set(frame.camera.x, frame.camera.y, frame.camera.z);
       camera.rotation.z = frame.camera.rotZ;
+      replayIndex++;
+    }
+
+    try {replayData = JSON.parse(localStorage.getItem("hyperdrive-replay") || "[]");} catch { }
+
+    updateThemeProgress();
+    initDailyChallenge();
+
+    const recStatusEl = $("rec-status");
+    const recStartBtn = $("rec-start");
+    const recStopBtn = $("rec-stop");
+    let mediaRecorder = null;
+    let mediaChunks = [];
+    let mediaMime = "";
+    let lastClipUrl = "";
+    let lastClipBlob = null;
+    let gifCapture = null;
+
+    function pickRecMime() {
+      if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported) return "";
