@@ -8138,3 +8138,23 @@
       const theme = THEMES[themeIndex];
       photoExif.textContent = `HYPERDRIVE | Theme: ${theme.name} | Speed: ${params.speed.toFixed(2)}c | Warp: ${params.warp.toFixed(2)} | Dist: ${totalDist.toFixed(0)}ly | Best: ${bestDist.toFixed(0)}ly | ${new Date().toISOString()}`;
     }
+
+    document.getElementById("photo-close").onclick = () => photoMode.classList.remove("active");
+    document.getElementById("photo-save").onclick = () => {
+      const url = photoCanvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `hyperdrive-photo-${Date.now()}.png`;
+      a.click();
+      showToast("Photo saved");
+    };
+    document.getElementById("photo-copy").onclick = async () => {
+      photoCanvas.toBlob(blob => navigator.clipboard.writeItem(new ClipboardItem({"image/png": blob})));
+      showToast("Copied to clipboard");
+    };
+    document.getElementById("photo-share").onclick = () => {
+      const url = photoCanvas.toDataURL("image/png");
+      const shareUrl = `${location.origin}${location.pathname}?photo=${btoa(url)}`;
+      navigator.clipboard.writeText(shareUrl);
+      showToast("Share URL copied");
+    };
