@@ -7897,3 +7897,24 @@
 
           osc.start(now);
           osc.stop(now + attack + decay + sustain + release + 0.1);
+
+          noteIndex++;
+          nextNoteTime += 1.5 + Math.random() * 2;
+        }
+        requestAnimationFrame(scheduleNotes);
+      }
+      scheduleNotes();
+    }
+
+    async function setupMicInput() {
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({audio: true, video: false});
+        micSource = audioCtx.createMediaStreamSource(micStream);
+        micAnalyser = audioCtx.createAnalyser();
+        micAnalyser.fftSize = FFT_SIZE;
+        micSource.connect(micAnalyser);
+        showToast("Microphone connected");
+      } catch (e) {
+        console.log("Mic not available:", e);
+      }
+    }
