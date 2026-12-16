@@ -8117,3 +8117,24 @@
     const photoMode = document.getElementById("photo-mode");
     const photoExif = document.getElementById("photo-exif");
     let photoContext = null;
+
+    document.getElementById("btn-snap").onclick = () => {
+      composer.render();
+      openPhotoMode();
+    };
+
+    function openPhotoMode() {
+      const w = Math.min(innerWidth * 0.9, 1200);
+      const h = w * (innerHeight / innerWidth);
+      photoCanvas.width = w;
+      photoCanvas.height = h;
+      photoContext = photoCanvas.getContext("2d");
+      photoContext.drawImage(renderer.domElement, 0, 0, w, h);
+      photoMode.classList.add("active");
+      updatePhotoEXIF();
+    }
+
+    function updatePhotoEXIF() {
+      const theme = THEMES[themeIndex];
+      photoExif.textContent = `HYPERDRIVE | Theme: ${theme.name} | Speed: ${params.speed.toFixed(2)}c | Warp: ${params.warp.toFixed(2)} | Dist: ${totalDist.toFixed(0)}ly | Best: ${bestDist.toFixed(0)}ly | ${new Date().toISOString()}`;
+    }
