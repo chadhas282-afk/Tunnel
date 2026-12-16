@@ -8078,3 +8078,23 @@
 
       params.warp = 1;
       fireBurst();
+      startBarrelRoll();
+    }
+
+    function damageBoss(amount) {
+      if (!bossActive) return;
+      bossHealth = Math.max(0, bossHealth - amount);
+      if (bossHealth <= 0) {
+        defeatBoss();
+      } else if (bossHealth < bossMaxHealth * 0.5 && bossPhase === 0) {
+        bossPhase = 1;
+        showToast("Boss Phase 2: Reality Fracturing");
+        fireBurst();
+        fireBurst();
+      }
+    }
+
+    function defeatBoss() {
+      bossActive = false;
+      bossBanner.classList.remove("show");
+      showToast("🏆 BOSS DEFEATED! +10000 Distance Bonus");
