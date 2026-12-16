@@ -7978,3 +7978,23 @@
 
     async function toggleMic() {
       if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+        micSource?.disconnect();
+        showToast("Microphone off");
+      } else {
+        await setupMicInput();
+      }
+    }
+
+    const originalToggleAudio = toggleAudio;
+    window.toggleAudio = function () {
+      originalToggleAudio();
+      if (audioOn) initEnhancedAudio();
+    };
+
+    const THEME_UNLOCKS = [
+      {id: 0, name: "Aurora", requirement: 0, locked: false},
+      {id: 1, name: "Ember", requirement: 5000, locked: true},
+      {id: 2, name: "Toxic", requirement: 15000, locked: true},
+      {id: 3, name: "Candy", requirement: 30000, locked: true},
