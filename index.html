@@ -8338,3 +8338,23 @@
         lastClipUrl = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = lastClipUrl;
+        a.download = `hyperdrive-${Date.now()}.webm`;
+        a.click();
+        setRecStatus(`Saved clip (${(blob.size / 1048576).toFixed(1)} MB)`);
+        showToast("Clip saved");
+        announce("Clip recording saved");
+        updateRecButtons();
+      };
+      mediaRecorder.start(1000);
+      document.body.classList.add("recording");
+      updateRecButtons();
+      setRecStatus("Recording…");
+      showToast("Recording clip");
+      announce("Clip recording started");
+      return true;
+    }
+    function stopClipRecording() {
+      if (!mediaRecorder) return false;
+      mediaRecorder.stop();
+      mediaRecorder = null;
+      document.body.classList.remove("recording");
