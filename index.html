@@ -8018,3 +8018,22 @@
       list.innerHTML = THEME_UNLOCKS.map(t => `
         <div class="theme-progress-row ${t.locked ? 'theme-progress-locked' : ''}">
           <span>${t.name}</span>
+          <div class="theme-progress-bar">
+            <div class="theme-progress-fill" style="width: ${t.locked ? Math.min(100, (bestDist / t.requirement) * 100) : 100}%;
+              background: linear-gradient(90deg, #${THEMES[t.id].a.toString(16).padStart(6, '0')}, #${THEMES[t.id].b.toString(16).padStart(6, '0')});"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    let mutationActive = false;
+    let mutationTimer = 0;
+    let mutationType = 0;
+    const MUTATIONS = [
+      {name: "HELIX SPHERE", effect: () => {params.pathMode = 1; params.twist = 1;}},
+      {name: "DENSITY WAVE", effect: () => {params.density = 0.3 + Math.sin(clock.elapsedTime * 2) * 0.3;}},
+      {name: "COLOR STORM", effect: () => {setTheme(Math.floor(clock.elapsedTime * 0.5) % THEMES.length);}},
+      {name: "GRAVITY FLUX", effect: () => {spawnAttractor(innerWidth / 2, innerHeight / 2, false);}},
+      {name: "TIME DILATION", effect: () => { }},
+    ];
+    const mutationIndicator = document.getElementById("mutation-indicator");
