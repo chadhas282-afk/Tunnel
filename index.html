@@ -7938,3 +7938,23 @@
 
         const bass = audioData.slice(0, 5).reduce((a, b) => a + b, 0) / 5 / 255 * react;
         const mid = audioData.slice(5, 30).reduce((a, b) => a + b, 0) / 25 / 255 * react;
+        const treble = audioData.slice(30).reduce((a, b) => a + b, 0) / (binCount - 30) / 255 * react;
+        material.uniforms.uAudio.value.set(bass, mid, treble, scrollProgress);
+      }
+
+      const bassAvg = audioData.slice(0, 10).reduce((a, b) => a + b, 0) / 10 / 255 * react;
+      bloomPass.strength = ($("bloom").value / 100) * 1.8 * (1 + warp * 0.5 + bassAvg * 0.8);
+
+      const trebleAvg = audioData.slice(40).reduce((a, b) => a + b, 0) / (binCount - 40) / 255 * react;
+      rgbShiftPass.uniforms.amount.value =
+        0.0012 + warp * 0.004 + trebleAvg * 0.008 + (params.rgbshift / 100) * 0.006;
+
+      material.uniforms.uSizeMul.value = params.psize * (1 + bassAvg * 0.5);
+
+      if (humGain && audioCtx.listener) {
+        const panner = humGain._panner || (humGain._panner = audioCtx.createPanner());
+        panner.panningModel = "HRTF";
+        panner.distanceModel = "exponential";
+        panner.refDistance = 1;
+        panner.maxDistance = 100;
+        panner.rolloffFactor = 1;
