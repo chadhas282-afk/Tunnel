@@ -8037,3 +8037,24 @@
       {name: "TIME DILATION", effect: () => { }},
     ];
     const mutationIndicator = document.getElementById("mutation-indicator");
+
+    function triggerMutation() {
+      if (mutationActive) return;
+      mutationActive = true;
+      mutationType = Math.floor(Math.random() * MUTATIONS.length);
+      mutationTimer = 10 + Math.random() * 10;
+      mutationIndicator.textContent = `MUTATION: ${MUTATIONS[mutationType].name}`;
+      mutationIndicator.classList.add("show");
+      showToast(`⚡ Mutation: ${MUTATIONS[mutationType].name}`);
+    }
+
+    function updateMutations(dt) {
+      if (!mutationActive) {
+        if (Math.random() < 0.001 * dt * 60 && bestDist > 20000) triggerMutation();
+        return;
+      }
+      mutationTimer -= dt;
+      MUTATIONS[mutationType].effect();
+      if (mutationTimer <= 0) {
+        mutationActive = false;
+        mutationIndicator.classList.remove("show");
