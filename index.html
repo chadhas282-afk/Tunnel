@@ -8238,3 +8238,23 @@
       replayData = [];
       replayPlaying = false;
       replayIndex = 0;
+      replayPlay.textContent = "▶ Play";
+      localStorage.removeItem("hyperdrive-replay");
+      showToast("Replay cleared");
+      setReplayStatus();
+    };
+
+    function setReplayStatus() {
+      const el = $("replay-status");
+      if (el) el.textContent = replayStatusText();
+    }
+    setReplayStatus();
+
+    function recordReplayFrame() {
+      if (!replayRecording) return;
+      replayData.push({
+        t: clock.elapsedTime,
+        scroll: scrollProgress,
+        warp: warpHeld,
+        mouse: {...mouse},
+        theme: themeIndex,
