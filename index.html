@@ -8098,3 +8098,22 @@
       bossActive = false;
       bossBanner.classList.remove("show");
       showToast("🏆 BOSS DEFEATED! +10000 Distance Bonus");
+      totalDist += 10000;
+      bestDist = Math.max(bestDist, totalDist);
+      localStorage.setItem(BEST_KEY, bestDist.toFixed(1));
+      checkThemeUnlocks();
+    }
+
+    const originalCheckZone = checkZone;
+    checkZone = function (p) {
+      originalCheckZone(p);
+      const newZone = ZONES.findIndex(z => p >= z.from);
+      if (newZone !== activeZone && newZone > 0 && newZone % 2 === 0 && bestDist > 10000 * newZone) {
+        spawnBoss(newZone);
+      }
+    };
+
+    const photoCanvas = document.getElementById("photo-canvas");
+    const photoMode = document.getElementById("photo-mode");
+    const photoExif = document.getElementById("photo-exif");
+    let photoContext = null;
