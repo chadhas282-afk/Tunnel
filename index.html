@@ -8198,3 +8198,23 @@
     const replayRecord = document.getElementById("replay-record");
     const replayPlay = document.getElementById("replay-play");
     const replaySave = document.getElementById("replay-save");
+    const replayClear = document.getElementById("replay-clear");
+    let replayRecording = false;
+    let replayData = [];
+    let replayPlaying = false;
+    let replayIndex = 0;
+
+    function replayStatusText() {
+      return replayRecording ? "Recording"
+        : replayPlaying ? "Playing"
+          : replayData.length ? `${replayData.length} frames` : "Idle";
+    }
+
+    replayRecord.onclick = () => {
+      replayRecording = !replayRecording;
+      replayRecord.textContent = replayRecording ? "■ Stop" : "● Record";
+      replayRecord.classList.toggle("recording", replayRecording);
+      if (replayRecording) {replayData = []; showToast("Recording started");}
+      else showToast("Recording stopped");
+      setReplayStatus();
+    };
