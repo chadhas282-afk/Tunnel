@@ -8058,3 +8058,23 @@
       if (mutationTimer <= 0) {
         mutationActive = false;
         mutationIndicator.classList.remove("show");
+        showToast("Mutation ended");
+      }
+    }
+
+    let bossActive = false;
+    let bossHealth = 0;
+    let bossMaxHealth = 0;
+    let bossPhase = 0;
+    const bossBanner = document.getElementById("boss-banner");
+
+    function spawnBoss(zoneIndex) {
+      bossActive = true;
+      bossPhase = 0;
+      bossMaxHealth = bossHealth = 1000 + zoneIndex * 500;
+      bossBanner.textContent = `⚠ BOSS: SINGULARITY PRIME ⚠`;
+      bossBanner.classList.add("show");
+      showToast("💀 BOSS ENCOUNTER: SINGULARITY PRIME");
+
+      params.warp = 1;
+      fireBurst();
