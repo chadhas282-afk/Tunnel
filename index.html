@@ -7998,3 +7998,23 @@
       {id: 1, name: "Ember", requirement: 5000, locked: true},
       {id: 2, name: "Toxic", requirement: 15000, locked: true},
       {id: 3, name: "Candy", requirement: 30000, locked: true},
+      {id: 4, name: "Solar", requirement: 50000, locked: true},
+      {id: 5, name: "Ghost", requirement: 75000, locked: true},
+    ];
+
+    function checkThemeUnlocks() {
+      THEME_UNLOCKS.forEach(t => {
+        if (t.locked && bestDist >= t.requirement) {
+          t.locked = false;
+          showToast(`🔓 Theme unlocked: ${t.name}!`);
+          updateThemeProgress();
+        }
+      });
+    }
+
+    function updateThemeProgress() {
+      const list = document.getElementById("theme-progress-list");
+      if (!list) return;
+      list.innerHTML = THEME_UNLOCKS.map(t => `
+        <div class="theme-progress-row ${t.locked ? 'theme-progress-locked' : ''}">
+          <span>${t.name}</span>
