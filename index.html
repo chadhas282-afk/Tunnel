@@ -8458,3 +8458,23 @@
     }
     function encodeGif(frames, w, h, delayCs) {
       buildGifPalette();
+      const out = [];
+      const push16 = (v) => {out.push(v & 0xff, (v >> 8) & 0xff);};
+      const str = (s) => {for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i));};
+      str("GIF89a");
+      push16(w);
+      push16(h);
+      out.push(0xF7, 0, 0);
+      for (let i = 0; i < 768; i++) out.push(GIF_PALETTE[i]);
+      out.push(0x21, 0xFF, 0x0B);
+      str("NETSCAPE2.0");
+      out.push(0x03, 0x01);
+      push16(0);
+      out.push(0x00);
+      for (let fi = 0; fi < frames.length; fi++) {
+        out.push(0x21, 0xF9, 0x04, 0x04);
+        push16(delayCs);
+        out.push(0x00, 0x00);
+        out.push(0x2C);
+        push16(0);
+        push16(0);
