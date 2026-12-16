@@ -8318,3 +8318,23 @@
       if (typeof MediaRecorder === "undefined" || !renderer.domElement.captureStream) {
         showToast("Clip recording not supported here");
         return false;
+      }
+      try {
+        const stream = renderer.domElement.captureStream(60);
+        mediaMime = pickRecMime();
+        mediaRecorder = new MediaRecorder(stream,
+          mediaMime ? {mimeType: mediaMime, videoBitsPerSecond: 12000000} : undefined);
+      } catch (e) {
+        mediaRecorder = null;
+        showToast("Could not start recording");
+        return false;
+      }
+      mediaChunks = [];
+      mediaRecorder.ondataavailable = (ev) => {if (ev.data && ev.data.size) mediaChunks.push(ev.data);};
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(mediaChunks, {type: mediaMime || "video/webm"});
+        lastClipBlob = blob;
+        if (lastClipUrl) URL.revokeObjectURL(lastClipUrl);
+        lastClipUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = lastClipUrl;
