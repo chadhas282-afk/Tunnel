@@ -8418,3 +8418,23 @@
         bitBuf |= code << bitCount;
         bitCount += codeSize;
         while (bitCount >= 8) {
+          out.push(bitBuf & 0xff);
+          bitBuf >>>= 8;
+          bitCount -= 8;
+        }
+      }
+      function reset() {
+        dict = new Map();
+        for (let i = 0; i < clear; i++) dict.set(String.fromCharCode(i), i);
+        nextCode = end + 1;
+        codeSize = minCodeSize + 1;
+      }
+      reset();
+      emit(clear);
+      if (!indices.length) {emit(end); if (bitCount > 0) out.push(bitBuf & 0xff); return out;}
+      let prefix = String.fromCharCode(indices[0]);
+      for (let i = 1; i < indices.length; i++) {
+        const k = String.fromCharCode(indices[i]);
+        const pk = prefix + k;
+        if (dict.has(pk)) {
+          prefix = pk;
