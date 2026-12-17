@@ -8558,3 +8558,23 @@
       a.href = url;
       a.download = `hyperdrive-${Date.now()}.webm`;
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast("Clip downloaded");
+      return true;
+    }
+    const recDownloadBtn = $("rec-download");
+    if (recDownloadBtn) recDownloadBtn.onclick = () => downloadLastClip();
+    const recGifBtn = $("rec-gif");
+    if (recGifBtn) recGifBtn.onclick = () => startGifCapture();
+
+    const SURPRISE_RANGES = {
+      speed: [20, 85], density: [35, 95], twist: [0, 100], psize: [60, 200],
+      spread: [70, 160], swirl: [0, 100], flicker: [0, 55], bloom: [25, 95],
+      trails: [0, 75], fov: [55, 100], steer: [60, 170], rollspeed: [60, 200],
+      rgbshift: [0, 60], grain: [0, 60], "vig-amt": [20, 90],
+      "cam-sway": [0, 55], "cam-shake": [0, 35], "cam-tilt": [70, 140], "fov-kick": [60, 170],
+      "grade-sat": [40, 180], "grade-con": [70, 160], "grade-bri": [80, 130],
+      "grade-hue": [0, 359], "grade-pixel": [0, 40], "grade-scan": [0, 55], "grade-glitch": [0, 30],
+      "bloom-rad": [25, 90], "bloom-thresh": [4, 40], "rgb-angle": [0, 359],
+      "star-bright": [40, 160], "star-size": [50, 180], "emitter-rate": [60, 160],
+    };
