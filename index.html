@@ -8498,3 +8498,23 @@
       return encodeGif(frames, w, h, delayCs || 10);
     }
     function startGifCapture(opts = {}) {
+      if (gifCapture || mediaRecorder) {showToast("Recorder busy"); return false;}
+      const src = renderer.domElement;
+      const W = Math.max(120, Math.min(480, Math.round(opts.width || 320)));
+      const ar = (src.height || 9) / (src.width || 16);
+      const H = Math.max(2, Math.round(W * ar));
+      const fps = Math.max(4, Math.min(24, opts.fps || 12));
+      const seconds = Math.max(1, Math.min(10, opts.seconds || 4));
+      const ctx = document.createElement("canvas").getContext("2d", {willReadFrequently: true});
+      ctx.canvas.width = W;
+      ctx.canvas.height = H;
+      gifCapture = {ctx, W, H, fps, delayCs: Math.round(100 / fps), total: Math.round(fps * seconds), frames: []};
+      setRecStatus(`GIF 0/${gifCapture.total}`);
+      showToast("Capturing GIF…");
+      updateRecButtons();
+      return true;
+    }
+    function finalizeGif() {
+      const g = gifCapture;
+      gifCapture = null;
+      updateRecButtons();
