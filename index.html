@@ -8898,3 +8898,23 @@
     };
 
     window.__hd = window.__hd || {};
+    window.__hd.canvas = renderer.domElement;
+    window.__hd.camera = camera;
+    window.__hd.recorder = {
+      get recording() {return !!mediaRecorder;},
+      get supported() {return typeof MediaRecorder !== "undefined" && !!renderer.domElement.captureStream;},
+      start: startClipRecording,
+      stop: stopClipRecording,
+      download: downloadLastClip,
+      get hasClip() {return !!lastClipBlob;},
+    };
+    window.__hd.gif = {
+      get capturing() {return !!gifCapture;},
+      get frames() {return gifCapture ? gifCapture.frames.length : 0;},
+      start: startGifCapture,
+      encode: encodeGifFromRgba,
+      paletteSize: () => {buildGifPalette(); return GIF_PALETTE.length / 3;},
+    };
+    window.__hd.export = {
+      get hasClip() {return !!lastClipBlob;},
+      downloadClip: downloadLastClip,
