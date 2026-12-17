@@ -8878,3 +8878,23 @@
       if (e > avg * 1.35 && e > 0.25 && performance.now() - lastBeatAt > 220) onBeat(e);
     }
     if (beatToggle) {
+      beatToggle.addEventListener("click", () => setBeatSync(!beatSyncEnabled));
+      setBeatSync(localStorage.getItem("hyperdrive-beat-sync") === "1");
+    }
+
+    const shareBtn = $("btn-share");
+    if (shareBtn) shareBtn.onclick = async () => {
+      let url = location.href;
+      try {url = buildStateURL({controls: readControls()});} catch (e) { }
+      const data = {title: "Hyperdrive", text: "Ride this particle tunnel", url};
+      try {
+        if (navigator.share) {await navigator.share(data); showToast("Shared"); return;}
+        await navigator.clipboard.writeText(url);
+        showToast("Share link copied");
+        announce("Share link copied to clipboard");
+      } catch (e) {
+        showToast("Share cancelled");
+      }
+    };
+
+    window.__hd = window.__hd || {};
