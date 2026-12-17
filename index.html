@@ -8918,3 +8918,23 @@
     window.__hd.export = {
       get hasClip() {return !!lastClipBlob;},
       downloadClip: downloadLastClip,
+      gif: startGifCapture,
+    };
+    window.__hd.surprise = surpriseMe;
+    window.__hd.params = params;
+    window.__hd.hyper = {
+      get charge() {return hyperCharge;},
+      get jump() {return hyperJump;},
+      get threshold() {return params.hyperThreshold;},
+      get ready() {return introDone;},
+      get combo() {return hyperCombo;},
+      get overcharge() {return hyperCharge > 1;},
+      get sense() {return params.hyperSense;},
+      set sense(v) {params.hyperSense = Math.max(0, Math.min(2, +v || 0));},
+      get color() {return params.hyperColor;},
+      set color(v) {applyHyperColor(v);},
+      get options() {
+        return {
+          threshold: params.hyperThreshold,
+          power: params.hyperPower,
+          cooldown: params.hyperCooldown,
