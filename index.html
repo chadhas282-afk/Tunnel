@@ -8538,3 +8538,23 @@
     function gifCaptureFrame() {
       if (!gifCapture) return;
       const g = gifCapture;
+      try {
+        g.ctx.drawImage(renderer.domElement, 0, 0, g.W, g.H);
+        const img = g.ctx.getImageData(0, 0, g.W, g.H);
+        g.frames.push(quantizeFrame(img.data, g.W, g.H));
+      } catch (e) {
+        gifCapture = null;
+        setRecStatus("GIF capture failed");
+        updateRecButtons();
+        return;
+      }
+      setRecStatus(`GIF ${g.frames.length}/${g.total}`);
+      if (g.frames.length >= g.total) finalizeGif();
+    }
+    function downloadLastClip() {
+      if (!lastClipBlob) {showToast("No clip recorded yet"); return false;}
+      const url = URL.createObjectURL(lastClipBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `hyperdrive-${Date.now()}.webm`;
+      a.click();
