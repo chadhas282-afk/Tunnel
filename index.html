@@ -8518,3 +8518,23 @@
       const g = gifCapture;
       gifCapture = null;
       updateRecButtons();
+      try {
+        const bytes = encodeGif(g.frames, g.W, g.H, g.delayCs);
+        const blob = new Blob([bytes], {type: "image/gif"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `hyperdrive-${Date.now()}.gif`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        setRecStatus(`Saved GIF (${(blob.size / 1024).toFixed(0)} KB)`);
+        showToast("GIF saved");
+        announce("GIF saved");
+      } catch (e) {
+        setRecStatus("GIF encode failed");
+        showToast("GIF encode failed");
+      }
+    }
+    function gifCaptureFrame() {
+      if (!gifCapture) return;
+      const g = gifCapture;
