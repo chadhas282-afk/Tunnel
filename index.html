@@ -8998,3 +8998,23 @@
       get duration() {return timeline.duration;},
       set duration(v) {
         timeline.duration = Math.max(2, Math.min(120, +v || 10));
+        const el = $("tl-duration");
+        if (el) el.value = String(timeline.duration);
+      },
+      get loop() {return timeline.loop;},
+      set loop(v) {
+        timeline.loop = !!v;
+        const el = $("tl-loop");
+        if (el) {el.classList.toggle("active", timeline.loop); el.setAttribute("aria-checked", timeline.loop ? "true" : "false");}
+      },
+      play: () => setTimelinePlaying(true),
+      pause: () => setTimelinePlaying(false),
+      clear: () => {timeline.keys.length = 0; timeline.t = 0; setTimelinePlaying(false); updateTimelineUI();},
+      capture: () => {tlAddKey(tlCapture(), timeline.t); return timeline.keys.length;},
+      add: (values, t) => {tlAddKey(values || tlRandomValues(), t); return timeline.keys.length;},
+      get director() {return directorOn;},
+      set director(v) {setDirector(!!v);},
+      get interval() {return directorInterval();},
+      set interval(v) {
+        const el = $("director-interval");
+        if (el) el.value = String(Math.max(2, Math.min(20, +v || 6)));
