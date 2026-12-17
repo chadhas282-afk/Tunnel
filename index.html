@@ -8798,3 +8798,23 @@
       attractThemeTimer = 0;
       showToast("Attract mode");
       announce("Attract mode started");
+      return true;
+    }
+    function endAttract() {
+      if (!attractActive) return false;
+      attractActive = false;
+      attractIdle = 0;
+      if (!attractPrevAuto) {
+        params.autopilot = false;
+        if (btnAuto) btnAuto.classList.remove("on");
+      }
+      announce("Attract mode ended");
+      return true;
+    }
+    function wakeAttract() {attractIdle = 0; endAttract();}
+    function updateAttract(dt) {
+      if (!attractEnabled) return;
+      if (attractActive) {
+        attractThemeTimer += dt;
+        if (attractThemeTimer > 10) {attractThemeTimer = 0; setTheme((themeIndex + 1) % THEMES.length);}
+        return;
