@@ -8638,3 +8638,23 @@
       let a = ks[0], b = ks[0], f = 0, found = false;
       for (let i = 0; i < ks.length; i++) {
         const ka = ks[i];
+        const kb = ks[(i + 1) % ks.length];
+        const bt = i === ks.length - 1 ? dur + ks[0].t : kb.t;
+        if (x >= ka.t && x <= bt) {a = ka; b = kb; f = (x - ka.t) / Math.max(bt - ka.t, 0.0001); found = true; break;}
+      }
+      if (!found) return ks[0].values;
+      const out = {};
+      Object.keys(a.values).forEach((id) => {
+        const av = a.values[id];
+        const bv = b.values[id] !== undefined ? b.values[id] : av;
+        out[id] = av + (bv - av) * f;
+      });
+      return out;
+    }
+    function tlApply(values) {
+      timelineApplying = true;
+      TL_CONTROLS.forEach((id) => {
+        const el = $(id);
+        if (!el || values[id] === undefined) return;
+        const v = String(Math.round(values[id] * 100) / 100);
+        if (el.value !== v) {
