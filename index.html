@@ -9018,3 +9018,23 @@
       set interval(v) {
         const el = $("director-interval");
         if (el) el.value = String(Math.max(2, Math.min(20, +v || 6)));
+      },
+    };
+    window.__hd.attract = {
+      get enabled() {return attractEnabled;},
+      get active() {return attractActive;},
+      get idle() {return attractIdle;},
+      set enabled(v) {setAttractEnabled(v);},
+      wake: wakeAttract,
+      trigger: () => {attractIdle = 41; startAttract(); return attractActive;},
+    };
+    window.__hd.beat = {
+      get enabled() {return beatSyncEnabled;},
+      get count() {return beatCount;},
+      get bpm() {return beatBpm;},
+      toggle: () => setBeatSync(!beatSyncEnabled),
+      trigger: (e) => onBeat(typeof e === "number" ? e : 0.7),
+    };
+    window.__hd.gallery = {
+      get list() {return loadGallery();},
+      get count() {return loadGallery().length;},
