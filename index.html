@@ -8578,3 +8578,23 @@
       "bloom-rad": [25, 90], "bloom-thresh": [4, 40], "rgb-angle": [0, 359],
       "star-bright": [40, 160], "star-size": [50, 180], "emitter-rate": [60, 160],
     };
+    function surpriseMe() {
+      if (typeof pushHistory === "function") pushHistory("Surprise me");
+      Object.entries(SURPRISE_RANGES).forEach(([id, range]) => {
+        const el = $(id);
+        if (!el) return;
+        el.value = String(Math.round(range[0] + Math.random() * (range[1] - range[0])));
+        el.dispatchEvent(new Event("input", {bubbles: true}));
+      });
+      setTheme(Math.floor(Math.random() * THEMES.length));
+      syncAllValues();
+      showToast("Surprise scene rolled");
+      announce("Random scene applied");
+      return true;
+    }
+    const surpriseBtn = $("btn-surprise");
+    if (surpriseBtn) surpriseBtn.onclick = () => surpriseMe();
+
+    const TL_CONTROLS = PRESET_CONTROLS.slice();
+    let timelineApplying = false;
+    const timeline = {playing: false, loop: true, duration: 10, t: 0, keys: []};
