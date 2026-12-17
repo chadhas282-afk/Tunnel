@@ -8978,3 +8978,23 @@
     window.__hd.volumetric = {
       get on() {return params.volOn;},
       set on(v) {
+        params.volOn = !!v;
+        const t = document.getElementById("toggle-volumetric");
+        if (t) {t.classList.toggle("active", params.volOn); t.setAttribute("aria-checked", params.volOn ? "true" : "false");}
+      },
+      get amount() {return params.volAmount;},
+      set amount(v) {params.volAmount = Math.max(0, Math.min(2, +v || 0));},
+      get density() {return params.volDensity;},
+      set density(v) {params.volDensity = Math.max(0, Math.min(2, +v || 0));},
+      get speed() {return params.volSpeed;},
+      set speed(v) {params.volSpeed = Math.max(0, Math.min(2, +v || 0));},
+      get color() {return params.volColor;},
+      set color(v) {applyVolColor(v);},
+    };
+    window.__hd.timeline = {
+      get keys() {return timeline.keys.length;},
+      get playing() {return timeline.playing;},
+      get time() {return timeline.t;},
+      get duration() {return timeline.duration;},
+      set duration(v) {
+        timeline.duration = Math.max(2, Math.min(120, +v || 10));
