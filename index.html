@@ -8698,3 +8698,23 @@
       if (timeline.playing && timeline.keys.length) {
         timeline.t += dt;
         const dur = Math.max(timeline.duration, 0.001);
+        if (timeline.t >= dur) {
+          if (timeline.loop) timeline.t = timeline.t % dur;
+          else {timeline.t = dur; setTimelinePlaying(false);}
+        }
+        const values = tlSample(timeline.t);
+        if (values) tlApply(values);
+        updateTimelineUI();
+      }
+      if (directorOn) {
+        directorTimer += dt;
+        if (directorTimer >= directorInterval()) {
+          directorTimer = 0;
+          const dur = timeline.duration;
+          timeline.keys = [];
+          const n = 4;
+          for (let i = 0; i < n; i++) {
+            timeline.keys.push({t: (i / (n - 1)) * dur, values: tlRandomValues()});
+          }
+          timeline.t = 0;
+          setTimelinePlaying(true);
