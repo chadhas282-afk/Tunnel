@@ -8598,3 +8598,23 @@
     const TL_CONTROLS = PRESET_CONTROLS.slice();
     let timelineApplying = false;
     const timeline = {playing: false, loop: true, duration: 10, t: 0, keys: []};
+
+    function tlNum(id) {
+      const el = $(id);
+      if (!el) return 0;
+      const v = parseFloat(el.value);
+      return isNaN(v) ? 0 : v;
+    }
+    function tlCapture() {
+      const values = {};
+      TL_CONTROLS.forEach((id) => {if ($(id)) values[id] = tlNum(id);});
+      return values;
+    }
+    function tlRandomValues() {
+      const values = {};
+      TL_CONTROLS.forEach((id) => {
+        const el = $(id);
+        if (!el) return;
+        const r = SURPRISE_RANGES[id];
+        const min = r ? r[0] : parseFloat(el.min || "0");
+        const max = r ? r[1] : parseFloat(el.max || "100");
