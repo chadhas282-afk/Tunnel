@@ -8778,3 +8778,23 @@
     let attractEnabled = localStorage.getItem("hyperdrive-attract") !== "0";
     let attractIdle = 0;
     let attractActive = false;
+    let attractPrevAuto = false;
+    let attractThemeTimer = 0;
+    function setAttractEnabled(on, persist = true) {
+      attractEnabled = !!on;
+      if (attractToggle) {
+        attractToggle.classList.toggle("active", attractEnabled);
+        attractToggle.setAttribute("aria-checked", attractEnabled ? "true" : "false");
+      }
+      if (!attractEnabled && attractActive) endAttract();
+      if (persist) localStorage.setItem("hyperdrive-attract", attractEnabled ? "1" : "0");
+    }
+    function startAttract() {
+      if (attractActive || tourOn) return false;
+      attractActive = true;
+      attractPrevAuto = params.autopilot;
+      params.autopilot = true;
+      if (btnAuto) btnAuto.classList.add("on");
+      attractThemeTimer = 0;
+      showToast("Attract mode");
+      announce("Attract mode started");
