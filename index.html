@@ -8678,3 +8678,23 @@
       if (b) b.textContent = timeline.playing ? "❚❚ Pause" : "▶ Play";
     }
     let directorOn = false;
+    let directorTimer = 0;
+    function directorInterval() {
+      const el = $("director-interval");
+      return el ? Math.max(1, parseFloat(el.value) || 6) : 6;
+    }
+    function setDirector(on) {
+      directorOn = !!on;
+      const t = $("toggle-director");
+      if (t) {t.classList.toggle("active", directorOn); t.setAttribute("aria-checked", directorOn ? "true" : "false");}
+      if (directorOn) {
+        directorTimer = Infinity;
+        announce("Auto director on");
+      } else {
+        announce("Auto director off");
+      }
+    }
+    function updateTimeline(dt) {
+      if (timeline.playing && timeline.keys.length) {
+        timeline.t += dt;
+        const dur = Math.max(timeline.duration, 0.001);
