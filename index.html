@@ -9038,3 +9038,23 @@
     window.__hd.gallery = {
       get list() {return loadGallery();},
       get count() {return loadGallery().length;},
+      get seed() {return COMMUNITY_SEED.map((p) => p.name);},
+      render: renderGallery,
+      add: publishGalleryPreset,
+      remove: removeGalleryPreset,
+      load: loadGalleryPreset,
+      like: toggleGalleryLike,
+      exportPack: exportGalleryPack,
+      importPack: importGalleryPack,
+      reset() {
+        try {localStorage.removeItem(GALLERY_KEY);} catch { }
+        renderGallery();
+      },
+    };
+    window.__hd.tour = {
+      get on() {return tourOn;},
+      get phase() {return tourPhase;},
+      get time() {return tourTimer;},
+      get started() {return tourLegStarted;},
+      get total() {return 10;},
+      toggle: toggleTour,
