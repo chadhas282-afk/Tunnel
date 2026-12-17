@@ -8958,3 +8958,23 @@
           kinetic: params.scrollTextOn,
           burst: params.zoneBurstOn,
           reveal: params.textRevealOn,
+          size: params.scrollTextSize,
+          zone: activeZone,
+        };
+      },
+      show: (w, s) => showScrollText(w || "HYPERSPACE", s || ""),
+      burst: () => triggerZoneBurst(activeZone < 0 ? 0 : activeZone),
+    };
+    window.__hd.touch = {
+      get enabled() {return params.touchControls;},
+      set enabled(v) {
+        params.touchControls = !!v;
+        const t = document.getElementById("toggle-touch");
+        if (t) {t.classList.toggle("active", params.touchControls); t.setAttribute("aria-checked", params.touchControls ? "true" : "false");}
+      },
+      get sens() {return params.touchSens;},
+      set sens(v) {params.touchSens = Math.max(0.2, Math.min(2, +v || 1));},
+    };
+    window.__hd.volumetric = {
+      get on() {return params.volOn;},
+      set on(v) {
