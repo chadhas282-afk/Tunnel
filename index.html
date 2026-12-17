@@ -8838,3 +8838,23 @@
     let lastBeatAt = 0;
     let beatPulse = 0;
     let beatBpm = 0;
+    let beatIntervalAvg = 0;
+    function setBeatSync(on) {
+      beatSyncEnabled = !!on;
+      if (beatToggle) {
+        beatToggle.classList.toggle("active", beatSyncEnabled);
+        beatToggle.setAttribute("aria-checked", beatSyncEnabled ? "true" : "false");
+      }
+      if (beatReadout) beatReadout.textContent = beatSyncEnabled ? "Listening…" : "Beat sync off";
+      localStorage.setItem("hyperdrive-beat-sync", beatSyncEnabled ? "1" : "0");
+      announce(beatSyncEnabled ? "Beat sync on" : "Beat sync off");
+    }
+    function onBeat(energy) {
+      beatCount++;
+      beatPulse = 1;
+      const now = performance.now();
+      if (lastBeatAt) {
+        const iv = now - lastBeatAt;
+        if (iv > 200 && iv < 1500) {
+          beatIntervalAvg = beatIntervalAvg ? beatIntervalAvg * 0.7 + iv * 0.3 : iv;
+          beatBpm = Math.round(60000 / beatIntervalAvg);
