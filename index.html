@@ -8618,3 +8618,23 @@
         const r = SURPRISE_RANGES[id];
         const min = r ? r[0] : parseFloat(el.min || "0");
         const max = r ? r[1] : parseFloat(el.max || "100");
+        values[id] = Math.round(min + Math.random() * (max - min));
+      });
+      return values;
+    }
+    function tlSort() {timeline.keys.sort((a, b) => a.t - b.t);}
+    function tlAddKey(values, t) {
+      timeline.keys.push({t: Math.max(0, t == null ? timeline.t : t), values: values || tlCapture()});
+      tlSort();
+      if (timeline.keys.length > 48) timeline.keys.shift();
+      updateTimelineUI();
+    }
+    function tlSample(t) {
+      const ks = timeline.keys;
+      if (!ks.length) return null;
+      if (ks.length === 1) return ks[0].values;
+      const dur = Math.max(timeline.duration, ks[ks.length - 1].t, 0.001);
+      const x = timeline.loop ? ((t % dur) + dur) % dur : Math.min(t, dur);
+      let a = ks[0], b = ks[0], f = 0, found = false;
+      for (let i = 0; i < ks.length; i++) {
+        const ka = ks[i];
