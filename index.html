@@ -9058,3 +9058,23 @@
       get started() {return tourLegStarted;},
       get total() {return 10;},
       toggle: toggleTour,
+      start: () => {if (!tourOn) toggleTour();},
+      stop: () => {if (tourOn) toggleTour();},
+      step: (dt) => updateTour(typeof dt === "number" ? dt : 1 / 60),
+    };
+
+    const shaderEditor = document.getElementById("shader-editor");
+    const shaderCode = document.getElementById("shader-code");
+    const shaderTabs = document.querySelectorAll("#shader-editor .tab");
+    let currentShader = "particle";
+    const originalShaders = {
+      particle: {vert: material.vertexShader, frag: material.fragmentShader},
+      star: {vert: starMat.vertexShader, frag: starMat.fragmentShader},
+      burst: {vert: burstMat.vertexShader, frag: burstMat.fragmentShader},
+      streak: {vert: "", frag: ""},
+      post: {vert: "", frag: ""},
+    };
+
+    shaderTabs.forEach(tab => {
+      tab.onclick = () => {
+        shaderTabs.forEach(t => t.classList.remove("active"));
