@@ -8738,3 +8738,23 @@
       announce("Timeline cleared");
     };
     const tlLoopBtn = $("tl-loop");
+    if (tlLoopBtn) {
+      const applyLoop = (on) => {
+        timeline.loop = !!on;
+        tlLoopBtn.classList.toggle("active", timeline.loop);
+        tlLoopBtn.setAttribute("aria-checked", timeline.loop ? "true" : "false");
+      };
+      applyLoop(timeline.loop);
+      const flipLoop = () => applyLoop(!timeline.loop);
+      tlLoopBtn.addEventListener("click", flipLoop);
+      tlLoopBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {e.preventDefault(); flipLoop();}
+      });
+    }
+    const tlDuration = $("tl-duration");
+    if (tlDuration) tlDuration.addEventListener("input", (e) => {
+      timeline.duration = Math.max(2, parseFloat(e.target.value) || 10);
+      updateTimelineUI();
+    });
+    const tlScrub = $("tl-scrub");
+    if (tlScrub) tlScrub.addEventListener("input", (e) => {
