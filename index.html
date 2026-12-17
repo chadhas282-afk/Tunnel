@@ -8858,3 +8858,23 @@
         if (iv > 200 && iv < 1500) {
           beatIntervalAvg = beatIntervalAvg ? beatIntervalAvg * 0.7 + iv * 0.3 : iv;
           beatBpm = Math.round(60000 / beatIntervalAvg);
+        }
+      }
+      lastBeatAt = now;
+      if (beatReadout) beatReadout.textContent = `${beatBpm || "--"} BPM · ${beatCount} beats`;
+      if (energy > 0.55 && Math.random() < 0.25) fireBurst();
+      window.dispatchEvent(new CustomEvent("hd:beat", {detail: {energy, count: beatCount, bpm: beatBpm}}));
+      return true;
+    }
+    function detectBeat(data, binCount) {
+      if (!beatSyncEnabled) return;
+      const n = Math.min(8, binCount);
+      let e = 0;
+      for (let i = 0; i < n; i++) e += data[i];
+      e = e / n / 255;
+      beatHistory.push(e);
+      if (beatHistory.length > 43) beatHistory.shift();
+      const avg = beatHistory.reduce((a, b) => a + b, 0) / beatHistory.length;
+      if (e > avg * 1.35 && e > 0.25 && performance.now() - lastBeatAt > 220) onBeat(e);
+    }
+    if (beatToggle) {
