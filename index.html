@@ -8818,3 +8818,23 @@
         attractThemeTimer += dt;
         if (attractThemeTimer > 10) {attractThemeTimer = 0; setTheme((themeIndex + 1) % THEMES.length);}
         return;
+      }
+      attractIdle += dt;
+      if (attractIdle > 40) startAttract();
+    }
+    if (attractToggle) {
+      attractToggle.classList.toggle("active", attractEnabled);
+      attractToggle.setAttribute("aria-checked", attractEnabled ? "true" : "false");
+      attractToggle.addEventListener("click", () => setAttractEnabled(!attractEnabled));
+    }
+    ["pointerdown", "pointermove", "wheel", "keydown", "touchstart"].forEach((ev) =>
+      addEventListener(ev, () => {attractIdle = 0; if (attractActive) endAttract();}, {passive: true}));
+
+    const beatToggle = $("toggle-beat");
+    const beatReadout = $("beat-readout");
+    let beatSyncEnabled = false;
+    let beatCount = 0;
+    let beatHistory = [];
+    let lastBeatAt = 0;
+    let beatPulse = 0;
+    let beatBpm = 0;
