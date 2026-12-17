@@ -8718,3 +8718,23 @@
           }
           timeline.t = 0;
           setTimelinePlaying(true);
+          if (typeof triggerZoneBurst === "function") triggerZoneBurst(activeZone < 0 ? 0 : activeZone);
+        }
+      }
+    }
+    const tlCaptureBtn = $("tl-capture");
+    if (tlCaptureBtn) tlCaptureBtn.onclick = () => {tlAddKey(tlCapture(), timeline.t); showToast("Keyframe captured"); announce("Keyframe captured");};
+    const tlAddBtn = $("tl-add");
+    if (tlAddBtn) tlAddBtn.onclick = () => {tlAddKey(tlRandomValues(), timeline.t); showToast("Random keyframe added"); announce("Random keyframe added");};
+    const tlPlayBtn = $("tl-play");
+    if (tlPlayBtn) tlPlayBtn.onclick = () => setTimelinePlaying(!timeline.playing);
+    const tlClearBtn = $("tl-clear");
+    if (tlClearBtn) tlClearBtn.onclick = () => {
+      timeline.keys.length = 0;
+      timeline.t = 0;
+      setTimelinePlaying(false);
+      updateTimelineUI();
+      showToast("Timeline cleared");
+      announce("Timeline cleared");
+    };
+    const tlLoopBtn = $("tl-loop");
