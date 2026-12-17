@@ -9078,3 +9078,23 @@
     shaderTabs.forEach(tab => {
       tab.onclick = () => {
         shaderTabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentShader = tab.dataset.shader;
+        loadShaderCode();
+      };
+    });
+
+    function loadShaderCode() {
+      const s = originalShaders[currentShader];
+      if (currentShader === "particle") {
+        shaderCode.value = "VERTEX SHADER\n" + s.vert + "\n\nFRAGMENT SHADER\n" + s.frag;
+      } else if (currentShader === "star") {
+        shaderCode.value = "VERTEX SHADER\n" + s.vert + "\n\nFRAGMENT SHADER\n" + s.frag;
+      } else if (currentShader === "burst") {
+        shaderCode.value = "VERTEX SHADER\n" + s.vert + "\n\nFRAGMENT SHADER\n" + s.frag;
+      } else {
+        shaderCode.value = currentShader + " uses Three.js built-in materials\nSwitch to 'particle', 'star', or 'burst' to edit custom shaders";
+      }
+    }
+
+    document.getElementById("shader-compile").onclick = () => {
