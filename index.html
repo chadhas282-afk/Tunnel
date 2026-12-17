@@ -8758,3 +8758,23 @@
     });
     const tlScrub = $("tl-scrub");
     if (tlScrub) tlScrub.addEventListener("input", (e) => {
+      timeline.t = (parseFloat(e.target.value) / 1000) * Math.max(timeline.duration, 0.001);
+      const values = tlSample(timeline.t);
+      if (values) tlApply(values);
+      updateTimelineUI();
+    });
+    const directorToggle = $("toggle-director");
+    if (directorToggle) {
+      const flipDirector = () => setDirector(!directorOn);
+      directorToggle.addEventListener("click", flipDirector);
+      directorToggle.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {e.preventDefault(); flipDirector();}
+      });
+    }
+    updateTimelineUI();
+
+
+    const attractToggle = $("toggle-attract");
+    let attractEnabled = localStorage.getItem("hyperdrive-attract") !== "0";
+    let attractIdle = 0;
+    let attractActive = false;
