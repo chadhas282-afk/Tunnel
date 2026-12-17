@@ -8658,3 +8658,23 @@
         if (!el || values[id] === undefined) return;
         const v = String(Math.round(values[id] * 100) / 100);
         if (el.value !== v) {
+          el.value = v;
+          el.dispatchEvent(new Event("input", {bubbles: true}));
+        }
+      });
+      timelineApplying = false;
+    }
+    function setTimelinePlaying(on) {
+      timeline.playing = !!on;
+      if (timeline.playing && timeline.keys.length < 2) tlAddKey(tlCapture(), timeline.t);
+      updateTimelineUI();
+    }
+    function updateTimelineUI() {
+      const st = $("tl-status");
+      if (st) st.textContent = timeline.t.toFixed(1) + "s · " + timeline.keys.length + " keys";
+      const sc = $("tl-scrub");
+      if (sc) sc.value = String(Math.round((timeline.t / Math.max(timeline.duration, 0.001)) * 1000));
+      const b = $("tl-play");
+      if (b) b.textContent = timeline.playing ? "❚❚ Pause" : "▶ Play";
+    }
+    let directorOn = false;
