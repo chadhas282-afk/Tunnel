@@ -9438,3 +9438,23 @@
         e.preventDefault();
         if (e.shiftKey) redo(); else undo();
         return;
+      }
+      if (mod && (e.key === "y" || e.key === "Y")) {e.preventDefault(); redo(); return;}
+      if (typing) return;
+      if (e.key === "F1") {e.preventDefault(); document.getElementById("accessibility-panel").classList.toggle("active");}
+      if (e.key === "F2") {e.preventDefault(); document.getElementById("midi-panel").classList.toggle("active");}
+      if (e.key === "F3") {e.preventDefault(); document.getElementById("osc-panel").classList.toggle("active");}
+      if (e.key === "F4") {e.preventDefault(); document.getElementById("voice-panel").classList.toggle("active");}
+    });
+
+    let srTimer = 0;
+    function updateSRHUD(dt) {
+      if (!document.getElementById("sr-hud")) return;
+      srTimer += dt;
+      if (srTimer > 2) {
+        announceHUD();
+        srTimer = 0;
+      }
+    }
+
+    const attractors = [];
