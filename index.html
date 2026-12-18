@@ -9118,3 +9118,23 @@
           showToast("Particle shader compiled");
         } else if (currentShader === "star") {
           const newMat = new THREE.ShaderMaterial({
+            ...starMat,
+            vertexShader: vert,
+            fragmentShader: frag,
+          });
+          stars.material.dispose();
+          stars.material = newMat;
+          starMat = newMat;
+          originalShaders.star = {vert, frag};
+          showToast("Star shader compiled");
+        } else if (currentShader === "burst") {
+          const newMat = new THREE.ShaderMaterial({
+            ...burstMat,
+            vertexShader: vert,
+            fragmentShader: frag,
+          });
+          burstPoints.material.dispose();
+          burstPoints.material = newMat;
+          burstMat = newMat;
+          originalShaders.burst = {vert, frag};
+          showToast("Burst shader compiled");
