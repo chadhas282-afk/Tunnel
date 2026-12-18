@@ -9518,3 +9518,23 @@
 
     const TUNNEL_RADIUS = 14;
     function tunnelSDF(x, y, z) {
+      const r = Math.sqrt(x * x + y * y);
+      const twist = params.twist * 0.012 * z + swirlAngle;
+      const tx = x * Math.cos(twist) - y * Math.sin(twist);
+      const ty = x * Math.sin(twist) + y * Math.cos(twist);
+      return Math.sqrt(tx * tx + ty * ty) - TUNNEL_RADIUS * params.spread;
+    }
+
+    const FLOW_PARTICLES = 500;
+    const flowGeo = new THREE.BufferGeometry();
+    const flowPos = new Float32Array(FLOW_PARTICLES * 3);
+    const flowVel = new Float32Array(FLOW_PARTICLES * 3);
+    const flowColor = new Float32Array(FLOW_PARTICLES * 3);
+    for (let i = 0; i < FLOW_PARTICLES; i++) {
+      flowPos[i * 3] = (Math.random() - 0.5) * 20;
+      flowPos[i * 3 + 1] = (Math.random() - 0.5) * 20;
+      flowPos[i * 3 + 2] = -Math.random() * TUNNEL_LENGTH;
+      flowVel[i * 3] = 0; flowVel[i * 3 + 1] = 0; flowVel[i * 3 + 2] = 0;
+      const theme = THEMES[themeIndex];
+      colorA.setHex(theme.a); colorB.setHex(theme.b);
+      const c = colorA.clone().lerp(colorB, Math.random());
