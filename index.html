@@ -9098,3 +9098,23 @@
     }
 
     document.getElementById("shader-compile").onclick = () => {
+      try {
+        const code = shaderCode.value;
+        const vertMatch = code.match(/(?:\/\/\s*)?VERTEX SHADER\n([\s\S]*?)\n(?:\/\/\s*)?FRAGMENT SHADER/);
+        const fragMatch = code.match(/(?:\/\/\s*)?FRAGMENT SHADER\n([\s\S]*)/);
+        if (!vertMatch || !fragMatch) throw new Error("Invalid format");
+        const vert = vertMatch[1];
+        const frag = fragMatch[1];
+        if (currentShader === "particle") {
+          const newMat = new THREE.ShaderMaterial({
+            ...material,
+            vertexShader: vert,
+            fragmentShader: frag,
+          });
+          points.material.dispose();
+          points.material = newMat;
+          material = newMat;
+          originalShaders.particle = {vert, frag};
+          showToast("Particle shader compiled");
+        } else if (currentShader === "star") {
+          const newMat = new THREE.ShaderMaterial({
