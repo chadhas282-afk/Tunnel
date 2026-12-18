@@ -9278,3 +9278,23 @@
         filmPass.uniforms.intensity.value = 0;
         afterimagePass.uniforms.damp.value = 0;
         if (typeof params === "object") {
+          params.flicker = 0;
+          params.rgbshift = 0;
+          params.grain = 0;
+          params.trailBase = 0;
+          if (reducedMotion) params.trailBase = 0;
+        }
+        ["flicker", "rgbshift", "grain", "trails"].forEach((id) => {
+          if ($(id)) $(id).value = "0";
+        });
+        announce("Seizure safe mode on. Flashing, colour shift, grain and trails disabled.");
+      } else {
+        announce("Seizure safe mode off");
+      }
+      if (typeof syncAllValues === "function") syncAllValues();
+      localStorage.setItem("a11y-seizure-safe", seizureSafeMode);
+    }
+    function setScreenReaderHUD(on) {
+      toggleSR.classList.toggle("active", on);
+      toggleSR.setAttribute("aria-checked", on);
+      if (on) {
