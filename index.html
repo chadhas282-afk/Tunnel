@@ -9458,3 +9458,23 @@
     }
 
     const attractors = [];
+    const MAX_ATTRACTORS = 8;
+    let attractorMode = 'attract';
+    const attractorIndicator = document.getElementById('attractor-indicator');
+
+    function spawnAttractor(x, y, isRepeller = false) {
+      if (attractors.length >= MAX_ATTRACTORS) attractors.shift();
+      attractors.push({x, y, z: -20, strength: isRepeller ? -1 : 1, life: 3.0, isRepeller});
+      attractorIndicator.style.left = x + 'px';
+      attractorIndicator.style.top = y + 'px';
+      attractorIndicator.classList.toggle('repeller', isRepeller);
+      attractorIndicator.style.opacity = '1';
+      setTimeout(() => {attractorIndicator.style.opacity = '0';}, 200);
+    }
+
+    renderer.domElement.addEventListener('click', (e) => {
+      if (e.target.closest('#panel, #theme-progress, #daily-challenge, #replay-panel, #midi-panel, #osc-panel, #voice-panel, #accessibility-panel, #photo-mode, #shader-editor, #webxr-button')) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      spawnAttractor(x, y, e.shiftKey);
