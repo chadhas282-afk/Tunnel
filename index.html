@@ -9378,3 +9378,23 @@
         const on = !toggle.classList.contains("active");
         if (toggle === toggleReduced) setReducedMotion(on);
         else if (toggle === toggleContrast) setHighContrast(on);
+        else if (toggle === toggleSeizure) setSeizureSafe(on);
+        else if (toggle === toggleSR) setScreenReaderHUD(on);
+      };
+      toggle.onkeydown = (e) => {if (e.key === "Enter" || e.key === " ") {e.preventDefault(); toggle.click();} };
+    });
+
+    const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const hasExplicitA11y = () => ["a11y-reduced-motion", "a11y-high-contrast",
+      "a11y-seizure-safe", "a11y-colorblind"].some((k) => localStorage.getItem(k) !== null);
+
+    if (localStorage.getItem("a11y-reduced-motion") === "true") setReducedMotion(true);
+    if (localStorage.getItem("a11y-high-contrast") === "true") setHighContrast(true);
+    if (localStorage.getItem("a11y-seizure-safe") === "true") setSeizureSafe(true);
+    if (localStorage.getItem("a11y-sr-hud") === "true") setScreenReaderHUD(true);
+    const savedCB = localStorage.getItem("a11y-colorblind");
+    if (savedCB) setColorblindMode(savedCB);
+
+    prefersReducedMotion.addEventListener("change", (e) => {
+      if (hasExplicitA11y()) return;
+      setReducedMotion(e.matches);
