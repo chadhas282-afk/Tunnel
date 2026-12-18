@@ -9358,3 +9358,23 @@
     colorblindModesEl.setAttribute("aria-label", "Colorblind palette");
     colorblindModesEl.addEventListener("keydown", (e) => {
       const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+      if (!keys.includes(e.key)) return;
+      e.preventDefault();
+      let i = cbSwatchEls.indexOf(document.activeElement);
+      if (i < 0) i = COLORBLIND_MODES.findIndex(m => m.id === currentColorblindMode);
+      if (i < 0) i = 0;
+      if (e.key === "Home") i = 0;
+      else if (e.key === "End") i = cbSwatchEls.length - 1;
+      else {
+        const fwd = e.key === "ArrowRight" || e.key === "ArrowDown";
+        i = (i + (fwd ? 1 : cbSwatchEls.length - 1)) % cbSwatchEls.length;
+      }
+      cbSwatchEls[i].focus();
+      setColorblindMode(COLORBLIND_MODES[i].id);
+    });
+
+    [toggleReduced, toggleContrast, toggleSeizure, toggleSR].forEach(toggle => {
+      toggle.onclick = () => {
+        const on = !toggle.classList.contains("active");
+        if (toggle === toggleReduced) setReducedMotion(on);
+        else if (toggle === toggleContrast) setHighContrast(on);
