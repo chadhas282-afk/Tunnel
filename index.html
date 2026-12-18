@@ -9558,3 +9558,23 @@
     const EMITTER_TYPES = {
       CORE: {rate: 50, radius: 2, z: -5, colorBias: 0.5, shape: "disc"},
       RINGS: {rate: 30, radius: 4.6, z: 0, colorBias: 0.3, shape: "disc"},
+      CRYSTALS: {rate: 20, radius: 8, z: -40, colorBias: 0.7, shape: "disc"},
+      NEBULAS: {rate: 15, radius: 12, z: -70, colorBias: 0.2, shape: "disc"},
+      SPIRALS: {rate: 22, radius: 7, z: -30, colorBias: 0.6, shape: "spiral"},
+      FIREFLIES: {rate: 18, radius: 10, z: -55, colorBias: 0.45, shape: "volume"},
+    };
+
+    const COMET_COUNT = 5;
+    const comets = [];
+    for (let i = 0; i < COMET_COUNT; i++) {
+      const geo = new THREE.BufferGeometry();
+      const N = 24;
+      const pos = new Float32Array(N * 3);
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.LineBasicMaterial({
+        color: 0xffffff, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      });
+      const line = new THREE.Line(geo, mat);
+      line.frustumCulled = false;
+      scene.add(line);
