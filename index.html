@@ -9618,3 +9618,22 @@
     }
     btnTour.addEventListener("click", toggleTour);
     function updateTour(dt) {
+      if (!tourOn) return;
+      const legs = [
+        {dur: 5, act: () => { }},
+        {dur: 4, act: () => {warpHeld = true;}},
+        {dur: 1.2, act: () => {startBarrelRoll();}},
+        {dur: 4, act: () => {gotoSection(1);}},
+        {dur: 1, act: () => {warpHeld = false; fireBurst();}},
+        {dur: 4, act: () => {gotoSection(2);}},
+        {dur: 1.2, act: () => {startBarrelRoll(); warpHeld = true;}},
+        {dur: 4, act: () => {gotoSection(3); warpHeld = false;}},
+        {dur: 1.5, act: () => {fireBurst(); startBarrelRoll();}},
+        {dur: 4, act: () => {gotoSection(4);}},
+      ];
+      const leg = legs[tourPhase];
+      if (!leg) {toggleTour(); showToast("Tour complete 🏁"); return;}
+      if (!tourLegStarted) {tourLegStarted = true; leg.act();}
+      tourTimer += dt;
+      if (tourTimer >= leg.dur) {tourPhase++; tourTimer = 0; tourLegStarted = false;}
+    }
