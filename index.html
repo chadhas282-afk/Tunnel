@@ -9138,3 +9138,23 @@
           burstMat = newMat;
           originalShaders.burst = {vert, frag};
           showToast("Burst shader compiled");
+        }
+      } catch (e) {
+        showToast("Compile error: " + e.message);
+        console.error(e);
+      }
+    };
+
+    document.getElementById("shader-reset").onclick = () => {
+      loadShaderCode();
+      document.getElementById("shader-compile").click();
+      showToast("Shaders reset to defaults");
+    };
+
+    document.getElementById("shader-close").onclick = () => shaderEditor.classList.remove("active");
+    document.getElementById("btn-shader-editor").onclick = () => {
+      shaderEditor.classList.add("active");
+      loadShaderCode();
+    };
+
+    async function checkWebGPU() {
