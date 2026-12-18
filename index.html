@@ -9258,3 +9258,23 @@
       } else {
         announce("Reduced motion disabled");
       }
+      if (typeof syncAllValues === "function") syncAllValues();
+    }
+    function setHighContrast(on) {
+      document.body.classList.toggle("high-contrast", on);
+      toggleContrast.classList.toggle("active", on);
+      toggleContrast.setAttribute("aria-checked", on);
+      localStorage.setItem("a11y-high-contrast", on);
+    }
+    let seizureSafeMode = false;
+    function setSeizureSafe(on) {
+      seizureSafeMode = !!on;
+      document.body.classList.toggle("seizure-safe", seizureSafeMode);
+      toggleSeizure.classList.toggle("active", seizureSafeMode);
+      toggleSeizure.setAttribute("aria-checked", seizureSafeMode);
+      if (seizureSafeMode) {
+        bloomPass.strength = 0;
+        rgbShiftPass.uniforms.amount.value = 0;
+        filmPass.uniforms.intensity.value = 0;
+        afterimagePass.uniforms.damp.value = 0;
+        if (typeof params === "object") {
