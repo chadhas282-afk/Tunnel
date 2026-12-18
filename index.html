@@ -9318,3 +9318,23 @@
       const sr = document.getElementById("sr-hud");
       if (sr) {
         sr.textContent = `Speed ${(velocity * 0.1).toFixed(1)} c, Distance ${totalDist.toFixed(0)} light years, Theme ${THEMES[themeIndex].name}`;
+      }
+    }
+
+    function setColorblindMode(modeId) {
+      const mode = COLORBLIND_MODES.find(m => m.id === modeId);
+      if (!mode) return;
+      currentColorblindMode = modeId;
+
+      mode.themes.forEach((t, i) => {
+        THEMES[i] = t;
+      });
+      setTheme(themeIndex);
+
+      cbSwatchEls.forEach((el, i) => {
+        const on = COLORBLIND_MODES[i].id === modeId;
+        el.classList.toggle("active", on);
+        el.setAttribute("aria-checked", on ? "true" : "false");
+      });
+      localStorage.setItem("a11y-colorblind", modeId);
+      showToast(`Colorblind mode: ${mode.name}`);
