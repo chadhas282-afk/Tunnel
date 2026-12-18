@@ -9658,3 +9658,23 @@
     const QUALITY_TIERS = {
       low: {name: "Low", pixel: 0.5, particles: 0.25, post: false},
       medium: {name: "Medium", pixel: 0.75, particles: 0.5, post: true},
+      high: {name: "High", pixel: 1.0, particles: 1.0, post: true},
+      ultra: {name: "Ultra", pixel: 1.5, particles: 1.0, post: true},
+    };
+    const TIER_ORDER = ["low", "medium", "high", "ultra"];
+    const isCoarsePointer = () => matchMedia("(pointer: coarse)").matches;
+    const detectStartTier = () => {
+      const small = Math.min(innerWidth, innerHeight) < 720;
+      const mem = navigator.deviceMemory || navigator.hardwareConcurrency || 4;
+      if (isCoarsePointer() && small) return "medium";
+      if (mem <= 2 || mem <= 4 && isCoarsePointer()) return "medium";
+      return "high";
+    };
+
+    let qualityAuto = true;
+    let qualityTier = detectStartTier();
+    let maxTier = qualityTier;
+    let resScale = 1.0;
+    let perfWindow = 0, perfFrames = 0, perfCooldown = 3, goodStreak = 0, poorStreak = 0;
+    let frameMsAvg = 16.7;
+    let lowFpsSeconds = 0;
