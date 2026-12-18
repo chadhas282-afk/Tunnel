@@ -9418,3 +9418,23 @@
     };
 
     if (!localStorage.getItem("seizure-warning-seen")) {
+      setTimeout(() => {
+        seizureWarning.classList.add("show");
+        announceAlert("Photosensitivity warning. Enable Safe Mode or continue at full effects.");
+        $("sw-safe").focus();
+      }, 1000);
+      addEventListener("keydown", (e) => {
+        if (!seizureWarning.classList.contains("show")) return;
+        if (e.key === "Escape") {e.preventDefault(); dismissSeizureWarning("continue");}
+      }, true);
+    }
+    document.getElementById("sw-safe").onclick = () => dismissSeizureWarning("safe");
+    document.getElementById("sw-continue").onclick = () => dismissSeizureWarning("continue");
+
+    document.addEventListener("keydown", (e) => {
+      const mod = e.metaKey || e.ctrlKey;
+      const typing = /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.target.isContentEditable;
+      if (mod && !e.altKey && (e.key === "z" || e.key === "Z")) {
+        e.preventDefault();
+        if (e.shiftKey) redo(); else undo();
+        return;
