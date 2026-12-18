@@ -9398,3 +9398,23 @@
     prefersReducedMotion.addEventListener("change", (e) => {
       if (hasExplicitA11y()) return;
       setReducedMotion(e.matches);
+    });
+
+    const seizureWarning = document.getElementById("seizure-warning");
+    const dismissSeizureWarning = (choice) => {
+      seizureWarning.classList.remove("show");
+      localStorage.setItem("seizure-warning-seen", "true");
+      if (choice === "safe") {
+        setSeizureSafe(true);
+        setReducedMotion(true);
+        showToast("Safe mode enabled");
+        announce("Safe mode enabled. Reduced motion and seizure safe are on.");
+      } else {
+        showToast("Full effects enabled");
+        announce("Continuing with full visual effects. Safe mode stays available in the accessibility panel.");
+      }
+      const back = document.activeElement;
+      if (back && back !== document.body) back.focus?.();
+    };
+
+    if (!localStorage.getItem("seizure-warning-seen")) {
