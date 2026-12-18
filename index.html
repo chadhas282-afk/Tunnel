@@ -9218,3 +9218,23 @@
           {name: "Toxic", a: 0x99ff99, b: 0x55ffbb, bg: 0x010803, fog: 0x010803},
           {name: "Candy", a: 0xff99dd, b: 0x99bbff, bg: 0x07030c, fog: 0x07030c},
           {name: "Solar", a: 0xffff99, b: 0xffbb55, bg: 0x0a0600, fog: 0x0a0600},
+          {name: "Ghost", a: 0xffffff, b: 0xbbccdd, bg: 0x000000, fog: 0x000000},
+        ]
+      },
+      {
+        id: "tritanopia", name: "Tritanopia", themes: [
+          {name: "Aurora", a: 0x4dd8ff, b: 0x66aaff, bg: 0x02030a, fog: 0x02030a},
+          {name: "Ember", a: 0xffcc44, b: 0xff8844, bg: 0x0a0302, fog: 0x0a0302},
+          {name: "Toxic", a: 0x88ff88, b: 0x44cc88, bg: 0x010803, fog: 0x010803},
+          {name: "Candy", a: 0xff88cc, b: 0x8888ff, bg: 0x07030c, fog: 0x07030c},
+          {name: "Solar", a: 0xffff88, b: 0xffaa44, bg: 0x0a0600, fog: 0x0a0600},
+          {name: "Ghost", a: 0xffffff, b: 0x88aaff, bg: 0x000000, fog: 0x000000},
+        ]
+      },
+    ];
+    let currentColorblindMode = "normal";
+
+    const toggleReduced = document.getElementById("toggle-reduced-motion");
+    const toggleContrast = document.getElementById("toggle-high-contrast");
+    const toggleSeizure = document.getElementById("toggle-seizure-safe");
+    const toggleSR = document.getElementById("toggle-sr-hud");
