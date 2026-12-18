@@ -9338,3 +9338,23 @@
       });
       localStorage.setItem("a11y-colorblind", modeId);
       showToast(`Colorblind mode: ${mode.name}`);
+      announce(`Colorblind mode set to ${mode.name}`);
+    }
+
+    const cbSwatchEls = [];
+    COLORBLIND_MODES.forEach((mode, i) => {
+      const swatch = document.createElement("button");
+      swatch.type = "button";
+      swatch.className = "cb-swatch" + (i === 0 ? " active" : "");
+      swatch.title = mode.name;
+      swatch.setAttribute("aria-label", `${mode.name} color palette`);
+      swatch.setAttribute("aria-checked", i === 0 ? "true" : "false");
+      swatch.style.background = `linear-gradient(135deg, #${mode.themes[0].a.toString(16).padStart(6, '0')}, #${mode.themes[0].b.toString(16).padStart(6, '0')})`;
+      swatch.onclick = () => setColorblindMode(mode.id);
+      colorblindModesEl.appendChild(swatch);
+      cbSwatchEls.push(swatch);
+    });
+    colorblindModesEl.setAttribute("role", "radiogroup");
+    colorblindModesEl.setAttribute("aria-label", "Colorblind palette");
+    colorblindModesEl.addEventListener("keydown", (e) => {
+      const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
