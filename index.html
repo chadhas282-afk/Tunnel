@@ -9597,3 +9597,24 @@
       const theme = THEMES[themeIndex];
       c.mat.color.setHex(Math.random() > 0.5 ? theme.a : theme.b);
     }
+
+    let tourOn = false;
+    let tourPhase = 0;
+    let tourTimer = 0;
+    let tourLegStarted = false;
+    const btnTour = $("btn-tour");
+    function toggleTour() {
+      tourOn = !tourOn;
+      btnTour.classList.toggle("on", tourOn);
+      if (tourOn) {
+        showToast("Cinematic tour started");
+        params.autopilot = true; btnAuto.classList.add("on");
+        window.scrollTo({top: 0, behavior: "smooth"});
+        tourPhase = 0; tourTimer = 0; tourLegStarted = false;
+      } else {
+        showToast("Tour ended");
+        warpHeld = false;
+      }
+    }
+    btnTour.addEventListener("click", toggleTour);
+    function updateTour(dt) {
