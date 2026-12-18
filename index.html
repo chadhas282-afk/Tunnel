@@ -9198,3 +9198,23 @@
       "Progression": "Themes, Mutations, Boss, Daily, Replay",
       "Accessibility": "Reduced motion, Colorblind, High contrast",
     }).join(", ")}`, "color:#8aa0b8");
+
+    const COLORBLIND_MODES = [
+      {id: "normal", name: "Normal", themes: THEMES},
+      {
+        id: "deuteranopia", name: "Deuteranopia", themes: [
+          {name: "Aurora", a: 0x4dd8ff, b: 0x88ccff, bg: 0x02030a, fog: 0x02030a},
+          {name: "Ember", a: 0xffcc44, b: 0xff8866, bg: 0x0a0302, fog: 0x0a0302},
+          {name: "Toxic", a: 0x88ff88, b: 0x44ffaa, bg: 0x010803, fog: 0x010803},
+          {name: "Candy", a: 0xff88cc, b: 0x88aaff, bg: 0x07030c, fog: 0x07030c},
+          {name: "Solar", a: 0xffff88, b: 0xffaa44, bg: 0x0a0600, fog: 0x0a0600},
+          {name: "Ghost", a: 0xffffff, b: 0xaabbdd, bg: 0x000000, fog: 0x000000},
+        ]
+      },
+      {
+        id: "protanopia", name: "Protanopia", themes: [
+          {name: "Aurora", a: 0x66ccff, b: 0x99ddff, bg: 0x02030a, fog: 0x02030a},
+          {name: "Ember", a: 0xffdd44, b: 0xff9966, bg: 0x0a0302, fog: 0x0a0302},
+          {name: "Toxic", a: 0x99ff99, b: 0x55ffbb, bg: 0x010803, fog: 0x010803},
+          {name: "Candy", a: 0xff99dd, b: 0x99bbff, bg: 0x07030c, fog: 0x07030c},
+          {name: "Solar", a: 0xffff99, b: 0xffbb55, bg: 0x0a0600, fog: 0x0a0600},
