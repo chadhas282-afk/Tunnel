@@ -9637,3 +9637,24 @@
       tourTimer += dt;
       if (tourTimer >= leg.dur) {tourPhase++; tourTimer = 0; tourLegStarted = false;}
     }
+
+    let idleTime = 0;
+    ["mousemove", "keydown", "scroll", "pointerdown", "touchstart"].forEach((ev) =>
+      addEventListener(ev, () => {idleTime = 0;}, {passive: true})
+    );
+
+    const titleEl = document.getElementById("title");
+    function updateTitleParallax() {
+      const p = scrollProgress;
+      titleEl.style.opacity = Math.max(1 - p * 2.2, 0);
+      titleEl.style.transform = `translateX(-50%) translateY(${-p * 90}px) scale(${1 - p * 0.15})`;
+    }
+
+    const clock = new THREE.Clock();
+    let fpsAccum = 0, fpsFrames = 0, hudTimer = 0;
+    let swirlAngle = 0;
+    const hudSpeed = $("hud-speed"), hudCount = $("hud-count"), fpsEl = $("fps"), hudDepth = $("hud-depth");
+
+    const QUALITY_TIERS = {
+      low: {name: "Low", pixel: 0.5, particles: 0.25, post: false},
+      medium: {name: "Medium", pixel: 0.75, particles: 0.5, post: true},
