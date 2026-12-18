@@ -9298,3 +9298,23 @@
       toggleSR.classList.toggle("active", on);
       toggleSR.setAttribute("aria-checked", on);
       if (on) {
+
+        if (!document.getElementById("sr-hud")) {
+          const sr = document.createElement("div");
+          sr.id = "sr-hud";
+          sr.className = "sr-only";
+          sr.setAttribute("aria-live", "polite");
+          sr.setAttribute("aria-atomic", "true");
+          document.body.appendChild(sr);
+        }
+        announceHUD();
+      } else {
+        const sr = document.getElementById("sr-hud");
+        if (sr) sr.remove();
+      }
+      localStorage.setItem("a11y-sr-hud", on);
+    }
+    function announceHUD() {
+      const sr = document.getElementById("sr-hud");
+      if (sr) {
+        sr.textContent = `Speed ${(velocity * 0.1).toFixed(1)} c, Distance ${totalDist.toFixed(0)} light years, Theme ${THEMES[themeIndex].name}`;
