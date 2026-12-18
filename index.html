@@ -9678,3 +9678,23 @@
     let perfWindow = 0, perfFrames = 0, perfCooldown = 3, goodStreak = 0, poorStreak = 0;
     let frameMsAvg = 16.7;
     let lowFpsSeconds = 0;
+
+    function tierIndex(id) {return TIER_ORDER.indexOf(id);}
+    function currentTier() {return QUALITY_TIERS[qualityTier];}
+
+    function particleBudget() {
+      const requested = Math.floor(MAX * params.density);
+      return Math.max(1, Math.floor(requested * currentTier().particles));
+    }
+
+    function applyDrawRange() {
+      const n = particleBudget();
+      geometry.setDrawRange(0, n);
+      return n;
+    }
+
+    function applyQuality() {
+      const tier = currentTier();
+      const ratio = Math.min(devicePixelRatio, tier.pixel) * resScale;
+      renderer.setPixelRatio(Math.max(0.4, ratio));
+      renderer.setSize(innerWidth, innerHeight);
