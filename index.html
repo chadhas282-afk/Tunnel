@@ -9238,3 +9238,23 @@
     const toggleContrast = document.getElementById("toggle-high-contrast");
     const toggleSeizure = document.getElementById("toggle-seizure-safe");
     const toggleSR = document.getElementById("toggle-sr-hud");
+    const colorblindModesEl = document.getElementById("colorblind-modes");
+
+    let reducedMotion = false;
+    function setReducedMotion(on) {
+      reducedMotion = !!on;
+      document.body.classList.toggle("reduce-motion", reducedMotion);
+      toggleReduced.classList.toggle("active", reducedMotion);
+      toggleReduced.setAttribute("aria-checked", reducedMotion);
+      localStorage.setItem("a11y-reduced-motion", reducedMotion);
+      if (reducedMotion) {
+        params.flicker = 0;
+        params.trailBase = 0;
+        if ($("flicker")) {$("flicker").value = "0";}
+        if ($("trails")) {$("trails").value = "0";}
+        afterimagePass.uniforms.damp.value = 0;
+        showToast("Reduced motion: flicker and trails off");
+        announce("Reduced motion enabled. Flicker and trails turned off.");
+      } else {
+        announce("Reduced motion disabled");
+      }
