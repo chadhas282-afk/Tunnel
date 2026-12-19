@@ -9818,3 +9818,23 @@
     const savedTier = localStorage.getItem("hyperdrive-quality");
     if (savedTier && QUALITY_TIERS[savedTier]) {
       qualityAuto = false;
+      qualityTier = savedTier;
+      maxTier = savedTier;
+    }
+    setInterval(() => {
+      const qp = $("quality-particles");
+      if (qp) qp.textContent = particleBudget().toLocaleString();
+      const qf = $("quality-fps");
+      if (qf) qf.textContent = Math.round(1000 / Math.max(frameMsAvg, 1)) + " FPS";
+    }, 500);
+
+    window.__hd = window.__hd || {};
+    window.__hd.quality = {
+      get tier() {return qualityTier;},
+      get auto() {return qualityAuto;},
+      get resScale() {return resScale;},
+      get particleBudget() {return particleBudget();},
+      get frameMs() {return frameMsAvg;},
+      get postfx() {return currentTier().post;},
+      tiers: TIER_ORDER,
+      set: setQualityTier,
