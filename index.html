@@ -10138,3 +10138,23 @@
               arr[i * 3 + 2] = pz;
               seeds[i] = Math.random();
               const t = seeds[i];
+              const c = colorA.clone().lerp(colorB, t * config.colorBias + (1 - config.colorBias) * 0.5);
+              colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
+              sizes[i] = 0.5 + t * 1.6;
+              geometry.attributes.color.needsUpdate = true;
+              geometry.attributes.aSize.needsUpdate = true;
+              break;
+            }
+          }
+        }
+      }
+
+      const trailCount = Math.floor(TRAIL_COUNT * params.density * 0.5);
+      for (let i = 0; i < trailCount; i++) {
+        const data = trailData[i];
+        const geo = trailGeometries[i];
+        const posAttr = geo.attributes.position;
+        const colAttr = geo.attributes.color;
+        const alphaAttr = geo.attributes.alpha;
+        const pArr = posAttr.array;
+        const cArr = colAttr.array;
