@@ -9917,3 +9917,24 @@
       starMat.uniforms.uTime.value = t;
       if (starMat.uniforms.uBright) starMat.uniforms.uBright.value = params.starBright;
       if (starMat.uniforms.uSize) starMat.uniforms.uSize.value = params.starSize;
+
+      if (gamepadState.connected) pollGamepad();
+
+      if (oscSocket?.readyState === WebSocket.OPEN) {
+        sendOSC("/hyperdrive/speed", params.speed);
+        sendOSC("/hyperdrive/warp", warpHeld ? 1 : 0);
+        sendOSC("/hyperdrive/theme", themeIndex);
+        sendOSC("/hyperdrive/density", params.density);
+        sendOSC("/hyperdrive/velocity", velocity);
+      }
+
+      const warpTarget = (introDone && warpHeld) ? 1 : 0;
+      params.warp += (warpTarget - params.warp) * Math.min(dt * 3.5, 1);
+      const warp = params.warp;
+
+      scrollVel += (scrollTarget - scrollProgress) * dt * 14;
+      scrollVel *= Math.pow(0.02, dt);
+      scrollProgress += scrollVel * dt * 10;
+      scrollProgress = Math.min(Math.max(scrollProgress, 0), 1);
+
+      const flickKick = Math.min(Math.abs(scrollVel) * 6, 0.85);
