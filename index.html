@@ -9778,3 +9778,23 @@
         if (poorStreak >= 2 && stepQualityDown()) perfCooldown = 2.5;
       } else if (avg > 58) {
         goodStreak++; poorStreak = 0; lowFpsSeconds = Math.max(0, lowFpsSeconds - 2);
+        if (goodStreak >= 4 && lowFpsSeconds === 0 && stepQualityUp()) perfCooldown = 4;
+      } else {
+        poorStreak = 0; goodStreak = 0;
+      }
+    }
+
+    const qModePicker = $("quality-mode-picker");
+    const qTierPicker = $("quality-tier-picker");
+    if (qModePicker) {
+      qModePicker.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-mode]");
+        if (b) setQualityAuto(b.dataset.mode === "auto");
+      });
+      qModePicker.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const btns = Array.from(qModePicker.querySelectorAll("button"));
+        const i = btns.indexOf(document.activeElement);
+        btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length].click();
+      });
