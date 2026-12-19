@@ -10278,3 +10278,23 @@
       const swayY = swayAmp > 0 ? Math.cos(t * 0.61) * swayAmp : 0;
       camera.position.x = smooth.x + swayX + (Math.random() - 0.5) * (shake + baseShake + hyperFx * 0.7) * 0.8;
       camera.position.y = -smooth.y + swayY + (Math.random() - 0.5) * (shake + baseShake + hyperFx * 0.7) * 0.8;
+      camera.rotation.z = (-smooth.x * 0.12 + (Math.random() - 0.5) * (shake + baseShake + hyperFx * 0.7) * 0.06) * params.camTilt + roll;
+      camera.fov = baseFov + warp * 22 * params.fovKick + scrollProgress * 14 + hyperFx * 30 * params.fovKick;
+      camera.updateProjectionMatrix();
+      camLight.position.copy(camera.position);
+      camLight.position.z -= 4;
+
+      if (seizureSafeMode) {
+        afterimagePass.uniforms.damp.value = 0;
+        bloomPass.strength = 0;
+        rgbShiftPass.uniforms.amount.value = 0;
+        filmPass.uniforms.intensity.value = 0;
+      } else {
+        afterimagePass.uniforms.damp.value = Math.min(0.55 + params.trailBase * 0.3 + warp * 0.15 + flickKick * 0.12 + hyperFx * 0.22, 0.92);
+        bloomPass.strength = ($("bloom").value / 100) * 1.8 * (1 + warp * 0.5 + flickKick * 0.4 + hyperFx * 0.9);
+        rgbShiftPass.uniforms.amount.value = params.rgbshift * 0.012 + warp * 0.004 + shake * 0.003 + flickKick * 0.002 + hyperFx * 0.02;
+        filmPass.uniforms.intensity.value = params.grain * 0.9;
+        if (beatSyncEnabled) {
+          bloomPass.strength *= 1 + beatPulse * 0.6;
+          rgbShiftPass.uniforms.amount.value += beatPulse * 0.012;
+        }
