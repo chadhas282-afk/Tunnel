@@ -9798,3 +9798,23 @@
         const i = btns.indexOf(document.activeElement);
         btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length].click();
       });
+    }
+    if (qTierPicker) {
+      qTierPicker.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-tier]");
+        if (!b) return;
+        setQualityAuto(false);
+        setQualityTier(b.dataset.tier);
+        localStorage.setItem("hyperdrive-quality", b.dataset.tier);
+      });
+      qTierPicker.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const btns = Array.from(qTierPicker.querySelectorAll("button"));
+        const i = btns.indexOf(document.activeElement);
+        btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length].click();
+      });
+    }
+    const savedTier = localStorage.getItem("hyperdrive-quality");
+    if (savedTier && QUALITY_TIERS[savedTier]) {
+      qualityAuto = false;
