@@ -9758,3 +9758,23 @@
         return false;
       }
       setQualityTier(TIER_ORDER[i + 1], {fromAuto: true});
+      return true;
+    }
+
+    function tuneQuality(dt) {
+      frameMsAvg += ((dt * 1000) - frameMsAvg) * 0.05;
+      if (!qualityAuto) return;
+      if (qualityTier === "low" && resScale <= 0.55) return;
+      perfFrames += 1;
+      perfWindow += dt;
+      perfCooldown -= dt;
+      if (perfWindow < 2 || perfCooldown > 0) return;
+      const avg = perfFrames / perfWindow;
+      perfWindow = 0; perfFrames = 0;
+
+      if (avg < 45) {
+        poorStreak++; goodStreak = 0;
+        lowFpsSeconds += 2;
+        if (poorStreak >= 2 && stepQualityDown()) perfCooldown = 2.5;
+      } else if (avg > 58) {
+        goodStreak++; poorStreak = 0; lowFpsSeconds = Math.max(0, lowFpsSeconds - 2);
