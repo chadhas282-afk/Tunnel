@@ -9698,3 +9698,23 @@
       const ratio = Math.min(devicePixelRatio, tier.pixel) * resScale;
       renderer.setPixelRatio(Math.max(0.4, ratio));
       renderer.setSize(innerWidth, innerHeight);
+      composer.setPixelRatio(Math.max(0.4, ratio));
+      composer.setSize(innerWidth, innerHeight);
+      afterimagePass.enabled = tier.post;
+      bloomPass.enabled = tier.post;
+      rgbShiftPass.enabled = tier.post;
+      filmPass.enabled = tier.post;
+      volumetricPass.enabled = tier.post;
+      applyDrawRange();
+      const qf = $("quality-fps");
+      if (qf) qf.textContent = Math.round(1000 / Math.max(frameMsAvg, 1)) + " FPS";
+      const qn = $("quality-tier-readout");
+      if (qn) qn.textContent = tier.name + (qualityAuto ? " (auto)" : "");
+      document.body.dataset.quality = qualityTier;
+      document.body.dataset.qualityAuto = qualityAuto ? "1" : "0";
+      document.querySelectorAll("#quality-tier-picker button").forEach((b) =>
+        b.classList.toggle("on", b.dataset.tier === qualityTier));
+      document.querySelectorAll("#quality-mode-picker button").forEach((b) =>
+        b.classList.toggle("on", (b.dataset.mode === "auto") === qualityAuto));
+      const vm = $("minimap-canvas");
+      if (vm) drawMinimap();
