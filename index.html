@@ -9838,3 +9838,23 @@
       get postfx() {return currentTier().post;},
       tiers: TIER_ORDER,
       set: setQualityTier,
+      setAuto: setQualityAuto,
+      tune: tuneQuality,
+      apply: applyQuality,
+    };
+
+    const perfHistory = [];
+    applyQuality();
+    function updateSpeedo(v) {
+      const arc = $("speedo-arc"), num = $("speedo-num");
+      if (!arc || !num) return;
+      const t = Math.min(v / 40, 1);
+      arc.style.strokeDashoffset = (251.3 * (1 - t)).toFixed(1);
+      num.textContent = (v * 0.1).toFixed(1);
+    }
+    function drawMinimap() {
+      const c = $("minimap-canvas");
+      if (!c || !c.isConnected) return;
+      const ctx = c.getContext("2d");
+      const R = c.width / 2;
+      ctx.clearRect(0, 0, c.width, c.height);
