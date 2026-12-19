@@ -9718,3 +9718,23 @@
         b.classList.toggle("on", (b.dataset.mode === "auto") === qualityAuto));
       const vm = $("minimap-canvas");
       if (vm) drawMinimap();
+      const pc = $("perf-canvas");
+      if (pc) perfHistory.length = Math.min(perfHistory.length, 60);
+    }
+
+    function setQualityTier(id, {fromAuto = false} = {}) {
+      if (!QUALITY_TIERS[id]) return;
+      if (fromAuto) maxTier = id;
+      else if (tierIndex(id) > tierIndex(maxTier)) maxTier = id;
+      qualityTier = id;
+      resScale = 1.0;
+      poorStreak = 0; goodStreak = 0; perfCooldown = 3;
+      applyQuality();
+      if (!fromAuto) showToast(`Quality: ${QUALITY_TIERS[id].name}`);
+    }
+
+    function setQualityAuto(on) {
+      qualityAuto = on;
+      if (on) {maxTier = tierIndex(qualityTier) > tierIndex(maxTier) ? qualityTier : maxTier;}
+      else if (localStorage.getItem("hyperdrive-quality")) setQualityTier(localStorage.getItem("hyperdrive-quality"));
+      applyQuality();
