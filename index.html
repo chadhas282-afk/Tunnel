@@ -9738,3 +9738,23 @@
       if (on) {maxTier = tierIndex(qualityTier) > tierIndex(maxTier) ? qualityTier : maxTier;}
       else if (localStorage.getItem("hyperdrive-quality")) setQualityTier(localStorage.getItem("hyperdrive-quality"));
       applyQuality();
+      showToast(on ? "Quality: auto" : `Quality: ${QUALITY_TIERS[qualityTier].name}`);
+    }
+
+    function stepQualityDown() {
+      const i = tierIndex(qualityTier);
+      if (i <= 0) {
+        if (resScale > 0.55) {resScale = Math.max(0.55, resScale - 0.1); applyQuality(); return true;}
+        return false;
+      }
+      setQualityTier(TIER_ORDER[i - 1], {fromAuto: true});
+      return true;
+    }
+
+    function stepQualityUp() {
+      const i = tierIndex(qualityTier);
+      if (i >= tierIndex(maxTier)) {
+        if (resScale < 1.0) {resScale = Math.min(1.0, resScale + 0.05); applyQuality(); return true;}
+        return false;
+      }
+      setQualityTier(TIER_ORDER[i + 1], {fromAuto: true});
