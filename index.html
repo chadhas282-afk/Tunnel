@@ -10197,3 +10197,24 @@
           posAttr.needsUpdate = true; colAttr.needsUpdate = true; alphaAttr.needsUpdate = true;
         }
       }
+
+      const flowPosArr = flowGeo.attributes.position.array;
+      for (let i = 0; i < FLOW_PARTICLES; i++) {
+        const i3 = i * 3;
+        const x = flowPosArr[i3], y = flowPosArr[i3 + 1], z = flowPosArr[i3 + 2];
+        const curl = curlNoise3D(x * 0.1, y * 0.1, z * 0.1, t);
+        flowPosArr[i3] += curl.x * dt * 2;
+        flowPosArr[i3 + 1] += curl.y * dt * 2;
+        flowPosArr[i3 + 2] += (curl.z + velocity * 0.3) * dt;
+        if (flowPosArr[i3 + 2] > 10) {
+          flowPosArr[i3] = (Math.random() - 0.5) * 20;
+          flowPosArr[i3 + 1] = (Math.random() - 0.5) * 20;
+          flowPosArr[i3 + 2] = -TUNNEL_LENGTH - Math.random() * 10;
+        }
+      }
+      flowGeo.attributes.position.needsUpdate = true;
+
+      comets.forEach((c) => {
+        c.timer -= dt;
+        if (!c.active && c.timer <= 0) {launchComet(c); c.timer = 4 + Math.random() * 8;}
+        if (c.active) {
