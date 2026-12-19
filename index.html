@@ -9978,3 +9978,22 @@
         arr[i3] = x * Math.cos(a) - y * Math.sin(a);
         arr[i3 + 1] = x * Math.sin(a) + y * Math.cos(a);
         arr[i3 + 2] = z;
+      }
+      posAttr.needsUpdate = true;
+
+      streakMat.opacity = warp * 0.85;
+      if (warp > 0.01) {
+        const sArr = streakGeo.attributes.position.array;
+        for (let i = 0; i < STREAK_COUNT; i++) {
+          const i6 = i * 6;
+          const dz = velocity * dt * 2.2;
+          sArr[i6 + 2] += dz; sArr[i6 + 5] += dz;
+          if (sArr[i6 + 5] > 12) {
+            spawnStreak(i);
+            const c = colorA.clone().lerp(colorB, streakSeeds[i]);
+            sCol.set([c.r, c.g, c.b, c.r, c.g, c.b], i * 6);
+            streakGeo.attributes.color.needsUpdate = true;
+          }
+        }
+        streakGeo.attributes.position.needsUpdate = true;
+      }
