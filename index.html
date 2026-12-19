@@ -10098,3 +10098,23 @@
           const vx = arr[i3] - x, vy = arr[i3 + 1] - y;
           arr[i3] = x + vx * 0.3;
           arr[i3 + 1] = y + vy * 0.3;
+        }
+      }
+      posAttr.needsUpdate = true;
+
+      const theme = THEMES[themeIndex];
+      colorA.setHex(theme.a); colorB.setHex(theme.b);
+      for (const [type, config] of Object.entries(EMITTER_TYPES)) {
+        if (!emitterEnabled[type]) continue;
+        const spawnCount = Math.floor(config.rate * dt * params.density * params.emitterRate);
+        for (let s = 0; s < spawnCount; s++) {
+
+          for (let i = 0; i < count; i++) {
+            if (arr[i * 3 + 2] > 10) {
+              let px, py, pz;
+              if (config.shape === "spiral") {
+                const st = Math.random();
+                const sa = st * Math.PI * 2 * 3 + swirlAngle * 0.5;
+                const sr = config.radius * 0.25 + st * config.radius;
+                px = Math.cos(sa) * sr;
+                py = Math.sin(sa) * sr;
