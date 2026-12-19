@@ -9938,3 +9938,23 @@
       scrollProgress = Math.min(Math.max(scrollProgress, 0), 1);
 
       const flickKick = Math.min(Math.abs(scrollVel) * 6, 0.85);
+
+      hyperJump = Math.max(0, hyperJump - dt * 1.7);
+      if (hyperJumpCooldown > 0) hyperJumpCooldown = Math.max(0, hyperJumpCooldown - dt);
+
+      const scrollBoost = 1 + scrollProgress * 0.9 + flickKick;
+      const velocity = (0.6 + params.speed * 26) * (1 + warp * 4.5) * scrollBoost;
+      totalDist += velocity * dt * 0.1;
+      checkDistanceCycle();
+      if (totalDist > bestDist) {
+        bestDist = totalDist;
+        localStorage.setItem(BEST_KEY, bestDist.toFixed(1));
+      }
+      checkZone(scrollProgress);
+
+      material.uniforms.uSpread.value = params.spread;
+      material.uniforms.uSizeMul.value = params.psize;
+      material.uniforms.uFlicker.value = params.flicker;
+
+      const count = particleBudget();
+      const posAttr = geometry.attributes.position;
