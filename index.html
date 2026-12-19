@@ -10178,3 +10178,22 @@
 
           const twist = params.twist * 0.012 * last.z + swirlAngle;
           const nx = last.x * Math.cos(twist * 0.1) - last.y * Math.sin(twist * 0.1);
+          const ny = last.x * Math.sin(twist * 0.1) + last.y * Math.cos(twist * 0.1);
+          data.positions.push({x: nx, y: ny, z: last.z + velocity * dt * 0.8});
+
+          if (data.positions.length > TRAIL_SEGMENTS) data.positions.shift();
+          if (data.age > 2 || data.positions[data.positions.length - 1].z > 10) {
+            data.active = false;
+          }
+
+          for (let k = 0; k < data.positions.length; k++) {
+            const p = data.positions[k];
+            pArr[k * 3] = p.x; pArr[k * 3 + 1] = p.y; pArr[k * 3 + 2] = p.z;
+            const alpha = (k / data.positions.length) * (1 - data.age / 2);
+            cArr[k * 3] = data.color.r; cArr[k * 3 + 1] = data.color.g; cArr[k * 3 + 2] = data.color.b;
+            aArr[k] = Math.max(0, alpha);
+          }
+          for (let k = data.positions.length; k < TRAIL_SEGMENTS; k++) {aArr[k] = 0;}
+          posAttr.needsUpdate = true; colAttr.needsUpdate = true; alphaAttr.needsUpdate = true;
+        }
+      }
