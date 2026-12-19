@@ -9958,3 +9958,23 @@
 
       const count = particleBudget();
       const posAttr = geometry.attributes.position;
+      const arr = posAttr.array;
+      const twist = params.twist * 0.012;
+      swirlAngle += dt * (0.05 + params.swirl * 0.7) * (1 + warp * 2);
+      const spin = swirlAngle;
+
+      for (let i = 0; i < count; i++) {
+        const i3 = i * 3;
+        let z = arr[i3 + 2] + velocity * dt * (0.6 + seeds[i] * 0.8);
+        if (z > 10) {
+          spawn(i);
+          paintParticle(i, THEMES[themeIndex]);
+          z = arr[i3 + 2] = -TUNNEL_LENGTH + Math.random() * 8;
+          posAttr.needsUpdate = true;
+          continue;
+        }
+        const a = z * twist + spin;
+        const x = arr[i3], y = arr[i3 + 1];
+        arr[i3] = x * Math.cos(a) - y * Math.sin(a);
+        arr[i3 + 1] = x * Math.sin(a) + y * Math.cos(a);
+        arr[i3 + 2] = z;
