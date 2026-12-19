@@ -9898,3 +9898,22 @@
       ctx.strokeStyle = "rgba(255,255,255,0.12)";
       ctx.beginPath(); ctx.moveTo(0, h * 0.5); ctx.lineTo(w, h * 0.5); ctx.stroke();
       const maxMs = 50;
+      ctx.strokeStyle = "rgba(110,231,255,0.9)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      perfHistory.forEach((ms, i) => {
+        const x = (i / 59) * w;
+        const y = h - Math.min(ms / maxMs, 1) * h;
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+      material.uniforms.uTime.value = t;
+      starMat.uniforms.uTime.value = t;
+      if (starMat.uniforms.uBright) starMat.uniforms.uBright.value = params.starBright;
+      if (starMat.uniforms.uSize) starMat.uniforms.uSize.value = params.starSize;
