@@ -10218,3 +10218,22 @@
         c.timer -= dt;
         if (!c.active && c.timer <= 0) {launchComet(c); c.timer = 4 + Math.random() * 8;}
         if (c.active) {
+          c.life -= dt;
+          if (c.life <= 0) {c.active = false; c.mat.opacity = 0;}
+          else {
+            c.x += c.vx * dt; c.y += c.vy * dt; c.z += c.vz * dt;
+            const arr = c.geo.attributes.position.array;
+            for (let k = 0; k < 24; k++) {
+              const f = k / 23;
+              arr[k * 3] = c.x - c.vx * f * 0.22;
+              arr[k * 3 + 1] = c.y - c.vy * f * 0.22;
+              arr[k * 3 + 2] = c.z - c.vz * f * 0.22;
+            }
+            c.geo.attributes.position.needsUpdate = true;
+            c.mat.opacity = Math.sin(Math.min(c.life / 1.6, 1) * Math.PI) * 0.9;
+          }
+        }
+      });
+
+      idleTime += dt;
+      const idleFactor = Math.min(Math.max((idleTime - 8) / 6, 0), 1);
