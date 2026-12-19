@@ -10057,3 +10057,24 @@
         a.life -= dt;
         a.z += velocity * dt * 0.5;
         if (a.life <= 0 || a.z > 10) {attractors.splice(i, 1); continue;}
+
+        const ndcX = (a.x / innerWidth) * 2 - 1;
+        const ndcY = -(a.y / innerHeight) * 2 + 1;
+        const vec = new THREE.Vector3(ndcX, ndcY, 0.5).unproject(camera);
+        const dir = vec.sub(camera.position).normalize();
+        a.worldX = camera.position.x + dir.x * 20;
+        a.worldY = camera.position.y + dir.y * 20;
+        a.worldZ = camera.position.z + dir.z * 20;
+      }
+
+      if (attractors.length > 0) {
+        for (let i = 0; i < count; i++) {
+          const i3 = i * 3;
+          const px = arr[i3], py = arr[i3 + 1], pz = arr[i3 + 2];
+          for (const a of attractors) {
+            const dx = a.worldX - px, dy = a.worldY - py, dz = a.worldZ - pz;
+            const dist2 = dx * dx + dy * dy + dz * dz;
+            if (dist2 < 0.01) continue;
+            const force = a.strength * 5 / dist2;
+            arr[i3] += dx * force * dt;
+            arr[i3 + 1] += dy * force * dt;
