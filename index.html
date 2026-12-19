@@ -10258,3 +10258,23 @@
       }
       tx *= params.steer;
       ty *= params.steer;
+      smooth.x += (tx - smooth.x) * Math.min(dt * 4, 1);
+      smooth.y += (ty - smooth.y) * Math.min(dt * 4, 1);
+
+      let roll = 0;
+      if (rollT > 0) {
+        rollT -= dt;
+        const p = 1 - Math.max(rollT, 0) / rollDur;
+        const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        roll = ease * Math.PI * 2;
+      }
+
+      shake *= Math.pow(0.02, dt);
+      const motionSafe = seizureSafeMode || reducedMotion;
+      const hyperFx = motionSafe ? 0 : hyperJump * params.hyperRamp;
+      const baseShake = motionSafe ? 0 : params.camShake * 0.12;
+      const swayAmp = motionSafe ? 0 : params.camSway * 0.9;
+      const swayX = swayAmp > 0 ? Math.sin(t * 0.47) * swayAmp : 0;
+      const swayY = swayAmp > 0 ? Math.cos(t * 0.61) * swayAmp : 0;
+      camera.position.x = smooth.x + swayX + (Math.random() - 0.5) * (shake + baseShake + hyperFx * 0.7) * 0.8;
+      camera.position.y = -smooth.y + swayY + (Math.random() - 0.5) * (shake + baseShake + hyperFx * 0.7) * 0.8;
