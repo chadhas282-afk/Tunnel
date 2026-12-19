@@ -10158,3 +10158,23 @@
         const alphaAttr = geo.attributes.alpha;
         const pArr = posAttr.array;
         const cArr = colAttr.array;
+        const aArr = alphaAttr.array;
+
+        if (Math.random() < 0.02 * dt * 60 && !data.active) {
+
+          data.active = true;
+          data.head = 0;
+          data.positions = [];
+          data.color = colorA.clone().lerp(colorB, Math.random());
+          data.age = 0;
+
+          const pi = Math.floor(Math.random() * count);
+          data.positions.push({x: arr[pi * 3], y: arr[pi * 3 + 1], z: arr[pi * 3 + 2]});
+        }
+
+        if (data.active) {
+          data.age += dt;
+          const last = data.positions[data.positions.length - 1];
+
+          const twist = params.twist * 0.012 * last.z + swirlAngle;
+          const nx = last.x * Math.cos(twist * 0.1) - last.y * Math.sin(twist * 0.1);
