@@ -10078,3 +10078,23 @@
             const force = a.strength * 5 / dist2;
             arr[i3] += dx * force * dt;
             arr[i3 + 1] += dy * force * dt;
+            arr[i3 + 2] += dz * force * dt;
+          }
+        }
+        posAttr.needsUpdate = true;
+      }
+
+      for (let i = 0; i < count; i++) {
+        const i3 = i * 3;
+        const x = arr[i3], y = arr[i3 + 1], z = arr[i3 + 2];
+        const d = tunnelSDF(x, y, z);
+        if (d < 0) {
+
+          const twist = params.twist * 0.012 * z + swirlAngle;
+          const nx = Math.cos(twist), ny = Math.sin(twist);
+          arr[i3] += nx * -d * 0.5;
+          arr[i3 + 1] += ny * -d * 0.5;
+
+          const vx = arr[i3] - x, vy = arr[i3 + 1] - y;
+          arr[i3] = x + vx * 0.3;
+          arr[i3 + 1] = y + vy * 0.3;
