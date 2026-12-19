@@ -9858,3 +9858,23 @@
       const ctx = c.getContext("2d");
       const R = c.width / 2;
       ctx.clearRect(0, 0, c.width, c.height);
+      ctx.save();
+      ctx.translate(R, R);
+      ctx.strokeStyle = "rgba(110,231,255,0.25)";
+      ctx.lineWidth = 1;
+      for (const r of [18, 32, 46]) {
+        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.moveTo(-R, 0); ctx.lineTo(R, 0); ctx.moveTo(0, -R); ctx.lineTo(0, R); ctx.stroke();
+
+      const t = THEMES[themeIndex];
+      const c1 = "#" + t.a.toString(16).padStart(6, "0");
+      const c2 = "#" + t.b.toString(16).padStart(6, "0");
+      for (let i = 0; i < 8; i++) {
+        const ang = swirlAngle + i * 0.78;
+        const rr = 12 + i * 5;
+        ctx.strokeStyle = i % 2 ? c1 : c2;
+        ctx.globalAlpha = 0.85 - i * 0.08;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rr, rr * 0.62, ang, 0, Math.PI * 2);
+        ctx.stroke();
