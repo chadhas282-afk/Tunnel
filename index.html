@@ -10378,3 +10378,23 @@
     }
 
     async function runSelfTests() {
+      if (selfTestResults) selfTestResults.innerHTML = "";
+      let pass = 0, fail = 0;
+      const assert = (name, cond, details) => {
+        if (cond) {stLog("PASS: " + name, "pass"); pass++;}
+        else {stLog("FAIL: " + name + (details ? " (" + details + ")" : ""), "fail"); fail++;}
+      };
+      stLog("Starting self-tests…", "info");
+      await new Promise((r) => setTimeout(r, 200));
+
+      assert("Panel exists", !!document.getElementById("panel"));
+      assert("Canvas exists", !!document.querySelector("canvas"));
+      assert("Tabs bar exists", !!document.getElementById("panel-tabs-bar"));
+      assert("At least 5 tabs", document.querySelectorAll(".ptab").length >= 5);
+      assert("HUD exists", !!document.getElementById("hud"));
+
+      assert("Quality API exposed", !!(window.__hd && window.__hd.quality));
+      if (window.__hd && window.__hd.quality) {
+        assert("Four quality tiers", Array.isArray(window.__hd.quality.tiers) && window.__hd.quality.tiers.length === 4);
+        const before = window.__hd.quality.tier;
+        window.__hd.quality.set("high");
