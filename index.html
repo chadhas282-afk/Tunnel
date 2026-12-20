@@ -10597,3 +10597,24 @@
         assert("Gallery remove works", window.__hd.gallery.remove(id) === true);
         assert("Gallery count restored", window.__hd.gallery.count === before);
       }
+
+      if (selfTestResults) {
+        const summary = document.createElement("div");
+        summary.className = "selftest-summary";
+        summary.textContent = `Results: ${pass} passed, ${fail} failed`;
+        selfTestResults.appendChild(summary);
+      }
+      stLog("Self-tests complete.", "info");
+      return {pass, fail};
+    }
+
+    if (selfTestCloseBtn) selfTestCloseBtn.onclick = () => selfTestEl.classList.remove("active");
+    if (selfTestToggleBtn) selfTestToggleBtn.onclick = () => selfTestEl.classList.toggle("active");
+    if (selfTestRunBtn) selfTestRunBtn.onclick = () => runSelfTests();
+
+    if (location.search.includes("selftest=1")) {
+      setTimeout(() => {
+        if (selfTestEl) selfTestEl.classList.add("active");
+        runSelfTests();
+      }, 1500);
+    }
