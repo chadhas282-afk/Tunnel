@@ -10338,3 +10338,23 @@
       if (hudTimer > 0.25) {
         const fps = Math.round(fpsFrames / fpsAccum);
         fpsEl.textContent = fps + " FPS";
+        fpsAccum = 0; fpsFrames = 0; hudTimer = 0;
+
+        tuneQuality(0.25);
+
+        hudSpeed.textContent = (velocity * 0.1).toFixed(1);
+        hudCount.textContent = applyDrawRange().toLocaleString();
+        hudDepth.textContent = Math.round(scrollProgress * 100);
+        document.getElementById("hud-dist").textContent = totalDist.toFixed(0);
+        document.getElementById("hud-best").textContent = bestDist.toFixed(0);
+        document.getElementById("rail-fill").style.height = (scrollProgress * 100) + "%";
+
+        updateSpeedo(velocity);
+        drawMinimap();
+      }
+      drawPerfGraph(dt);
+    }
+    animate();
+
+    setTimeout(() => {
+      const splash = document.getElementById("loading-splash");
