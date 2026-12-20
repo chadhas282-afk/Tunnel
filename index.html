@@ -10578,3 +10578,22 @@
         const frame = new Uint8ClampedArray(4 * 4 * 4);
         for (let i = 0; i < frame.length; i += 4) {
           frame[i] = 220; frame[i + 1] = 30; frame[i + 2] = 30; frame[i + 3] = 255;
+        }
+        const bytes = window.__hd.gif.encode([frame], 4, 4, 10);
+        assert("GIF encoder produces bytes", !!bytes && bytes.length > 40);
+        assert("GIF header valid", String.fromCharCode(bytes[0], bytes[1], bytes[2]) === "GIF");
+        assert("GIF palette has 256 entries", window.__hd.gif.paletteSize() === 256);
+      }
+      if (window.__hd.export) {
+        assert("Export API exposed", typeof window.__hd.export.downloadClip === "function");
+      }
+      if (window.__hd.gallery) {
+        const before = window.__hd.gallery.count;
+        assert("Gallery seeded (>=4)", before >= 4);
+        const id = window.__hd.gallery.add("Selftest Look", "tester");
+        assert("Gallery publish adds preset", window.__hd.gallery.count === before + 1);
+        assert("Gallery load returns true", window.__hd.gallery.load(id) === true);
+        assert("Gallery like toggles", window.__hd.gallery.like(id) === true);
+        assert("Gallery remove works", window.__hd.gallery.remove(id) === true);
+        assert("Gallery count restored", window.__hd.gallery.count === before);
+      }
