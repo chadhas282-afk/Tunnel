@@ -10518,3 +10518,23 @@
       });
       assert("Hyper color select present", !!document.getElementById("hyper-color"));
       if (window.__hd.hyper) {
+        window.__hd.hyper.trigger(1);
+        assert("Hyperjump spikes warp", (window.__hd.params?.warp ?? 0) > 0.5);
+        assert("Hyperjump sets jump value", window.__hd.hyper.jump > 0);
+        assert("Hyperjump spawns shockwaves", document.querySelectorAll("#hyper-shock .hyper-shock-ring").length > 0);
+        assert("Hyper combo tracked", window.__hd.hyper.combo >= 1);
+      }
+      assert("Scroll text overlay present", !!document.getElementById("scroll-text"));
+      assert("Scroll FX controls present", !!document.getElementById("toggle-scroll-text") &&
+        !!document.getElementById("toggle-zone-burst") && !!document.getElementById("toggle-text-reveal"));
+      const scrollSizeEl = document.getElementById("scroll-text-size");
+      assert("Scroll text size control present", !!scrollSizeEl);
+      if (scrollSizeEl) {
+        scrollSizeEl.value = "140";
+        scrollSizeEl.dispatchEvent(new Event("input", {bubbles: true}));
+        assert("Scroll text size drives options", Math.abs((window.__hd.scrollFx?.options?.size ?? -1) - 1.4) < 0.01);
+        scrollSizeEl.value = "100";
+        scrollSizeEl.dispatchEvent(new Event("input", {bubbles: true}));
+      }
+      if (window.__hd.scrollFx) {
+        window.__hd.scrollFx.show("SELFTEST", "power");
