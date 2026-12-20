@@ -10618,3 +10618,23 @@
         runSelfTests();
       }, 1500);
     }
+
+    window.__hd = window.__hd || {};
+    window.__hd.selftest = {
+      run: runSelfTests,
+      show: () => selfTestEl && selfTestEl.classList.add("active"),
+      hide: () => selfTestEl && selfTestEl.classList.remove("active"),
+    };
+  </script>
+
+
+  <div id="selftest">
+    <div id="selftest-header">
+      <div id="selftest-title">Hyperdrive Self-Test</div>
+      <div>
+        <button id="selftest-toggle">Show/Hide</button>
+        <button id="selftest-run">Run Tests</button>
+        <button id="selftest-close">Close</button>
+      </div>
+    </div>
+    <div id="selftest-results"></div>
