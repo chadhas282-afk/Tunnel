@@ -10438,3 +10438,23 @@
         window.__hd.attract.enabled = true;
         window.__hd.attract.trigger();
         assert("Attract mode can trigger", window.__hd.attract.active === true);
+        window.__hd.attract.wake();
+        assert("Attract mode wakes", window.__hd.attract.active === false);
+        window.__hd.attract.enabled = prevAttract;
+      }
+      if (window.__hd && window.__hd.tour) {
+        const prevAuto = params.autopilot;
+        window.__hd.tour.start();
+        assert("Tour starts", window.__hd.tour.on === true);
+        const p0 = window.__hd.tour.phase;
+        window.__hd.tour.step(30);
+        assert("Tour advances legs", window.__hd.tour.phase > p0);
+        window.__hd.tour.stop();
+        assert("Tour stops", window.__hd.tour.on === false);
+        if (params.autopilot !== prevAuto) {
+          params.autopilot = prevAuto;
+          btnAuto.classList.toggle("on", prevAuto);
+        }
+      }
+
+      ["cam-sway", "cam-shake", "cam-tilt", "fov-kick"].forEach((id) =>
