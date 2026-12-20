@@ -10538,3 +10538,23 @@
       }
       if (window.__hd.scrollFx) {
         window.__hd.scrollFx.show("SELFTEST", "power");
+        assert("Scroll text shows a word", window.__hd.scrollFx.text === "SELFTEST");
+        assert("Scroll text element visible", document.getElementById("scroll-text").classList.contains("show"));
+      }
+      assert("Touch controls present", !!document.getElementById("toggle-touch") && !!document.getElementById("touch-sens"));
+      if (window.__hd.touch) {
+        window.__hd.touch.enabled = false;
+        assert("Touch API toggles", window.__hd.touch.enabled === false);
+        window.__hd.touch.enabled = true;
+        window.__hd.touch.sens = 1.5;
+        assert("Touch API sets sense", Math.abs(window.__hd.touch.sens - 1.5) < 0.001);
+        window.__hd.touch.sens = 1.0;
+      }
+      assert("Volumetric controls present", !!document.getElementById("toggle-volumetric") &&
+        !!document.getElementById("vol-amount") && !!document.getElementById("vol-color"));
+      if (window.__hd.volumetric) {
+        window.__hd.volumetric.amount = 0.9;
+        assert("Volumetric API sets amount", Math.abs(window.__hd.volumetric.amount - 0.9) < 0.001);
+        window.__hd.volumetric.color = "Toxic";
+        assert("Volumetric API sets color", window.__hd.volumetric.color === "Toxic");
+        window.__hd.volumetric.amount = 0.35;
