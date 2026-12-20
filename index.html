@@ -10498,3 +10498,23 @@
         assert("Hyper sense drives params", Math.abs((window.__hd.hyper?.sense ?? -1) - 1.5) < 0.001);
         hyperSenseEl.value = "100";
         hyperSenseEl.dispatchEvent(new Event("input", {bubbles: true}));
+      }
+      [
+        ["hyper-threshold", "threshold", 80, 0.8],
+        ["hyper-power", "power", 160, 1.6],
+        ["hyper-cooldown", "cooldown", 120, 1.2],
+        ["hyper-combo-window", "comboWindow", 6, 6],
+        ["hyper-ramp", "ramp", 170, 1.7],
+      ].forEach(([id, key, raw, expected]) => {
+        const el = document.getElementById(id);
+        assert(`Hyper ${key} control present`, !!el);
+        if (!el) return;
+        el.value = String(raw);
+        el.dispatchEvent(new Event("input", {bubbles: true}));
+        assert(`Hyper ${key} drives options`, Math.abs((window.__hd.hyper?.options?.[key] ?? -1) - expected) < 0.01);
+      });
+      ["toggle-hyper-shock", "toggle-hyper-combo", "toggle-hyper-ring", "toggle-hyper-flash"].forEach((id) => {
+        assert(`Hyper toggle ${id} present`, !!document.getElementById(id));
+      });
+      assert("Hyper color select present", !!document.getElementById("hyper-color"));
+      if (window.__hd.hyper) {
