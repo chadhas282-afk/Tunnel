@@ -10318,3 +10318,23 @@
       beatPulse = Math.max(0, beatPulse - dt * 1.8);
 
       if (audioOn) updateAudioAnalysis();
+
+      updateMutations(dt);
+      updateDailyChallenge();
+      updateAttract(dt);
+      updateTimeline(dt);
+      updateTour(dt);
+      recordReplayFrame();
+      playReplayFrame(dt);
+
+      if (bossActive && warp > 0.8) damageBoss(dt * 50);
+
+      updateSRHUD(dt);
+
+      composer.render();
+      gifCaptureFrame();
+
+      fpsAccum += dt; fpsFrames++; hudTimer += dt;
+      if (hudTimer > 0.25) {
+        const fps = Math.round(fpsFrames / fpsAccum);
+        fpsEl.textContent = fps + " FPS";
