@@ -10417,3 +10417,24 @@
       assert("Emitters include Spirals & Fireflies", !!document.getElementById("em-spirals") && !!document.getElementById("em-fireflies"));
       assert("Photo mode exists", !!document.getElementById("btn-snap"));
       assert("MIDI mappings container exists", !!document.getElementById("midi-mappings"));
+
+      assert("Recorder API exposed", !!(window.__hd && window.__hd.recorder));
+      assert("Surprise Me button exists", !!document.getElementById("btn-surprise"));
+      assert("Share button exists", !!document.getElementById("btn-share"));
+      assert("Attract toggle exists", !!document.getElementById("toggle-attract"));
+      assert("Beat toggle & readout exist", !!document.getElementById("toggle-beat") && !!document.getElementById("beat-readout"));
+      if (window.__hd && window.__hd.beat) {
+        const beatBefore = window.__hd.beat.count;
+        window.__hd.beat.trigger(0.8);
+        assert("Beat trigger increments counter", window.__hd.beat.count === beatBefore + 1);
+      }
+      if (window.__hd && window.__hd.surprise) {
+        window.__hd.surprise();
+        const sv = Number(document.getElementById("speed").value);
+        assert("Surprise Me rolls valid values", sv >= 20 && sv <= 85);
+      }
+      if (window.__hd && window.__hd.attract) {
+        const prevAttract = window.__hd.attract.enabled;
+        window.__hd.attract.enabled = true;
+        window.__hd.attract.trigger();
+        assert("Attract mode can trigger", window.__hd.attract.active === true);
