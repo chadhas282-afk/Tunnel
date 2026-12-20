@@ -10398,3 +10398,22 @@
         assert("Four quality tiers", Array.isArray(window.__hd.quality.tiers) && window.__hd.quality.tiers.length === 4);
         const before = window.__hd.quality.tier;
         window.__hd.quality.set("high");
+        assert("Quality tier can be set", window.__hd.quality.tier === "high");
+        window.__hd.quality.set(before);
+      }
+
+      assert("Live region exists", !!document.getElementById("hd-live-status"));
+      assert("Assertive live region exists", !!document.getElementById("hd-live"));
+      assert("Toggles are labelled switches", Array.from(document.querySelectorAll(".toggle")).every((t) => t.getAttribute("role") === "switch" && t.getAttribute("aria-label")));
+
+      assert("Preset list exists", !!document.getElementById("preset-list"));
+      assert("Built-in presets present (>=6)", document.querySelectorAll("#preset-list .preset-item.builtin").length >= 6);
+      assert("Undo button exists", !!document.getElementById("btn-undo"));
+      assert("Redo button exists", !!document.getElementById("btn-redo"));
+      assert("Quality picker exists", !!document.getElementById("quality-tier-picker"));
+      assert("State export/import exist", !!document.getElementById("state-export") && !!document.getElementById("state-import"));
+      assert("Post FX presets populated", document.querySelectorAll("#postfx-preset option").length >= 8);
+      assert("Shader looks populated", document.querySelectorAll("#shader-look option").length >= 7);
+      assert("Emitters include Spirals & Fireflies", !!document.getElementById("em-spirals") && !!document.getElementById("em-fireflies"));
+      assert("Photo mode exists", !!document.getElementById("btn-snap"));
+      assert("MIDI mappings container exists", !!document.getElementById("midi-mappings"));
