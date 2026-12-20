@@ -10358,3 +10358,23 @@
 
     setTimeout(() => {
       const splash = document.getElementById("loading-splash");
+      if (splash) splash.classList.add("hidden");
+      setTimeout(() => splash?.remove(), 800);
+    }, 500);
+
+    const selfTestEl = document.getElementById("selftest");
+    const selfTestResults = document.getElementById("selftest-results");
+    const selfTestRunBtn = document.getElementById("selftest-run");
+    const selfTestCloseBtn = document.getElementById("selftest-close");
+    const selfTestToggleBtn = document.getElementById("selftest-toggle");
+
+    function stLog(msg, type) {
+      if (!selfTestResults) return;
+      const el = document.createElement("div");
+      el.className = "selftest-" + (type || "info");
+      el.textContent = msg;
+      selfTestResults.appendChild(el);
+      selfTestResults.scrollTop = selfTestResults.scrollHeight;
+    }
+
+    async function runSelfTests() {
