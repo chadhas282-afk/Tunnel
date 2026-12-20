@@ -10458,3 +10458,23 @@
       }
 
       ["cam-sway", "cam-shake", "cam-tilt", "fov-kick"].forEach((id) =>
+        assert("Motion control " + id, !!document.getElementById(id)));
+      ["grade-sat", "grade-con", "grade-bri", "grade-hue", "grade-pixel", "grade-scan", "grade-glitch"].forEach((id) =>
+        assert("Grade control " + id, !!document.getElementById(id)));
+      assert("Quick action bar present", !!document.getElementById("quick-bar"));
+      assert("Reset All present", !!document.getElementById("btn-reset-all"));
+      assert("Section count badges present", document.querySelectorAll(".panel-section-header h3[data-count]").length >= 5);
+      const hueEl = document.getElementById("grade-hue");
+      if (hueEl) {
+        hueEl.value = "180";
+        hueEl.dispatchEvent(new Event("input", {bubbles: true}));
+        assert("Hue control drives params", Math.abs((window.__hd.params?.gradeHue ?? -1) - 0.5) < 0.001);
+        hueEl.value = "0";
+        hueEl.dispatchEvent(new Event("input", {bubbles: true}));
+      }
+      ["bloom-rad", "bloom-thresh", "rgb-angle", "star-bright", "star-size", "emitter-rate"].forEach((id) =>
+        assert("Extra control " + id, !!document.getElementById(id)));
+      assert("Starfield section present", !!document.querySelector('.panel-section[data-section="starfield"]'));
+      const emitEl = document.getElementById("emitter-rate");
+      if (emitEl) {
+        emitEl.value = "150";
