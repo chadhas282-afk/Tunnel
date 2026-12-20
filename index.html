@@ -10298,3 +10298,23 @@
           bloomPass.strength *= 1 + beatPulse * 0.6;
           rgbShiftPass.uniforms.amount.value += beatPulse * 0.012;
         }
+      }
+      if (rgbShiftPass.uniforms.angle) rgbShiftPass.uniforms.angle.value = params.rgbAngle;
+      bloomPass.radius = params.bloomRadius;
+      bloomPass.threshold = params.bloomThreshold;
+      gradePass.uniforms.uSat.value = motionSafe ? 1 : params.gradeSat;
+      gradePass.uniforms.uCon.value = motionSafe ? 1 : params.gradeCon;
+      gradePass.uniforms.uBri.value = params.gradeBri;
+      gradePass.uniforms.uHue.value = motionSafe ? 0 : params.gradeHue;
+      gradePass.uniforms.uPixel.value = motionSafe ? 0 : params.gradePixel;
+      gradePass.uniforms.uScan.value = motionSafe ? 0 : params.gradeScan;
+      gradePass.uniforms.uGlitch.value = motionSafe ? 0 : params.gradeGlitch + hyperFx * 0.45;
+      gradePass.uniforms.uTime.value = t;
+      volumetricPass.uniforms.uTime.value = t;
+      volumetricPass.uniforms.uAmount.value = seizureSafeMode ? 0 : (params.volOn ? params.volAmount : 0);
+      volumetricPass.uniforms.uDensity.value = params.volDensity;
+      volumetricPass.uniforms.uSpeed.value = params.volSpeed;
+      volumetricPass.uniforms.uAspect.value = innerWidth / Math.max(innerHeight, 1);
+      beatPulse = Math.max(0, beatPulse - dt * 1.8);
+
+      if (audioOn) updateAudioAnalysis();
