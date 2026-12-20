@@ -10478,3 +10478,23 @@
       const emitEl = document.getElementById("emitter-rate");
       if (emitEl) {
         emitEl.value = "150";
+        emitEl.dispatchEvent(new Event("input", {bubbles: true}));
+        assert("Emitter rate drives params", Math.abs((window.__hd.params?.emitterRate ?? -1) - 1.5) < 0.001);
+        emitEl.value = "100";
+        emitEl.dispatchEvent(new Event("input", {bubbles: true}));
+      }
+      const valSpan = document.getElementById("val-speed");
+      assert("Value displays are editable", !!(valSpan && valSpan.classList.contains("editable")));
+      assert("Hyper meter present", !!document.getElementById("hyper-meter"));
+      assert("Hyper lines present", !!document.getElementById("hyper-lines"));
+      assert("Hyper charge layer present", !!document.getElementById("hyper-charge"));
+      assert("Hyper charge ring present", !!document.getElementById("hyper-ring"));
+      assert("Hyper shock layer present", !!document.getElementById("hyper-shock"));
+      const hyperSenseEl = document.getElementById("hyper-sense");
+      assert("Hyper sense control present", !!hyperSenseEl);
+      if (hyperSenseEl) {
+        hyperSenseEl.value = "150";
+        hyperSenseEl.dispatchEvent(new Event("input", {bubbles: true}));
+        assert("Hyper sense drives params", Math.abs((window.__hd.hyper?.sense ?? -1) - 1.5) < 0.001);
+        hyperSenseEl.value = "100";
+        hyperSenseEl.dispatchEvent(new Event("input", {bubbles: true}));
