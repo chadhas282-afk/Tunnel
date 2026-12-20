@@ -10558,3 +10558,23 @@
         window.__hd.volumetric.color = "Toxic";
         assert("Volumetric API sets color", window.__hd.volumetric.color === "Toxic");
         window.__hd.volumetric.amount = 0.35;
+        window.__hd.volumetric.color = "Cyan";
+      }
+      assert("Timeline controls present", !!document.getElementById("tl-capture") &&
+        !!document.getElementById("tl-play") && !!document.getElementById("toggle-director"));
+      if (window.__hd.timeline) {
+        window.__hd.timeline.clear();
+        window.__hd.timeline.capture();
+        assert("Timeline captures a keyframe", window.__hd.timeline.keys === 1);
+        window.__hd.timeline.add({speed: 80, density: 60}, 5);
+        assert("Timeline adds a keyframe", window.__hd.timeline.keys === 2);
+        window.__hd.timeline.duration = 10;
+        assert("Timeline duration set", window.__hd.timeline.duration === 10);
+        window.__hd.timeline.clear();
+        assert("Timeline clears", window.__hd.timeline.keys === 0);
+      }
+
+      if (window.__hd.gif) {
+        const frame = new Uint8ClampedArray(4 * 4 * 4);
+        for (let i = 0; i < frame.length; i += 4) {
+          frame[i] = 220; frame[i + 1] = 30; frame[i + 2] = 30; frame[i + 3] = 255;
